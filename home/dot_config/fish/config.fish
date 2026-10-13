@@ -5,7 +5,12 @@ if status is-interactive
     alias gg="ghq get"
     alias cl=clear
     alias cfg=~/.config
-    alias zed=zeditor
+    # Arch names Zed's binary `zeditor`. On a WSL guest there is none: Windows
+    # Zed puts its own `zed` launcher on PATH, which opens the folder over its
+    # WSL remote — an alias would shadow it.
+    if type -q zeditor
+        alias zed=zeditor
+    end
     alias ff=fastfetch
     alias rf=refresh
     alias pw=gopass
