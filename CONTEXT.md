@@ -187,7 +187,8 @@ _Avoid_: calling it a mode, or a prefix key.
 **Key table**:
 A Ghostty _named_ set of bindings (`resize/h=…`) that stays active until
 `deactivate_key_table`. Sticky, and Ghostty renders **no indicator** for it — the
-only cue is what the keys do. Owned by the Ghostty layer.
+only cue is what the keys do. Owned by the Ghostty layer. (WezTerm, its stand-in
+on a **Windows host**, has the same two concepts and does show which is active.)
 _Avoid_: conflating with a leader (that one is one-shot) or a zellij mode.
 
 **zellij mode**:
