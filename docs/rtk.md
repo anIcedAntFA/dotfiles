@@ -11,7 +11,7 @@ de-duplicated, truncated — so the agent reads less.
 Both Claude accounts use it. "Proxy" means it stands between the agent and the
 _command_, not the network: it filters output on this machine and sends nothing
 anywhere, which is why company sessions may run through it too — see
-[claude-code.md](claude-code.md#what-crosses-the-boundary-and-what-doesnt).
+[ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md).
 
 ## How it works
 
@@ -59,10 +59,13 @@ rtk init --show  # what is configured
 rtk verify       # hook integrity + filter self-tests
 ```
 
-`rtk init -g` writes three things, and chezmoi tracks two of them
-([`home/dot_claude/`](../home/dot_claude)): `RTK.md` and the `@RTK.md` line in
-`CLAUDE.md`. The hook entry lives in the untracked `settings.json` — it is part of
-the [personal bootstrap](claude-code.md#personal-account-bootstrap-new-machine).
+`rtk init -g` writes three things: the hook entry in `settings.json`, `RTK.md`, and an
+`@RTK.md` line in `CLAUDE.md`. None of them is tracked by chezmoi any more
+([ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md), amended). The
+baseline that [`modify_settings.json.tmpl`](../home/dot_claude/modify_settings.json.tmpl)
+merges replaces the whole `hooks` key, so an RTK hook added by `rtk init -g` is
+dropped on the next `chezmoi apply`. Add it to the baseline in that script if you
+want it kept. See [claude-code.md](claude-code.md).
 
 > **Name collision.** Another project ships a binary called `rtk` (Rust Type
 > Kit). If `rtk gain` says "unknown command", the wrong one is on `PATH`.

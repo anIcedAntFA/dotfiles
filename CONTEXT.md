@@ -428,6 +428,13 @@ the work **Identity** and the work **Account**, so they cannot disagree about
 whether a path is company work.
 _Avoid_: work dir, company folder; defining a second boundary per tool.
 
+**Agent kit**:
+A separate, company-side bundle of agent configuration (rules, subagents, skills,
+hooks, agent settings) that takes over both **Accounts** on the `work` machine. On
+other machines this repo supplies the personal equivalent, so the two overlap by
+design. Never named in this repo.
+_Avoid_: naming it; "plugin" (only one of the forms it ships in); profile.
+
 ## Browser
 
 **Policies layer** vs **Profile layer** (where Waterfox config lives):

@@ -52,151 +52,100 @@ Claude flag and subcommand passes straight through.
 > `CLAUDE_CONFIG_DIR` — see [direnv.md](direnv.md). Not needed today: nothing
 > launches Claude outside the terminal.
 
-## What crosses the boundary (and what doesn't)
+## What each machine gets
 
-Everything inside a config dir is per-account, so `~/.claude.work` is a blank
-slate. The chosen split:
+The gate is the chezmoi var `machine` ([ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)).
 
-| Shared into work                                         | Kept per-account                        |
-| -------------------------------------------------------- | --------------------------------------- |
-| `skills/` (symlink)                                      | `.credentials.json` — the login itself  |
-| statusline script (same abs. path)                       | `projects/` — session history           |
-| `RTK.md` + `SEARCH.md` — the rules (by `@`import)        | `memory/` — auto-memory                 |
-| the **RTK** and **search guard** hooks (same abs. paths) | `settings.json` — plugins, model, theme |
+- **`machine = "work"`** — a separate agent kit owns Claude Code's settings, rules,
+  subagents, skills, hooks and statusline for both Accounts. `home/.chezmoiignore`
+  stops this repo from writing them. The work Account directory is not
+  chezmoi-managed at all: the old `CLAUDE.md` and `skills` symlink under
+  `home/dot_claude.work/` are gone, and so is `RTK.md`. Files already in `$HOME`
+  are left as they are.
+- **Any other machine** — this repo installs a personal equivalent into `~/.claude`:
 
-What stays apart is what the Teams policy is about: who is logged in, and where
-the conversation history and memory live. Everything shared is local tooling.
+| Target                                                              | What it is                                                  |
+| ------------------------------------------------------------------- | ----------------------------------------------------------- |
+| `rules/search.md`, `rules/shell.md`, `rules/orchestration.md`       | `rg`/`fd` rule, trustworthy shell output, who does the work |
+| `agents/committer.md`, `implementer.md`, `scout.md`, `mr-writer.md` | the subagents the orchestration rule delegates to           |
+| `skills/git-workflow`, `skills/handoff`                             | commit workflow, session handoff                            |
+| `hooks/search-guard.sh`, `precompact.sh`, `after-compact.sh`        | search guard, compaction hooks                              |
+| `statusline-command.sh`                                             | statusline with the Account tag                             |
+| `settings.json`                                                     | a safety baseline **merged** into the live file             |
 
-[RTK](rtk.md) crosses too. It was personal-only at first, on the reading that a
-"token proxy" sits between the session and the network. It does not: it filters
-command output on this machine and its telemetry is off, so it sends nothing the
-policy cares about. The one consequence is that company command output lands in
-RTK's local store (`~/.local/share/rtk/`: `history.db` and the plaintext tee
-logs) next to personal output — on a par with shell history, and accepted.
+The overlap with the kit is accepted; the two copies are synced by hand both ways.
 
-`settings.json` is **not** shared, but no longer for RTK's sake: Claude Code
-rewrites it per account (enabled plugins, model settings, theme), so each dir
-keeps its own and both are wired to the same hook scripts.
+What stays per-Account whatever the machine: `.credentials.json` (the login),
+`projects/` history and `memory/`. That is what the Teams data policy is about.
 
-The work `CLAUDE.md` is its own small file importing `~/.claude/RTK.md` and
-`~/.claude/SEARCH.md` by absolute path. chezmoi writes it, and the `skills`
-symlink, into `~/.claude.work` on every apply — the shared set is correct by
-construction rather than by remembering a bootstrap step.
+## Safety baseline (`settings.json`)
 
-## Bootstrap (once, machine-local — not committed)
+Claude Code rewrites `settings.json` itself (plugins, model, theme, the allow-list
+it grows as you approve commands), so a tracked copy would drift. Instead
+[`modify_settings.json.tmpl`](../home/dot_claude/modify_settings.json.tmpl) is a
+chezmoi `modify_` script: chezmoi feeds it the current file on stdin and writes
+its stdout back. The baseline is a readable JSON heredoc inside it.
+
+| Key                                                                  | Rule                                                                |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `permissions`, `env`                                                 | shallow merge; baseline keys win, e.g. a live `allow` list survives |
+| `sandbox`, `hooks`, `statusLine`, `attribution`, `cleanupPeriodDays` | replaced by the baseline                                            |
+| everything else                                                      | untouched                                                           |
+
+The baseline denies reading and editing secret files, asks before `docker`,
+`podman` and `git push`, turns the sandbox on with `failIfUnavailable` and a
+network allowlist, and excludes `git commit`, `git fetch` and `git rebase` from
+the sandbox (they need SSH). Running it twice gives the same file. Test it without
+applying:
 
 ```sh
-# 1. Apply the dotfiles: the fish wrappers, plus ~/.claude.work/CLAUDE.md and
-#    the ~/.claude.work/skills symlink
-chezmoi apply
-
-# 2. Log in with the company Teams account
-claude-work            # browser OAuth flow → approve as the company identity
+chezmoi execute-template < home/dot_claude/modify_settings.json.tmpl > "$TMPDIR/m.sh"
+bash "$TMPDIR/m.sh" < ~/.claude/settings.json | jq .
 ```
 
-Step 3: give the work dir a `settings.json` with the statusline and both hooks.
-The commands point at the same absolute scripts the personal account uses
-(`<you>` = your `$HOME` user). If Claude Code already wrote a `settings.json`
-there, merge these keys into it:
+For code you do not trust, use `run-untrusted` (`~/.local/bin/run-untrusted`): a
+docker container with no network, a read-only root, no capabilities, your uid, and
+only the current directory mounted.
 
-```jsonc
-{
-  "statusLine": {
-    "type": "command",
-    "command": "bash /home/<you>/.claude/statusline-command.sh"
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          { "type": "command", "command": "rtk hook claude" },
-          {
-            "type": "command",
-            "command": "bash /home/<you>/.claude/hooks/search-guard.sh"
-          }
-        ]
-      }
-    ]
-  }
-}
+## Bootstrap (new machine)
+
+```sh
+chezmoi apply          # fish wrappers, plus the non-work set above
+claude                 # log in; claude-work for the company Account
 ```
 
-## Personal account bootstrap (new machine)
+On a work machine, the agent kit does the Claude side; see its own docs.
 
-`chezmoi apply` drops `~/.claude/statusline-command.sh`, `~/.claude/CLAUDE.md`,
-`~/.claude/RTK.md`, `~/.claude/SEARCH.md`, and `~/.claude/hooks/search-guard.sh`
-— but **not** `settings.json` (see
-[What's tracked](#whats-tracked-and-what-isnt) for why). Two manual steps wire up
-the rest.
+## Plugins (install by hand)
 
-1. Point `settings.json` at the statusline and re-add both hooks — merge into
-   `~/.claude/settings.json` (`<you>` = your `$HOME` user):
+`claude plugin` and `claude mcp` write the plugin state into `settings.json` and
+`~/.claude.json`, so chezmoi does not track them. Run once per machine:
 
-   ```jsonc
-   {
-     "statusLine": {
-       "type": "command",
-       "command": "bash /home/<you>/.claude/statusline-command.sh"
-     },
-     "hooks": {
-       "PreToolUse": [
-         {
-           "matcher": "Bash",
-           "hooks": [
-             { "type": "command", "command": "rtk hook claude" },
-             {
-               "type": "command",
-               "command": "bash /home/<you>/.claude/hooks/search-guard.sh"
-             }
-           ]
-         }
-       ]
-     }
-   }
-   ```
+```sh
+# marketplaces
+claude plugin marketplace add sveltejs/ai-tools
+claude plugin marketplace add cloudflare/skills
 
-2. Re-add the plugin marketplaces and enable the plugins through `/plugin` (the
-   enabled set lives in the untracked `settings.json`):
+# plugins from the built-in official marketplace (install also enables;
+# `claude plugin enable <name>` re-enables one you disabled)
+claude plugin install mattpocock-skills@claude-plugins-official
+claude plugin install gopls-lsp@claude-plugins-official
 
-   | Marketplace               | Source                                                                                        | Plugins enabled from it                                                                                  |
-   | ------------------------- | --------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-   | `claude-plugins-official` | built-in                                                                                      | skill-creator, context7, code-simplifier, claude-md-management, gopls-lsp, playwright, mattpocock-skills |
-   | `karpathy-skills`         | [forrestchang/andrej-karpathy-skills](https://github.com/forrestchang/andrej-karpathy-skills) | andrej-karpathy-skills                                                                                   |
-   | `cloudflare`              | [cloudflare/skills](https://github.com/cloudflare/skills)                                     | (skills only — cloudflare, wrangler, workers…)                                                           |
-   | `svelte`                  | [sveltejs/ai-tools](https://github.com/sveltejs/ai-tools)                                     | (none enabled yet — kept as a known marketplace)                                                         |
+# Playwright MCP, pinned, user scope
+claude mcp add --scope user playwright -- npx @playwright/mcp@0.0.85
+```
 
-3. Re-install the one cross-agent skill. `find-skills` comes from the
-   `npx skills` manager (state in `~/.agents/.skill-lock.json`), not from a Claude
-   plugin:
-
-   ```sh
-   npx skills@latest add vercel-labs/skills
-   ```
-
-> **Skills come from three places, on purpose.** Claude _plugins_ carry
-> everything that has one: the `mattpocock-skills` plugin ships `grilling`,
-> `grill-with-docs`, `research`, `domain-modeling`, `handoff` and the rest, so
-> those are **not** installed per project — a project-level copy under
-> `.claude/skills/` only duplicates the plugin and goes stale. The `npx skills`
-> manager symlinks a skill into every agent's dir (`~/.agents` is its shared
-> home); it is kept for what no plugin offers. The one hand-authored skill —
-> [`git-workflow`](#whats-tracked-and-what-isnt) — is vendored into this repo and
-> applied globally (it carries a personal default commit convention, and defers
-> to whatever commit-msg check the repo it runs in enforces). The
-> token-**proxy** layer is owned by [RTK](rtk.md), so no second proxy is
-> installed alongside it. If Codex (or any second agent) is adopted, relocate
-> `git-workflow` to `~/.agents/skills` and symlink it in, matching the manager's
-> own layout.
+Skills are not installed with `npx skills add`: it pulls unpinned third-party
+instructions into the agent ([ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)).
 
 ## Search rule and guard hook
 
 Agents search through the shell, and left alone they type `grep -r` and `find`.
-Two pieces, shared by both accounts, move them to [`rg`](ripgrep.md) and
+Two pieces move them to [`rg`](ripgrep.md) and
 [`fd`](fd.md):
 
-- **The rule** — [`SEARCH.md`](../home/dot_claude/SEARCH.md), imported from each
-  account's `CLAUDE.md`. It names the tools, and it sets the **escalation
+- **The rule** — [`rules/search.md`](../home/dot_claude/rules/search.md), loaded
+  from `~/.claude/rules/`. It names the tools, and it sets the **escalation
   ladder**: `rg` → `rg -uu`, `fd -H` → `fd -HI -E .git`, and no "it does not
   exist" until the unrestricted step comes back empty. `rg` and `fd` skip
   gitignored files without saying so; the ladder is what makes that safe.
@@ -223,7 +172,7 @@ running and what that tool cannot see.
 and sees every file. `rtk grep …` and `rtk find …` typed by hand are judged as
 `grep` and `find`.
 
-On both accounts the guard sits **next to** the RTK rewrite hook, and for
+When the RTK rewrite hook is also installed, the guard sits **next to** it, and for
 `find` that pairing matters. RTK alone turns `find` into `rtk find`, which is not
 `find`: it skips gitignored files and dotfiles and rejects most predicates — the
 agent types a tool that sees everything and silently gets one that does not
@@ -255,53 +204,32 @@ exported by the wrapper and inherited by the statusline subprocess.
 
 ## What's tracked (and what isn't)
 
-**Tracked** (public repo, no secrets):
+**Tracked** (public repo, no secrets), all under `home/dot_claude/` and skipped on
+`machine = "work"`:
 
-- the three fish functions and this guide — `claude.fish.tmpl` renders
-  `{{ .ghqCompanyRoot }}` per machine, so the company path stays out of the
-  source (same pattern as [git.md](git.md) and [vpn.md](vpn.md));
-- `home/dot_claude/statusline-command.sh` → `~/.claude/statusline-command.sh` — a
-  static, self-authored script with no per-machine value (it only reads
-  `$CLAUDE_CONFIG_DIR` and matches a generic `*/.claude.work`);
-- `home/dot_claude/CLAUDE.md` (`@RTK.md`, `@SEARCH.md`) and `RTK.md` — the
-  personal global instructions. Secret-free and portable; the RTK proxy they
-  describe is already tracked under [`dot_config/rtk`](../home/dot_config/rtk);
-- `home/dot_claude.work/CLAUDE.md` and `symlink_skills` → `~/.claude.work/CLAUDE.md`,
-  `~/.claude.work/skills` — the work account's share of the above: two absolute
-  `@`imports and a symlink, no secrets, harmless on a machine with no work login;
-- `home/dot_claude/SEARCH.md` and `home/dot_claude/hooks/executable_search-guard.sh`
-  → `~/.claude/SEARCH.md`, `~/.claude/hooks/search-guard.sh` — the
-  [search rule and guard](#search-rule-and-guard-hook), written to be
-  account-neutral so the work dir can point at the same files;
-- `home/dot_claude/skills/git-workflow/` → `~/.claude/skills/git-workflow` — the
-  one hand-authored, repo-agnostic skill: it reads each repo's commit-msg check
-  and falls back to a personal default convention, so it is vendored and
-  available in every project. Everything else
-  under `skills/` is installed, not authored (see below).
+- `rules/`, `agents/`, `skills/git-workflow`, `skills/handoff`, `hooks/`,
+  `statusline-command.sh` — hand-authored, generic, no per-machine value. The
+  statusline only reads `$CLAUDE_CONFIG_DIR` and matches a generic `*/.claude.work`;
+- `modify_settings.json.tmpl` — the [baseline merge](#safety-baseline-settingsjson);
+- the fish functions in `home/dot_config/fish/functions/` — `claude.fish.tmpl`
+  renders `{{ .ghqCompanyRoot }}` per machine, so the company path stays out of the
+  source (same pattern as [git.md](git.md) and [vpn.md](vpn.md)).
 
-**Never tracked** (machine-local `$HOME`, or trivially reinstalled): both
-`.credentials.json`, all `projects/` history and `memory/`, the installed
-`plugins/` and the rest of `skills/` (plugin dirs, or `npx skills` symlinks into
-`~/.agents` — reinstalled from their source repos, see the bootstrap above), and
-both `settings.json`.
-
-`settings.json` is left out on purpose. Claude Code rewrites it behind your back —
-a theme toggle, enabling a plugin — so tracking it would mean the same
-app-owned-snapshot drift as noctalia
-([ADR 0012](adr/0012-noctalia-config-tracked-as-app-owned-snapshot.md)):
-re-syncing source from the live file after every UI change. The little worth
-reproducing (the statusline wiring, the two hooks, the plugin list) is captured as
-a copy-paste bootstrap above instead.
+**Never tracked**: both `.credentials.json`, `projects/` history, `memory/`, the
+installed `plugins/` ([install by hand](#plugins-install-by-hand)), and any
+company-specific rule or skill. Those belong to the agent kit or to you.
 
 ## Related
 
 - [git.md](git.md) — the same personal/work identity split for git (`includeIf`)
 - [ghq.md](ghq.md) — where the company root (`ghqCompanyRoot`) comes from
 - [direnv.md](direnv.md) — path-based env, the editor-proof upgrade
-- [rtk.md](rtk.md) — the output filter behind the RTK hook, shared by both accounts
+- [rtk.md](rtk.md) — the output filter for agent shell output
+- [work-and-personal.md](work-and-personal.md) — the wider work/personal split
 - [ripgrep.md](ripgrep.md) · [fd.md](fd.md) — the tools the search rule points at
 - [ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md) — why this design
 - [ADR 0002](adr/0002-private-data-via-templates.md) — private paths via templates
+- [ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md) — personal config here, company config in an agent kit
 
 ## References
 
