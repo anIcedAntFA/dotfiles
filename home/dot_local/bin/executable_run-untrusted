@@ -1,0 +1,73 @@
+#!/usr/bin/env bash
+# run-untrusted: run a command from an untrusted repo in a locked-down container.
+set -euo pipefail
+
+IMAGE="node:24-bookworm-slim"
+
+usage() {
+	cat <<'USAGE'
+Usage: run-untrusted [--image IMG] [--] CMD...
+
+Runs CMD in a throwaway docker container:
+  - no network (--network none), read-only root fs, /tmp tmpfs (1g)
+  - all capabilities dropped, no-new-privileges, 512 pids, 4g memory
+  - runs as your uid:gid, never root
+  - mounts ONLY the current directory, read-write, at /work (the workdir)
+  - passes no environment variables; $HOME is never mounted
+
+Options:
+  --image IMG   image to use (default: node:24-bookworm-slim)
+  -h, --help    show this help
+
+Example:
+  run-untrusted -- pnpm test
+  run-untrusted --image python:3.13-slim -- python -m pytest
+Note: no network means dependencies must already be in the current directory.
+USAGE
+}
+
+while [ $# -gt 0 ]; do
+	case "$1" in
+	-h | --help)
+		usage
+		exit 0
+		;;
+	--image)
+		[ $# -ge 2 ] || {
+			echo "run-untrusted: --image needs a value" >&2
+			exit 2
+		}
+		IMAGE="$2"
+		shift 2
+		;;
+	--)
+		shift
+		break
+		;;
+	-*)
+		echo "run-untrusted: unknown option $1" >&2
+		usage >&2
+		exit 2
+		;;
+	*) break ;;
+	esac
+done
+
+if [ $# -eq 0 ]; then
+	echo "run-untrusted: no command given" >&2
+	usage >&2
+	exit 2
+fi
+
+exec docker run --rm \
+	--network none \
+	--read-only \
+	--tmpfs /tmp:rw,size=1g \
+	--cap-drop ALL \
+	--security-opt no-new-privileges \
+	--pids-limit 512 \
+	--memory 4g \
+	--user "$(id -u):$(id -g)" \
+	--volume "$PWD:/work:rw" \
+	--workdir /work \
+	"$IMAGE" "$@"
