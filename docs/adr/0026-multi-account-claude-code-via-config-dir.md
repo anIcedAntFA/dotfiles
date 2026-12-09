@@ -65,4 +65,11 @@ Choices worth recording:
   the `skills` symlink are chezmoi-managed (`home/dot_claude.work/`) on every
   machine. What the boundary still isolates: the login, `projects/` history and
   `memory/`.
+- **Amended (agent kit).** On the `work` machine a separate agent kit installs
+  the shared rules, subagents, skills, hooks and statusline into both Accounts.
+  On other machines this repo installs them into the personal Account
+  (`~/.claude`). The work Account directory is no longer chezmoi-managed: its
+  `CLAUDE.md` and `skills` link were removed, superseding the earlier amendment's
+  "chezmoi-managed on every machine". `RTK.md` is gone too. See
+  [ADR 0028](0028-personal-dotfiles-company-config-in-agent-kit.md).
 - Full guide: [docs/claude-code.md](../claude-code.md).
