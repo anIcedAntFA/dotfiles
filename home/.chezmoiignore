@@ -67,3 +67,17 @@
 .chezmoiscripts/enable-darkman-service.sh
 .chezmoiscripts/install-vscode-extensions.sh
 {{ end }}
+
+# On the work machine a separate agent kit owns Claude Code's settings, rules,
+# subagents, skills and hooks, so this repo must not write them there. Every
+# other machine gets the personal equivalent from here. The overlap between the
+# two copies is accepted and synced by hand. See docs/adr/0028.
+{{ if eq .machine "work" }}
+.claude/settings.json
+.claude/rules
+.claude/agents
+.claude/skills/git-workflow
+.claude/skills/handoff
+.claude/hooks
+.claude/statusline-command.sh
+{{ end }}
