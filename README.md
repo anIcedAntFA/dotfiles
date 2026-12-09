@@ -264,7 +264,7 @@ Larger decisions are recorded as [ADRs](docs/adr/).
 | [docker.md](docs/docker.md)                       | Engine setup, rootless use, daemon config                     |
 | [claude-code.md](docs/claude-code.md)             | Personal + work accounts, rules, subagents, safety baseline   |
 | [work-and-personal.md](docs/work-and-personal.md) | Keeping work and personal apart on one machine                |
-| [rtk.md](docs/rtk.md)                             | Token proxy for AI agents, and what compression costs         |
+| [rtk.md](docs/rtk.md)                             | Why I dropped the token proxy for AI agents (RTK)             |
 
 </details>
 

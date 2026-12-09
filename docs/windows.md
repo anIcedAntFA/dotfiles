@@ -177,8 +177,8 @@ Run in order. Each step that needs an elevated terminal says so.
    ```
 
    `yay` is an EndeavourOS package, not an Arch one — build it from the AUR
-   first if `packages/aur-wsl.txt` is wanted. `rtk` and `lefthook` are in
-   neither; install them as on Linux ([rtk.md](rtk.md), `mise install`).
+   first if `packages/aur-wsl.txt` is wanted. `lefthook` is in
+   neither; install it as on Linux (`mise install`).
 
 5. **Restart the guest** so `wsl.conf` and the new shell take effect:
    `wsl --shutdown` from PowerShell, then open the Arch profile.

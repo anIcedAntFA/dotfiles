@@ -60,7 +60,7 @@ The gate is the chezmoi var `machine` ([ADR 0028](adr/0028-personal-dotfiles-com
   subagents, skills, hooks and statusline for both Accounts. `home/.chezmoiignore`
   stops this repo from writing them. The work Account directory is not
   chezmoi-managed at all: the old `CLAUDE.md` and `skills` symlink under
-  `home/dot_claude.work/` are gone, and so is `RTK.md`. Files already in `$HOME`
+  `home/dot_claude.work/` are gone. Files already in `$HOME`
   are left as they are.
 - **Any other machine** — this repo installs a personal equivalent into `~/.claude`:
 
@@ -168,18 +168,11 @@ running and what that tool cannot see.
 | `command find …` · `command grep -r …`          | allowed | the escape hatch                               |
 
 `command …` is for what `fd` and `rg` cannot express (`find -perm`, `-newer`,
-`-delete`; POSIX BRE). It also sidesteps the RTK hook, so it runs the real tool
-and sees every file. `rtk grep …` and `rtk find …` typed by hand are judged as
-`grep` and `find`.
+`-delete`; POSIX BRE). It runs the real tool and sees every file.
 
-When the RTK rewrite hook is also installed, the guard sits **next to** it, and for
-`find` that pairing matters. RTK alone turns `find` into `rtk find`, which is not
-`find`: it skips gitignored files and dotfiles and rejects most predicates — the
-agent types a tool that sees everything and silently gets one that does not
-([rtk.md](rtk.md#what-rtk-can-cost-you)). Both hooks run in parallel on the same
-call, and when they disagree Claude Code takes the strictest answer (`deny` >
-`defer` > `ask` > `allow`), so the guard's refusal beats RTK's rewrite. Verified
-in a live session: `find . -maxdepth 0` is refused, not run as `rtk find`.
+The guard once sat next to a command-rewrite hook (RTK) that turned `find` into a
+reimplementation which skipped ignored files; that tool is dropped
+([rtk.md](rtk.md)), and the guard now stands alone.
 
 Test the guard without Claude:
 
@@ -224,7 +217,7 @@ company-specific rule or skill. Those belong to the agent kit or to you.
 - [git.md](git.md) — the same personal/work identity split for git (`includeIf`)
 - [ghq.md](ghq.md) — where the company root (`ghqCompanyRoot`) comes from
 - [direnv.md](direnv.md) — path-based env, the editor-proof upgrade
-- [rtk.md](rtk.md) — the output filter for agent shell output
+- [rtk.md](rtk.md) — why the output filter was dropped
 - [work-and-personal.md](work-and-personal.md) — the wider work/personal split
 - [ripgrep.md](ripgrep.md) · [fd.md](fd.md) — the tools the search rule points at
 - [ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md) — why this design
