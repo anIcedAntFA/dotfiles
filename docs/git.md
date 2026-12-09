@@ -78,7 +78,7 @@ One naming subtlety catches people out:
 
 > [!NOTE]
 > **`config-work` is a fixed filename, not your company name.** In the template
-> the `gitdir` path is a variable (`{{ .ghqCompanyRoot }}` → e.g. `~/workspace/ndvn/`)
+> the `gitdir` path is a variable (`{{ .ghqCompanyRoot }}` → e.g. `~/workspace/<company>/`)
 > but `path = ./config-work` is a literal — chezmoi can't template a target's
 > _name_ ([chezmoi.md](chezmoi.md)). So the work file is always `config-work`
 > regardless of the company slug; only its _directory match_ and _contents_
@@ -216,11 +216,29 @@ a TTY. For non-interactive callers, prefer env vars and structured output instea
 `GH_PROMPT_DISABLED=1`, `GH_PAGER=cat`, `GH_TOKEN=…` for auth, and
 `gh … --json <fields> -q <jq>` so you parse data, not scraped text.
 
+## Commit email allowlist
+
+This repo is public, so a commit made with a work identity must not reach it. Two
+lefthook hooks run [`scripts/check-git-email.sh`](../scripts/check-git-email.sh):
+
+- **pre-commit** checks the author and committer identity git is about to use.
+- **pre-push** checks every commit being pushed (the ranges git passes on stdin; for
+  a new branch, the commits on no remote ref). Commits already on the remote are not
+  checked.
+
+An email passes if it is the personal address (`chezmoi execute-template '{{ .email }}'`),
+GitHub's `noreply@github.com` (web merges), or ends in `@users.noreply.github.com`.
+It is an allowlist, so no company domain is written in the repo. If chezmoi is
+missing or returns nothing, the hook fails. It prints the commit and a short reason,
+never the address. See [ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)
+and [work-and-personal.md](work-and-personal.md).
+
 ## Related
 
 - [ssh.md](ssh.md) — the SSH keys these identities authenticate with
 - [ghq.md](ghq.md) — why company repos land under the work `includeIf` path
 - [chezmoi.md](chezmoi.md) — how the templated gitconfig is rendered
+- [work-and-personal.md](work-and-personal.md) — the whole work/personal split in one place
 
 ## References
 

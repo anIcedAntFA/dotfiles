@@ -37,6 +37,10 @@ pre-commit:
     # Block commits that contain secrets (this is what would have caught the npm token).
     gitleaks:
       run: gitleaks git --staged --no-banner --redact
+    # Allowlist: personal email from chezmoi data or a GitHub noreply address, so a
+    # work identity can't leak into this public repo. See docs/git.md.
+    git-email:
+      run: scripts/check-git-email.sh commit
 
 # Enforce gitmoji + Conventional Commits (CLAUDE.md) without Node — no commitlint,
 # per ADR 0007 (node-free toolchain). {1} is the commit-message file; auto-generated
@@ -57,5 +61,9 @@ commit-msg:
 # secrets in earlier commits or a `git commit --no-verify` that skipped pre-commit.
 pre-push:
   commands:
+    # Same allowlist over every commit being pushed (lefthook passes git's stdin).
+    git-email:
+      run: scripts/check-git-email.sh push
+      use_stdin: true
     secrets:
       run: just secrets
