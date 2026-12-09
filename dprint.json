@@ -11,7 +11,6 @@
     "**/node_modules",
     "home/dot_config/noctalia/**",
     "home/dot_config/zed/**",
-    "home/dot_config/rtk/**",
     "images/**",
     ".agents/**",
     ".gemini/**",

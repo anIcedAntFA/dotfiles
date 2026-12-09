@@ -4,7 +4,6 @@
 # replacement, so it knows which search visibility it is running at.
 #
 #   refused   grep -rn foo docs        find . -name '*.md'
-#             rtk grep -rn foo docs    rtk find . -name x
 #   allowed   cmd | grep foo           grep foo file.txt     git grep foo
 #             command grep -r foo .    command find . -perm -u+x
 #
@@ -63,11 +62,6 @@ check() {
 
 	local segment="$*" tool=$1 arg
 	shift
-	# `rtk grep` / `rtk find` typed by hand are judged as grep / find.
-	if [ "$tool" = rtk ] && (($#)); then
-		tool=$1
-		shift
-	fi
 
 	case $tool in
 	find) offend find "$segment" ;;
