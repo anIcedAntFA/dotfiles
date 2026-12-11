@@ -33,7 +33,7 @@ jobs:
 
       # Go for the tools/ modules (`just check-go`). Not in mise.toml: Go is a
       # daily runtime there (global config), so CI provisions it itself.
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
           cache-dependency-path: tools/*/go.sum
