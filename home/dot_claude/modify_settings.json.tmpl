@@ -1,0 +1,210 @@
+#!/usr/bin/env bash
+# Merge the agent-safety baseline into ~/.claude/settings.json (chezmoi modify_
+# script: chezmoi renders this template, feeds the current file on stdin, and
+# writes whatever this prints to stdout as the new file).
+#
+# Why merge instead of owning the file: Claude Code rewrites settings.json
+# itself (enabled plugins, model, theme, the permission allow-list it grows as
+# you approve commands). A tracked copy would drift after every UI change
+# (same reasoning as ADR 0012). So the baseline below is applied on top of
+# whatever is there, and every key it does not name is left alone.
+#
+# Merge rules:
+#   permissions  shallow merge: deny/ask/defaultMode come from the baseline,
+#                a live `allow` list survives
+#   env          shallow merge: baseline keys win, other live keys survive
+#   sandbox, hooks, statusLine, attribution, cleanupPeriodDays
+#                replaced by the baseline
+#   everything else (plugins, model, theme, ...) untouched
+#
+# Idempotent: running it on its own output changes nothing. Empty stdin (no
+# file yet) starts from {}. See docs/adr/0028 and docs/claude-code.md.
+set -euo pipefail
+
+baseline=$(
+	cat <<'JSON'
+{
+  "permissions": {
+    "defaultMode": "auto",
+    "deny": [
+      "Bash(gopass cat*)",
+      "Bash(gopass otp*)",
+      "Bash(gopass show*)",
+      "Edit(~/.claude.json)",
+      "Read(~/.claude.json)",
+      "Edit(~/.claude/.credentials.json)",
+      "Read(~/.claude/.credentials.json)",
+      "Edit(~/.claude.work/.credentials.json)",
+      "Read(~/.claude.work/.credentials.json)",
+      "Edit(~/.config/fish/local.fish)",
+      "Read(~/.config/fish/local.fish)",
+      "Edit(~/.config/fish/secrets/**)",
+      "Read(~/.config/fish/secrets/**)",
+      "Edit(~/.config/glab-cli/**)",
+      "Read(~/.config/glab-cli/**)",
+      "Edit(~/.docker/config.json)",
+      "Read(~/.docker/config.json)",
+      "Edit(~/.gnupg/**)",
+      "Read(~/.gnupg/**)",
+      "Edit(~/.local/share/gopass/**)",
+      "Read(~/.local/share/gopass/**)",
+      "Edit(~/.npmrc)",
+      "Read(~/.npmrc)",
+      "Edit(~/.ssh/github)",
+      "Read(~/.ssh/github)",
+      "Edit(~/.ssh/gitlab)",
+      "Read(~/.ssh/gitlab)",
+      "Edit(~/.ssh/id_*)",
+      "Read(~/.ssh/id_*)",
+      "Edit(~/.ssh/private_aur)",
+      "Read(~/.ssh/private_aur)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude.work/settings.json)",
+      "mcp__claude_ai_Microsoft_365__outlook_send_mail",
+      "mcp__claude_ai_Microsoft_365__outlook_send_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_forward_mail",
+      "mcp__claude_ai_Microsoft_365__outlook_create_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_create_reply_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_create_reply_all_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_update_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_delete_draft",
+      "mcp__claude_ai_Microsoft_365__outlook_batch_delete_messages",
+      "mcp__claude_ai_Microsoft_365__outlook_trash_thread",
+      "mcp__claude_ai_Microsoft_365__outlook_untrash_thread",
+      "mcp__claude_ai_Microsoft_365__outlook_modify_labels",
+      "mcp__claude_ai_Microsoft_365__outlook_modify_thread_labels",
+      "mcp__claude_ai_Microsoft_365__outlook_batch_modify_labels",
+      "mcp__claude_ai_Microsoft_365__outlook_create_label",
+      "mcp__claude_ai_Microsoft_365__outlook_update_label",
+      "mcp__claude_ai_Microsoft_365__outlook_delete_label",
+      "mcp__claude_ai_Microsoft_365__outlook_create_filter",
+      "mcp__claude_ai_Microsoft_365__outlook_delete_filter",
+      "mcp__claude_ai_Microsoft_365__outlook_set_vacation",
+      "mcp__claude_ai_Microsoft_365__outlook_create_event",
+      "mcp__claude_ai_Microsoft_365__outlook_update_event",
+      "mcp__claude_ai_Microsoft_365__outlook_delete_event",
+      "mcp__claude_ai_Microsoft_365__outlook_respond_to_event",
+      "mcp__claude_ai_Microsoft_365__sharepoint_upload_file",
+      "mcp__claude_ai_Microsoft_365__sharepoint_update_file",
+      "mcp__claude_ai_Microsoft_365__sharepoint_create_folder",
+      "mcp__claude_ai_Microsoft_365__sharepoint_copy_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_move_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_rename_item",
+      "mcp__claude_ai_Microsoft_365__sharepoint_delete_item",
+      "mcp__claude_ai_Microsoft_365__teams_create_chat",
+      "mcp__claude_ai_Microsoft_365__teams_send_chat_message",
+      "mcp__claude_ai_Microsoft_365__teams_send_channel_message",
+      "mcp__claude_ai_Microsoft_365__teams_reply_channel_message"
+    ],
+    "ask": [
+      "Bash(docker *)",
+      "Bash(podman *)",
+      "Bash(git push*)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "network": {
+      "allowedDomains": [
+        "registry.npmjs.org",
+        "github.com",
+        "codeload.github.com",
+        "objects.githubusercontent.com",
+        "*.githubusercontent.com",
+        "proxy.golang.org",
+        "sum.golang.org"
+      ]
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/.local/share/pnpm/package-manager-store",
+        "~/.local/share/pnpm/store",
+        "~/.cache/pnpm",
+        "~/.cache/dprint",
+        "/run/user/{{ .chezmoi.uid }}/pnpm-store-operation-locks-{{ .chezmoi.uid }}",
+        "/run/user/{{ .chezmoi.uid }}/pnpm-dir-locks-{{ .chezmoi.uid }}"
+      ],
+      "denyRead": [
+        "~/.npmrc",
+        "~/.ssh",
+        "~/.config/fish/secrets",
+        "~/.config/fish/local.fish",
+        "~/.docker/config.json",
+        "~/.config/glab-cli",
+        "~/.claude/.credentials.json",
+        "~/.claude.work/.credentials.json",
+        "~/.claude.json",
+        "~/.local/share/gopass",
+        "~/.gnupg"
+      ]
+    },
+    "excludedCommands": [
+      "git commit *",
+      "git fetch *",
+      "git rebase *"
+    ]
+  },
+  "env": {
+    "DISABLE_TELEMETRY": "1",
+    "DISABLE_ERROR_REPORTING": "1"
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/search-guard.sh"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/precompact.sh"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash {{ .chezmoi.homeDir }}/.claude/hooks/after-compact.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash {{ .chezmoi.homeDir }}/.claude/statusline-command.sh"
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "cleanupPeriodDays": 400
+}
+JSON
+)
+
+current=$(cat)
+[ -n "$current" ] || current='{}'
+
+jq --argjson base "$baseline" '
+  .permissions = ((.permissions // {}) + $base.permissions)
+  | .env = ((.env // {}) + $base.env)
+  | .sandbox = $base.sandbox
+  | .hooks = $base.hooks
+  | .statusLine = $base.statusLine
+  | .attribution = $base.attribution
+  | .cleanupPeriodDays = $base.cleanupPeriodDays
+' <<<"$current"

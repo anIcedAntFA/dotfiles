@@ -187,7 +187,8 @@ _Avoid_: calling it a mode, or a prefix key.
 **Key table**:
 A Ghostty _named_ set of bindings (`resize/h=…`) that stays active until
 `deactivate_key_table`. Sticky, and Ghostty renders **no indicator** for it — the
-only cue is what the keys do. Owned by the Ghostty layer.
+only cue is what the keys do. Owned by the Ghostty layer. (WezTerm, its stand-in
+on a **Windows host**, has the same two concepts and does show which is active.)
 _Avoid_: conflating with a leader (that one is one-shot) or a zellij mode.
 
 **zellij mode**:
@@ -427,6 +428,13 @@ The one directory under which everything is "work". A single boundary selects bo
 the work **Identity** and the work **Account**, so they cannot disagree about
 whether a path is company work.
 _Avoid_: work dir, company folder; defining a second boundary per tool.
+
+**Agent kit**:
+A separate, company-side bundle of agent configuration (rules, subagents, skills,
+hooks, agent settings) that takes over both **Accounts** on the `work` machine. On
+other machines this repo supplies the personal equivalent, so the two overlap by
+design. Never named in this repo.
+_Avoid_: naming it; "plugin" (only one of the forms it ships in); profile.
 
 ## Browser
 

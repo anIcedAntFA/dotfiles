@@ -7,9 +7,10 @@ the metal, Arch Linux inside WSL2 for everything terminal-shaped.
 - **Terms** (_Desktop host_, _WSL guest_, _Windows host_): [CONTEXT.md](../CONTEXT.md)
 - **Per-tool evidence** (versions, licences, sources): [research/windows-migration.md](research/windows-migration.md)
 
-> **Status: written on Linux, not yet run on Windows.** Everything in
-> [What to verify on Windows](#what-to-verify-on-windows) is still open. Tick the
-> boxes as you go and fix this page where reality disagrees.
+> **Status: in progress on the work box (2026-10-13).** The guest is up and the
+> terminal runs in it; the open boxes in
+> [What to verify on Windows](#what-to-verify-on-windows) are what is left. Tick
+> them as you go and fix this page where reality disagrees.
 
 ## The split
 
@@ -117,10 +118,19 @@ Run in order. Each step that needs an elevated terminal says so.
    | `windows/glazewm/config.yaml`          | `%USERPROFILE%\.glzr\glazewm\config.yaml`    |
    | `windows/wezterm/wezterm.lua`          | `%USERPROFILE%\.config\wezterm\wezterm.lua`  |
    | `home/dot_config/ghostty/backgrounds/` | `%USERPROFILE%\.config\wezterm\backgrounds\` |
+   | `home/dot_config/zed/*.json`           | `%APPDATA%\Zed\`                             |
 
    WezTerm is a port of the Ghostty config: same palettes, background images,
    light/dark follow and `Alt` keybinds. It opens straight into the Arch guest
-   once that distro exists, and in PowerShell until then. The **nightly** build
+   once that distro exists, and in PowerShell until then. Two deliberate
+   differences: the cursor is a block (WezTerm's bar is a hairline), and the
+   tab bar is always shown, because its right edge names the active modal
+   layer — `LEADER` after `Alt+Space`, `RESIZE` inside the resize key table.
+
+   The Zed files are **App-owned config**: once Zed on Windows rewrites them,
+   copy back into the repo rather than over them. Zed reads settings and keymap
+   on the Windows side even for a folder opened over its WSL remote — the
+   guest's `~/.config/zed` plays no part. The **nightly** build
    is used on purpose — the last tagged release is from February 2024. Ghostty
    has no Windows build; Windows Terminal and Alacritty were passed over because
    neither does a per-mode background image.
@@ -132,7 +142,11 @@ Run in order. Each step that needs an elevated terminal says so.
    Palette to `Win+D` if GlazeWM leaves that key free.
 
 6. **Editors:** VS Code with the _WSL_ extension, or Zed's WSL remote — both open
-   folders that live in the guest. Settings: turn on Settings Sync, or copy
+   folders that live in the guest. Each installer puts a launcher on the guest's
+   `PATH`, so `code .` and `zed .` typed in the guest open that folder in the
+   Windows editor, connected to the guest; Zed's launcher is a script that runs
+   `zed.exe --wsl <user>@<distro>`. The fish `zed` alias steps aside when there
+   is no `zeditor` to point at. Settings: turn on Settings Sync, or copy
    `home/dot_config/Code/User/settings.json` across. Zed's files go to
    `%APPDATA%\Zed\` — the one-line copy is in
    [zed.md](zed.md#windows-host--wsl-guest); the guest's own copy, read by Zed's
@@ -168,6 +182,11 @@ Run in order. Each step that needs an elevated terminal says so.
    sudo cp "$(chezmoi source-path)/../etc/wsl.conf" /etc/wsl.conf
    ```
 
+   `chezmoi init` leaves its own clone in `~/.local/share/chezmoi`. Once the
+   repo is also cloned under `ghqRoot` (step 6), replace that clone with the
+   symlink from [chezmoi.md](chezmoi.md) — until then, edits in the working
+   copy never reach `$HOME`.
+
 4. **Packages:**
 
    ```sh
@@ -177,8 +196,9 @@ Run in order. Each step that needs an elevated terminal says so.
    ```
 
    `yay` is an EndeavourOS package, not an Arch one — build it from the AUR
-   first if `packages/aur-wsl.txt` is wanted. `rtk` and `lefthook` are in
-   neither; install them as on Linux ([rtk.md](rtk.md), `mise install`).
+   first if `packages/aur-wsl.txt` is wanted. `lefthook` is in neither list. The
+   runtimes and this repo's dev tools (`just`, `dprint`, `lefthook`…) come from
+   mise: `mise install` in `~`, then `mise trust && mise install` in the repo.
 
 5. **Restart the guest** so `wsl.conf` and the new shell take effect:
    `wsl --shutdown` from PowerShell, then open the Arch profile.
@@ -187,17 +207,29 @@ Run in order. Each step that needs an elevated terminal says so.
    under `/mnt/c` — cross-OS file access is the slow path, and NTFS loses modes
    and case sensitivity.
 
-7. **Docker:** `sudo systemctl enable --now docker` and add yourself to the
-   `docker` group. No Docker Desktop, so no licence question.
+7. **Docker:** the engine runs inside the guest — no Docker Desktop, so no
+   licence question:
+
+   ```sh
+   sudo systemctl enable --now docker
+   sudo usermod -aG docker "$USER"     # then restart the guest
+   ```
+
+   If Docker Desktop is already on the Windows host, keep it stopped and leave
+   its WSL integration off for this distro, or two `docker` clients end up on
+   `PATH`; uninstall it once the checklist is ticked.
+
+8. **Work CA certs:** put them back into the trust anchors —
+   [certs.md](certs.md).
 
 ## What to verify on Windows
 
 Nothing below could be checked from Linux.
 
 - [ ] Account rights: local admin, on-demand elevation, or neither?
-- [ ] `wsl --status` works and `wsl --install archlinux` is allowed by policy.
-      _2026-10-12: works — WSL 2, an `Ubuntu-22.04` distro is already the
-      default. The Arch install is still untried._
+- [x] `wsl --status` works and `wsl --install archlinux` is allowed by policy.
+      _2026-10-12: works — WSL 2, an `Ubuntu-22.04` distro was already the
+      default. 2026-10-13: Arch installed and set as the default._
 - [x] `manage-bde -status C:` — is BitLocker on, or about to be? If so, stop
       mounting Windows volumes from Linux. _2026-10-12: off, fully decrypted._
 - [x] `powercfg /a` — Fast Startup / hibernation state; may it be turned off?
@@ -207,23 +239,32 @@ Nothing below could be checked from Linux.
       _2026-10-12: v1.29.380. Reaching the source is still untried._
 - [ ] Is a third-party window manager allowed? GlazeWM starts and takes the
       `Win` binds (`Win+L` cannot be rebound; `Win+digit` should be).
-- [ ] WezTerm loads `wezterm.lua` without a config error and opens in the Arch
-      guest (domain `WSL:archlinux`).
-- [ ] WezTerm: the background image shows, and palette + image flip when
-      Windows switches light/dark.
+- [x] WezTerm loads `wezterm.lua` without a config error and opens in the Arch
+      guest (domain `WSL:archlinux`). _2026-10-13: yes, after one fix — a
+      background layer's `vertical_align` takes `Middle`, not `Center`._
+- [x] WezTerm: the background image shows, and palette + image flip when
+      Windows switches light/dark. _2026-10-13: yes, switched by hand; the
+      scheduled switch (PowerToys Light Switch) is untried._
 - [ ] WezTerm: `Alt+Space` works as the leader (Windows uses it for the window
       menu) and the `Alt` binds do not collide with GlazeWM.
 - [ ] Networking inside the guest with the VPN up. If it fails, uncomment the
       three lines in `.wslconfig`.
 - [ ] `gopass ls` decrypts one secret; `git commit -S` signs; `ssh -T` reaches
       both git hosts — **before** anything on the Linux side is removed.
+      _2026-10-13: `ssh -T` reaches GitHub and `git commit -S` signs (SSH key);
+      gopass has no store yet, the work git host is untried._
 - [ ] Claude Code inside the guest: both accounts (`claude`, `claude-work`), the
       search-guard hook, the status line.
 - [ ] `wl-copy` / `wl-paste` reach the Windows clipboard through WSLg (used by
-      `dot-clip-copy` / `dot-clip-paste`).
+      `dot-clip-copy` / `dot-clip-paste`). _2026-10-13: they round-trip inside
+      the guest; pasting into a Windows app is untried._
 - [ ] fish theme: `auto-sync-theme` is a no-op without dconf, so the guest keeps
       whichever theme was last chosen. Decide whether to pin one.
-- [ ] Fonts: JetBrainsMono Nerd Font renders prompt glyphs in WezTerm.
+- [x] Fonts: JetBrainsMono Nerd Font renders prompt glyphs in WezTerm.
+- [ ] WezTerm: the tab bar follows the palette, and `LEADER` / `RESIZE` show at
+      its right edge while those layers are active. _2026-10-13: the block
+      cursor and `LEADER` show; `RESIZE` and the light palette are unconfirmed._
+- [x] `zed .` in the guest opens the folder in Windows Zed over its WSL remote.
 
 ## References
 

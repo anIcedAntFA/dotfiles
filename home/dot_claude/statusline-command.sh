@@ -81,14 +81,25 @@ if [ -n "$model" ]; then
 	line="${line}${sep}${seg}"
 fi
 
+# Context: used tokens / window, then % left before auto-compact. The window is
+# autoCompactWindow when set (work: 300k), so colour by absolute tokens:
+# yellow from 200k, red from 250k (the handoff rule).
 if [ -n "$remaining" ]; then
 	r=$(printf '%.0f' "$remaining")
-	if [ "$r" -gt 80 ]; then
-		c="${green}"
-	elif [ "$r" -gt 70 ]; then
-		c="${yellow}"
-	else c="${red}"; fi
-	line="${line}${sep}${c}ctx: ${r}%${reset}"
+	used=$(echo "$input" | "$JQ" -r '.context_window.current_usage // empty | ((.input_tokens // 0) + (.cache_creation_input_tokens // 0) + (.cache_read_input_tokens // 0))')
+	size=$(echo "$input" | "$JQ" -r '.context_window.context_window_size // empty')
+	if [ -n "$used" ] && [ "$used" -gt 0 ] 2>/dev/null; then
+		if [ "$used" -ge 250000 ]; then
+			c="${red}"
+		elif [ "$used" -ge 200000 ]; then
+			c="${yellow}"
+		else c="${green}"; fi
+		txt="ctx: $((used / 1000))k"
+		[ -n "$size" ] && txt="${txt}/$((size / 1000))k"
+		line="${line}${sep}${c}${txt} · ${r}%${reset}"
+	else
+		line="${line}${sep}${dim}ctx: ${r}%${reset}"
+	fi
 fi
 
 if [ -n "$five_pct" ]; then

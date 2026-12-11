@@ -86,8 +86,6 @@ home/dot_local/share/applications/userapp-*.desktop
 .claude/
 .agents/
 .gemini/
-# rtk: track filters.toml (shareable), but not config.toml (machine/telemetry state)
-home/dot_config/rtk/config.toml
 **/.claude/settings.local.json
 skills-lock.json
 

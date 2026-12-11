@@ -4,11 +4,11 @@
 # replacement, so it knows which search visibility it is running at.
 #
 #   refused   grep -rn foo docs        find . -name '*.md'
-#             rtk grep -rn foo docs    rtk find . -name x
 #   allowed   cmd | grep foo           grep foo file.txt     git grep foo
 #             command grep -r foo .    command find . -perm -u+x
 #
 # `command …` is the deliberate escape hatch for what rg/fd cannot express.
+# One refusal lists every offending segment, so a single retry can fix all.
 # Shared by both accounts (docs/claude-code.md), so it depends on jq only and
 # fails open: any parse problem lets the command through.
 #
@@ -27,6 +27,10 @@ command -v jq >/dev/null || exit 0
 cmd=$(jq -r '.tool_input.command // empty' 2>/dev/null) || exit 0
 [ -n "$cmd" ] || exit 0
 
+offenses=()
+need_grep=0
+need_find=0
+
 deny() {
 	jq -n --arg reason "$1" '{
 		hookSpecificOutput: {
@@ -36,6 +40,12 @@ deny() {
 		}
 	}'
 	exit 0
+}
+
+# Remember one offending segment; the verdict is given once, after the scan.
+offend() {
+	offenses+=("- \`$2\`")
+	if [ "$1" = grep ]; then need_grep=1; else need_find=1; fi
 }
 
 # Judge one simple command, given as its words.
@@ -50,25 +60,23 @@ check() {
 	done
 	(($#)) || return 0
 
-	local tool=$1 arg
+	local segment="$*" tool=$1 arg
 	shift
-	# `rtk grep` / `rtk find` typed by hand are judged as grep / find.
-	if [ "$tool" = rtk ] && (($#)); then
-		tool=$1
-		shift
-	fi
 
 	case $tool in
-	find) deny "$FIND_MSG" ;;
+	find) offend find "$segment" ;;
 	grep | egrep | fgrep)
+		local recursive=0
 		for arg in "$@"; do
 			case $arg in
 			--) break ;;
-			--recursive | --dereference-recursive) deny "$GREP_MSG" ;;
+			--recursive | --dereference-recursive) recursive=1 ;;
 			--*) ;;
-			-*[rR]*) deny "$GREP_MSG" ;;
+			-*[rR]*) recursive=1 ;;
 			esac
+			((recursive)) && break
 		done
+		((recursive)) && offend grep "$segment"
 		;;
 	esac
 	return 0
@@ -142,3 +150,10 @@ for ((i = 0; i < len; i++)); do
 	esac
 done
 end_command
+
+((${#offenses[@]})) || exit 0
+reason="search-guard: refused ${#offenses[@]} segment(s). Fix every one, then retry once:"
+for line in "${offenses[@]}"; do reason+=$'\n'"$line"; done
+((need_grep)) && reason+=$'\n\n'"$GREP_MSG"
+((need_find)) && reason+=$'\n\n'"$FIND_MSG"
+deny "$reason"

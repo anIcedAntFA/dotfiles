@@ -254,16 +254,17 @@ Larger decisions are recorded as [ADRs](docs/adr/).
 <details>
 <summary>Editors & development — Zed, VS Code, runtimes, AI agents</summary>
 
-| Guide                                 | About                                                         |
-| ------------------------------------- | ------------------------------------------------------------- |
-| [zed.md](docs/zed.md)                 | Curated config, per-mode font weight, keymap cheat-sheet      |
-| [vscode.md](docs/vscode.md)           | Themes, custom.css font weight, formatter routing, extensions |
-| [waterfox.md](docs/waterfox.md)       | Install, pinned profile, policies, vertical tabs              |
-| [mise.md](docs/mise.md)               | Global runtimes vs this repo's pinned tooling                 |
-| [git.md](docs/git.md)                 | Identities, `includeIf`, SSH commit signing                   |
-| [docker.md](docs/docker.md)           | Engine setup, rootless use, daemon config                     |
-| [claude-code.md](docs/claude-code.md) | Personal + work accounts, the `rg`/`fd` search rule           |
-| [rtk.md](docs/rtk.md)                 | Token proxy for AI agents, and what compression costs         |
+| Guide                                             | About                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------- |
+| [zed.md](docs/zed.md)                             | Curated config, per-mode font weight, keymap cheat-sheet      |
+| [vscode.md](docs/vscode.md)                       | Themes, custom.css font weight, formatter routing, extensions |
+| [waterfox.md](docs/waterfox.md)                   | Install, pinned profile, policies, vertical tabs              |
+| [mise.md](docs/mise.md)                           | Global runtimes vs this repo's pinned tooling                 |
+| [git.md](docs/git.md)                             | Identities, `includeIf`, SSH commit signing                   |
+| [docker.md](docs/docker.md)                       | Engine setup, rootless use, daemon config                     |
+| [claude-code.md](docs/claude-code.md)             | Personal + work accounts, rules, subagents, safety baseline   |
+| [work-and-personal.md](docs/work-and-personal.md) | Keeping work and personal apart on one machine                |
+| [rtk.md](docs/rtk.md)                             | Why I dropped the token proxy for AI agents (RTK)             |
 
 </details>
 
@@ -335,7 +336,7 @@ Heavy inspiration from:
 
 Wallpaper sources and licences: [images/wallpaper/CREDITS.md](images/wallpaper/CREDITS.md).
 
-Many thanks to my colleagues at **NDVN** for introducing me to Linux and guiding
+Many thanks to my colleagues for introducing me to Linux and guiding
 me along the way. You're amazing and kind. 🙏
 
 ## License

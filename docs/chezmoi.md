@@ -139,7 +139,7 @@ Go cluster by cluster, low-risk first (`~/.config/git`, `~/.config/fish`): `diff
 `apply <path>` → verify → next.
 
 > [!NOTE]
-> **Orphans.** A path chezmoi _stops_ referencing — e.g. an old `~/.config/git/config-ndvn`
+> **Orphans.** A path chezmoi _stops_ referencing — e.g. an old `~/.config/git/config-<company>`
 > after the include switches to `~/.config/git/config-work` — is **not** deleted. chezmoi
 > never removes unmanaged files. Confirm the replacement works, then `rm` the orphan
 > yourself (or `chezmoi destroy` while it was still managed).
@@ -172,7 +172,7 @@ chezmoi chattr +private,+template ~/.ssh/config
 > interpolate `.data` into a filename. So the work-identity file is always
 > `~/.config/git/config-work` (from `dot_config/git/config-work.tmpl`) — even though its
 > _contents_ and the `includeIf` directory _are_ templated from your answers. Seeing
-> `path = ./config-work` while your company slug is `ndvn` is **correct**:
+> `path = ./config-work` while your company slug is `<company>` is **correct**:
 > the `gitdir` uses your value, the filename is a fixed convention. See [git.md](git.md).
 
 ## Templates + your machine data

@@ -5,7 +5,12 @@ if status is-interactive
     alias gg="ghq get"
     alias cl=clear
     alias cfg=~/.config
-    alias zed=zeditor
+    # Arch names Zed's binary `zeditor`. On a WSL guest there is none: Windows
+    # Zed puts its own `zed` launcher on PATH, which opens the folder over its
+    # WSL remote — an alias would shadow it.
+    if type -q zeditor
+        alias zed=zeditor
+    end
     alias ff=fastfetch
     alias rf=refresh
     alias pw=gopass
@@ -62,9 +67,11 @@ end
 # pnpm end
 
 # CLI hygiene: silence gh's "new release" nags; opt out of telemetry.
-# DO_NOT_TRACK is a cross-tool standard (gh and many other CLIs honor it).
+# DO_NOT_TRACK is a cross-tool standard (gh and many other CLIs honor it);
+# wrangler (Cloudflare) ignores it and has its own switch.
 set -gx GH_NO_UPDATE_NOTIFIER 1
 set -gx DO_NOT_TRACK 1
+set -gx WRANGLER_SEND_METRICS false
 
 # ripgrep reads no XDG path on its own — point it at the tracked config.
 set -gx RIPGREP_CONFIG_PATH ~/.config/ripgrep/config
