@@ -46,10 +46,9 @@
 
   "logo": {
     "type": "command-raw",
-    "source": "$HOME/.config/fastfetch/random-logo {{ $sub }}",
-    // Pin ONE logo instead of the rotation — useful for a screenshot, or when
-    // you are iterating on a piece of art:
-    //   "source": "$HOME/.config/fastfetch/random-logo {{ $sub }} yay",
+    "source": "$HOME/.config/fastfetch/random-logo {{ $sub }}{{ with get . "fastfetchLogo" }} {{ . }}{{ end }}",
+    // Pin ONE logo instead of the rotation by setting `fastfetchLogo` in
+    // ~/.config/chezmoi/chezmoi.toml (e.g. "yay"); empty or unset rotates.
     // Note it still goes through the script. A mask logo (logos/pc/yay.txt) is
     // NOT printable on its own — it is a grid of colour-region letters that has
     // to be resolved against the light/dark palette first — so `"type":

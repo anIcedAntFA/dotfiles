@@ -98,8 +98,14 @@ just preview-logo nuxcut
 shuffling, which is what `preview-logo` uses and what you want for a screenshot:
 
 ```sh
-random-logo pc yay          # or set it as logo.source in config.jsonc
+random-logo pc yay
 ```
+
+To pin one on a machine for good, set `fastfetchLogo = "yay"` under `[data]` in
+`~/.config/chezmoi/chezmoi.toml` (a fresh `chezmoi init` prompts for it). The
+template adds it as that second argument; empty or unset keeps the shuffle.
+Editing `logo.source` in the rendered `config.jsonc` instead would be undone by
+the next `chezmoi apply`.
 
 Note it still goes through the script. `"type": "file-raw"` with a path does
 **not** work for a mask — a mask is a grid of colour-region letters, so fastfetch
