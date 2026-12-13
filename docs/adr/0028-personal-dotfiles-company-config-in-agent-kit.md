@@ -39,7 +39,7 @@ Safety layers on a non-work machine:
 - **Settings are merged, not owned.** Claude Code rewrites `settings.json`
   (plugins, model, theme), so a `modify_` script merges a readable baseline into
   the live file and leaves every other key alone
-  ([`modify_settings.json.tmpl`](../../home/dot_claude/modify_settings.json.tmpl)).
+  ([`modify_private_settings.json.tmpl`](../../home/dot_claude/modify_private_settings.json.tmpl)).
 - **Plugins are installed by hand.** `claude plugin` writes them, so chezmoi does
   not track them ([docs/claude-code.md](../claude-code.md#plugins-install-by-hand)).
 - **The gopass store stays local**, with an off-machine backup. It is not synced to

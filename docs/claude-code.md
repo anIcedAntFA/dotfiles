@@ -82,7 +82,7 @@ What stays per-Account whatever the machine: `.credentials.json` (the login),
 
 Claude Code rewrites `settings.json` itself (plugins, model, theme, the allow-list
 it grows as you approve commands), so a tracked copy would drift. Instead
-[`modify_settings.json.tmpl`](../home/dot_claude/modify_settings.json.tmpl) is a
+[`modify_private_settings.json.tmpl`](../home/dot_claude/modify_private_settings.json.tmpl) is a
 chezmoi `modify_` script: chezmoi feeds it the current file on stdin and writes
 its stdout back. The baseline is a readable JSON heredoc inside it.
 
@@ -94,12 +94,20 @@ its stdout back. The baseline is a readable JSON heredoc inside it.
 
 The baseline denies reading and editing secret files, asks before `docker`,
 `podman` and `git push`, turns the sandbox on with `failIfUnavailable` and a
-network allowlist, and excludes `git commit`, `git fetch` and `git rebase` from
-the sandbox (they need SSH). Running it twice gives the same file. Test it without
-applying:
+network allowlist, and excludes `git commit`, `git fetch`, `git pull`, `git push`
+and `git rebase` from the sandbox (they need SSH, and the sandbox hides `~/.ssh`).
+`git push` still asks first: the `ask` rule applies whether or not the sandbox
+does. The sandbox may also write to the Go build and module caches, so
+`just check` runs inside it. Running it twice gives the same file.
+
+The sandbox needs `bubblewrap` and `socat` on Linux. With `failIfUnavailable`, a
+machine missing either one refuses every Bash call, so both are listed in
+`packages/pacman-explicit.txt` and `pacman-wsl.txt`.
+
+Test it without applying:
 
 ```sh
-chezmoi execute-template < home/dot_claude/modify_settings.json.tmpl > "$TMPDIR/m.sh"
+chezmoi execute-template < home/dot_claude/modify_private_settings.json.tmpl > "$TMPDIR/m.sh"
 bash "$TMPDIR/m.sh" < ~/.claude/settings.json | jq .
 ```
 
@@ -203,7 +211,7 @@ exported by the wrapper and inherited by the statusline subprocess.
 - `rules/`, `agents/`, `skills/git-workflow`, `skills/handoff`, `hooks/`,
   `statusline-command.sh` — hand-authored, generic, no per-machine value. The
   statusline only reads `$CLAUDE_CONFIG_DIR` and matches a generic `*/.claude.work`;
-- `modify_settings.json.tmpl` — the [baseline merge](#safety-baseline-settingsjson);
+- `modify_private_settings.json.tmpl` — the [baseline merge](#safety-baseline-settingsjson);
 - the fish functions in `home/dot_config/fish/functions/` — `claude.fish.tmpl`
   renders `{{ .ghqCompanyRoot }}` per machine, so the company path stays out of the
   source (same pattern as [git.md](git.md) and [vpn.md](vpn.md)).
