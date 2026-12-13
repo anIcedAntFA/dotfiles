@@ -436,6 +436,14 @@ other machines this repo supplies the personal equivalent, so the two overlap by
 design. Never named in this repo.
 _Avoid_: naming it; "plugin" (only one of the forms it ships in); profile.
 
+**Safety baseline**:
+The fixed set of agent settings this repo merges into an **Account**'s settings —
+what the agent may not read, what it must ask before, and where it is fenced in.
+It is laid _over_ whatever the Account already holds, never in place of it. On the
+`work` machine the **Agent kit** supplies its own and this one is not applied.
+_Avoid_: "agent kit" for it (that is the company-side bundle); "settings" bare (the
+Account's settings hold far more than the baseline); "policy".
+
 ## Browser
 
 **Policies layer** vs **Profile layer** (where Waterfox config lives):
