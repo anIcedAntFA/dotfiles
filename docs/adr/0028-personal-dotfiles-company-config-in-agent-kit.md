@@ -25,7 +25,7 @@ are synced by hand in both directions.
 
 Safety layers on a non-work machine:
 
-- **Permission deny rules** on secret files (SSH keys, `.npmrc`, gopass store,
+- **Permission deny rules** on secret files (all of `~/.ssh`, `.npmrc`, gopass store,
   GPG home, fish secrets, Claude credentials) and on `gopass show/cat/otp`.
 - **Sandbox** with `failIfUnavailable`, so a missing sandbox stops the session
   instead of running unprotected, a domain allowlist for network, and `denyRead`
@@ -33,7 +33,8 @@ Safety layers on a non-work machine:
 - **`run-untrusted`** for code from a repo you do not trust: a throwaway docker
   container with `--network none`, a read-only root, all capabilities dropped,
   running as your uid, with only the current directory mounted.
-- **`git commit`, `git fetch` and `git rebase` are excluded from the sandbox.**
+- **`git commit`, `git fetch`, `git pull`, `git push` and `git rebase` are
+  excluded from the sandbox.**
   They need SSH signing and ssh. Accepted risk: git hooks run unsandboxed on
   those commands.
 - **Settings are merged, not owned.** Claude Code rewrites `settings.json`

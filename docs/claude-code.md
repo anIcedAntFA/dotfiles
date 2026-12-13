@@ -92,13 +92,19 @@ its stdout back. The baseline is a readable JSON heredoc inside it.
 | `sandbox`, `hooks`, `statusLine`, `attribution`, `cleanupPeriodDays` | replaced by the baseline                                            |
 | everything else                                                      | untouched                                                           |
 
-The baseline denies reading and editing secret files, asks before `docker`,
-`podman` and `git push`, turns the sandbox on with `failIfUnavailable` and a
-network allowlist, and excludes `git commit`, `git fetch`, `git pull`, `git push`
-and `git rebase` from the sandbox (they need SSH, and the sandbox hides `~/.ssh`).
-`git push` still asks first: the `ask` rule applies whether or not the sandbox
-does. The sandbox may also write to the Go build and module caches, so
-`just check` runs inside it. Running it twice gives the same file.
+The baseline denies reading and editing secret files. All of `~/.ssh` is denied
+rather than key by key, so the Read tool sees what the sandbox lets Bash see, and
+a new key is covered without a new rule; `config` and `allowed_signers` hold
+private hostnames and emails too. Read the rendered SSH config with
+`chezmoi cat ~/.ssh/config`.
+
+It asks before `docker`, `podman` and `git push`, turns the sandbox on with
+`failIfUnavailable` and a network allowlist, and excludes `git commit`,
+`git fetch`, `git pull`, `git push` and `git rebase` from the sandbox (they need
+SSH, and the sandbox hides `~/.ssh`). `git push` still asks first: the `ask` rule
+applies whether or not the sandbox does. The sandbox may also write to the Go
+build and module caches, so `just check` runs inside it. Running it twice gives
+the same file.
 
 The sandbox needs `bubblewrap` and `socat` on Linux. With `failIfUnavailable`, a
 machine missing either one refuses every Bash call, so both are listed in
