@@ -92,3 +92,9 @@ indent_size = 2
 [*.{jpg,jpeg,png,gif,ico,svg,pdf}]
 insert_final_newline = false
 trim_trailing_whitespace = false
+
+# Agent tool state: never formatted, and shfmt must not walk it. Inside the
+# Claude Code sandbox these paths are unreadable placeholders, which would fail
+# `shfmt -f .` (and so `just fmt` / `just check`).
+[{.agents,.claude,.gemini}/**]
+ignore = true

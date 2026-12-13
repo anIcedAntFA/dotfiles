@@ -119,7 +119,8 @@ baseline=$(
         "~/.cache/go-build",
         "~/go/pkg/mod",
         "/run/user/{{ .chezmoi.uid }}/pnpm-store-operation-locks-{{ .chezmoi.uid }}",
-        "/run/user/{{ .chezmoi.uid }}/pnpm-dir-locks-{{ .chezmoi.uid }}"
+        "/run/user/{{ .chezmoi.uid }}/pnpm-dir-locks-{{ .chezmoi.uid }}",
+        "/run/user/{{ .chezmoi.uid }}/just"
       ],
       "denyRead": [
         "~/.npmrc",

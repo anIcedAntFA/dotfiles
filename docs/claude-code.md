@@ -102,9 +102,16 @@ It asks before `docker`, `podman` and `git push`, turns the sandbox on with
 `failIfUnavailable` and a network allowlist, and excludes `git commit`,
 `git fetch`, `git pull`, `git push` and `git rebase` from the sandbox (they need
 SSH, and the sandbox hides `~/.ssh`). `git push` still asks first: the `ask` rule
-applies whether or not the sandbox does. The sandbox may also write to the Go
-build and module caches, so `just check` runs inside it. Running it twice gives
-the same file.
+applies whether or not the sandbox does. Only a plain `git commit …` matches the
+exemption: wrapped in `$(…)` or a pipe it runs sandboxed, cannot read the
+signing key under `~/.ssh`, and fails (write the message to a file and use
+`git commit -F`). Running it twice gives the same file.
+
+The sandbox may write to the Go build and module caches and to `just`'s script
+dir under `/run/user/<uid>`, so `just check` runs inside it. It also blocks
+paths that do not exist yet, such as `.mcp.json` and `.claude/skills`, with
+unreadable placeholders; `dprint.json` excludes `.mcp.json` and `.editorconfig`
+tells `shfmt` to skip `.claude/`, so neither tool trips over them.
 
 The sandbox needs `bubblewrap` and `socat` on Linux. With `failIfUnavailable`, a
 machine missing either one refuses every Bash call, so both are listed in
