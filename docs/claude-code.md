@@ -132,7 +132,6 @@ On a work machine, the agent kit does the Claude side; see its own docs.
 ```sh
 # marketplaces
 claude plugin marketplace add sveltejs/ai-tools
-claude plugin marketplace add cloudflare/skills
 
 # plugins from the built-in official marketplace (install also enables;
 # `claude plugin enable <name>` re-enables one you disabled)
@@ -145,6 +144,16 @@ claude mcp add --scope user playwright -- npx @playwright/mcp@0.0.85
 
 Skills are not installed with `npx skills add`: it pulls unpinned third-party
 instructions into the agent ([ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)).
+
+Stack-specific skills go in the project that uses that stack, not on the
+machine. The Cloudflare set is installed with project scope inside the
+Workers repo, so it lands in that repo's committed `.claude/settings.json`
+and stays out of every other project's skill list:
+
+```sh
+claude plugin marketplace add cloudflare/skills
+claude plugin install cloudflare@cloudflare --scope project
+```
 
 ## Search rule and guard hook
 
