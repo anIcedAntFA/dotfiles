@@ -25,6 +25,10 @@
      the prompt only needs enough to tell one box from another. Kept out of the
      repo for the same reason workGitHost is. */}}
 {{- $hostAlias := promptStringOnce . "hostAlias" "Short hostname label for the shell prompt" "box" -}}
+{{/* fastfetchLogo: pin one banner logo on this box instead of rotating through
+     the subset (a file name under logos/<subset>/, without .txt). Empty rotates.
+     A taste, not a property of the machine profile — see docs/fastfetch.md. */}}
+{{- $fastfetchLogo := promptStringOnce . "fastfetchLogo" "Pin one fastfetch logo (leave empty to rotate)" "" -}}
 
 [data]
     email = {{ $email | quote }}
@@ -40,3 +44,4 @@
     lat = {{ $lat | quote }}
     lng = {{ $lng | quote }}
     hostAlias = {{ $hostAlias | quote }}
+    fastfetchLogo = {{ $fastfetchLogo | quote }}

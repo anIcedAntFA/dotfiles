@@ -25,18 +25,6 @@ The repo is **public** and feeds a blog, so it must stay free of private data.
    the Windows host around a WSL guest): copied by hand, never under `home/`.
 4. **Run `just check` before committing.** It's what CI runs.
 
-## Layout
-
-```text
-home/        chezmoi source (dot_config/, private_dot_ssh/, *.tmpl, .chezmoi.toml.tmpl)
-docs/        per-tool guides + adr/ (Architecture Decision Records)
-packages/    pacman-explicit.txt + aur.txt snapshots
-etc/         /etc system files (manual apply)
-windows/     Windows-host config (manual apply) — see docs/windows.md
-tools/       small Go tools, one module each, built on `chezmoi apply` — ADR 0027
-images/      screenshots & wallpapers
-```
-
 ## Toolchain
 
 - `just fmt` — format everything · `just check` — format-check + lint + secret scan
@@ -76,3 +64,6 @@ images/      screenshots & wallpapers
 - Don't format app-managed configs (e.g. `home/dot_config/noctalia/**` and
   `home/dot_config/zed/**` are excluded in `dprint.json`).
 - A hard-to-reverse decision with real trade-offs → record an ADR in `docs/adr/`.
+- `tools/` holds small Go tools, one module each, compiled into `~/.local/bin`
+  by a `run_onchange_` script on `chezmoi apply`; binaries are never committed —
+  [ADR 0027](docs/adr/0027-go-tools-built-on-apply.md).

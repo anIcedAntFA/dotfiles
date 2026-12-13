@@ -11,12 +11,12 @@
     "**/node_modules",
     "home/dot_config/noctalia/**",
     "home/dot_config/zed/**",
-    "home/dot_config/rtk/**",
     "images/**",
     ".agents/**",
     ".gemini/**",
     ".claude/**",
-    ".docs/**"
+    ".docs/**",
+    ".mcp.json"
   ],
   "plugins": [
     "https://plugins.dprint.dev/json-0.23.0.wasm",

@@ -3,10 +3,18 @@
 Temporary. Delete this file once the checklist in
 [docs/windows.md](docs/windows.md#what-to-verify-on-windows) is fully ticked.
 
-## State as of 2026-10-12
+## State as of 2026-10-13
 
-The repo side is done and committed on `chore/sync-work-machine`; nothing under
-`windows/` has run on a real Windows machine yet. The work box still boots Linux.
+The work box boots Windows; the Arch guest is installed, restored and running
+the chezmoi config, and WezTerm opens in it. Still open:
+
+- **Windows host:** GlazeWM is installed and its config copied, but the `Win` /
+  `Alt` bind checks are still open. IME and PowerToys settings unchecked.
+- **WSL guest:** the work CA certs (step 8); a new GPG key and gopass store.
+  mise, rtk and Docker (step 7) are done; `yay` is skipped until an AUR package
+  is wanted.
+- `~/.local/share/chezmoi.init-clone` is the clone `chezmoi init` made, set
+  aside when the symlink replaced it — delete it once nothing misses it.
 
 ## Next steps
 

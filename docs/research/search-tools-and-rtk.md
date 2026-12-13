@@ -1,5 +1,7 @@
 # Search tools (grep, find, ripgrep, fd), RTK, and Claude Code hook semantics
 
+> **Note (2026-12-09):** rtk was dropped; see [docs/rtk.md](../rtk.md).
+
 Research note — investigated 2026-10-11. Five questions, one section each:
 (1) how Claude Code resolves several `PreToolUse` hooks on one Bash call,
 (2) ripgrep internals and filtering rules, (3) fd internals and filtering rules,

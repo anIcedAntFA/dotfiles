@@ -75,7 +75,7 @@ config.background = {
 		width = "Cover",
 		height = "Cover",
 		horizontal_align = "Center",
-		vertical_align = "Center",
+		vertical_align = "Middle",
 		repeat_x = "NoRepeat",
 		repeat_y = "NoRepeat",
 	},
@@ -86,16 +86,70 @@ config.font = wezterm.font("JetBrainsMono Nerd Font", { weight = "Medium" })
 config.font_size = 14
 
 -- --- Cursor ------------------------------------------------------------------
-config.default_cursor_style = "BlinkingBar"
+-- A block, not Ghostty's bar: Ghostty thickens its bar and sweeps it with a
+-- shader; WezTerm's bar is a hairline that gets lost over the background image.
+config.default_cursor_style = "BlinkingBlock"
 
 -- --- Window ------------------------------------------------------------------
--- No title bar (GlazeWM draws the borders), tabs at the bottom.
+-- No title bar (GlazeWM draws the borders).
 config.window_decorations = "RESIZE"
 config.window_padding = { left = 8, right = 8, top = 8, bottom = 8 }
+config.scrollback_lines = 10000
+
+-- --- Tab bar -----------------------------------------------------------------
+-- Retro bar at the bottom, painted from the palette above so it flips with the
+-- mode. Always shown, even with one tab: its right edge is the only place the
+-- leader / key table indicator below can live.
+local scheme = config.color_schemes[config.color_scheme]
+local bar = {
+	dark = { bg = "#21222c", fg = "#6272a4", hover = "#44475a", accent = "#bd93f9", alert = "#ffb86c" },
+	light = { bg = "#e6e9ef", fg = "#6c6f85", hover = "#ccd0da", accent = "#8839ef", alert = "#fe640b" },
+}
+bar = bar[mode]
+
 config.tab_bar_at_bottom = true
 config.use_fancy_tab_bar = false
-config.hide_tab_bar_if_only_one_tab = true
-config.scrollback_lines = 10000
+config.hide_tab_bar_if_only_one_tab = false
+config.show_new_tab_button_in_tab_bar = false
+config.tab_max_width = 32
+config.colors = {
+	tab_bar = {
+		background = bar.bg,
+		active_tab = { bg_color = bar.accent, fg_color = scheme.background, intensity = "Bold" },
+		inactive_tab = { bg_color = bar.bg, fg_color = bar.fg },
+		inactive_tab_hover = { bg_color = bar.hover, fg_color = scheme.foreground },
+	},
+}
+
+-- " 1 title " — the number is the one Alt+<n> jumps to. A title set with Alt+R
+-- wins over the running program's.
+wezterm.on("format-tab-title", function(tab, _, _, _, _, max_width)
+	local title = tab.tab_title
+	if not title or #title == 0 then
+		title = tab.active_pane.title
+	end
+	local index = " " .. (tab.tab_index + 1) .. " "
+	return index .. wezterm.truncate_right(title, max_width - #index - 1) .. " "
+end)
+
+-- Say which modal layer has the keyboard: LEADER while Alt+Space waits for its
+-- one key, the key table's name (RESIZE) while a sticky table is active.
+wezterm.on("update-status", function(window)
+	local label = window:active_key_table()
+	if not label and window:leader_is_active() then
+		label = "leader"
+	end
+	if not label then
+		window:set_right_status("")
+		return
+	end
+	window:set_right_status(wezterm.format({
+		{ Background = { Color = bar.alert } },
+		{ Foreground = { Color = scheme.background } },
+		{ Attribute = { Intensity = "Bold" } },
+		{ Text = " " .. label:upper() .. " " },
+	}))
+end)
 
 -- --- Keybinds ----------------------------------------------------------------
 -- Convention: Alt = focus/act now, Alt+Shift = resize, Alt+Space = leader (rare).

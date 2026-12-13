@@ -65,4 +65,19 @@ Choices worth recording:
   the `skills` symlink are chezmoi-managed (`home/dot_claude.work/`) on every
   machine. What the boundary still isolates: the login, `projects/` history and
   `memory/`.
+- **Amended (agent kit).** On the `work` machine a separate agent kit installs
+  the shared rules, subagents, skills, hooks and statusline into both Accounts.
+  On other machines this repo installs them into the personal Account
+  (`~/.claude`). The work Account directory is no longer chezmoi-managed: its
+  `CLAUDE.md` and `skills` link were removed, superseding the earlier amendment's
+  "chezmoi-managed on every machine". `RTK.md` is gone too. See
+  [ADR 0028](0028-personal-dotfiles-company-config-in-agent-kit.md).
+- **Amended (rtk dropped 2026-12-09).** RTK is gone. After its rewrite hook was
+  removed (2026-11-27 to 2026-12-09), agents ran 0 `rtk rg` — the only use the
+  rule allowed — and 2 `rtk proxy pnpm lint`, which the rule forbade. `rg` and
+  `fd` stayed in use: 1896 `rg` and 300 `fd` commands in the same window (on a
+  large repo `rg` took 14 ms against 1.3 s for `grep -r`, `fd` 9 ms against 209 ms
+  for `find`). `RTK.md`, the RTK hook and the RTK config are gone from both
+  Accounts and from this repo; the search rule (`rg`/`fd` plus the guard hook)
+  stays. See [docs/rtk.md](../rtk.md).
 - Full guide: [docs/claude-code.md](../claude-code.md).

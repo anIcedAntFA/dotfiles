@@ -1,5 +1,7 @@
 # Migrating this setup from EndeavourOS + niri to Windows 11
 
+> **Note (2026-12-09):** rtk was dropped; see [docs/rtk.md](../rtk.md).
+
 Research note — investigated 2026-10-12. Question: the work machine may no
 longer run Linux, so which parts of this repo's workflow (niri, Noctalia, fish,
 Ghostty, the CLI layer, mise, chezmoi, gopass, Claude Code) survive on Windows

@@ -22,6 +22,7 @@ bluez-utils
 bruno-bin
 btop
 btrfs-progs
+bubblewrap
 cantarell-fonts
 chezmoi
 cliphist
@@ -204,6 +205,7 @@ slack-desktop-wayland
 slurp
 smartmontools
 s-nail
+socat
 sof-firmware
 sudo
 superfile

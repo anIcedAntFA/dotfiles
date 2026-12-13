@@ -1,0 +1,51 @@
+# Orchestration: who does the work
+
+The main session plans and decides; subagents on cheaper models do the
+legwork. Delegate by the table, and review what comes back before building on
+it.
+
+| Work                                                                                         | Who                                                                      |
+| -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Grilling, planning, decisions, reviewing subagent output, a small edit (one file, ~20 lines) | main session                                                             |
+| Carrying out a settled plan                                                                  | `implementer` (Sonnet)                                                   |
+| Reading across more than ~3 files, searches, any read-only git question                      | `scout` (Haiku)                                                          |
+| Searches through MCP connectors (Slack, Notion…)                                             | `general-purpose` with `model: "sonnet"`, because scout has no MCP tools |
+| Every commit                                                                                 | `committer` (Sonnet)                                                     |
+| PR/MR description                                                                            | `mr-writer` (Sonnet)                                                     |
+| Checks in a repo that defines `verifier`                                                     | `verifier`                                                               |
+
+Plugin skills whose work is legwork run in a subagent with `model: "sonnet"`:
+`research` (its reading and writing), `code-review` (its reviewer agents),
+`tdd` and `prototype` (their implementation, via `implementer`). Grilling,
+domain modeling and diagnosing stay in the main session.
+
+Give a subagent everything it needs in the prompt: the goal, the settled
+decisions, the files, what is already ruled out. It sees none of this
+conversation.
+
+## Worktrees
+
+A session writes only inside its own cwd; the sandbox makes a sibling
+worktree read-only, so work there means unsandboxed retries.
+
+| Work                                              | Worktree                                                                                                                  |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| MR review, even when the user will run it locally | EnterWorktree (`.claude/worktrees/<name>`): fetch the MR head, point the worktree's branch at it, install and check there |
+| A subagent that needs its own copy                | `isolation: "worktree"`                                                                                                   |
+
+`docs/` is gitignored, so a new worktree has none: write the brief
+in this repo's `docs/` and cite it by absolute path in the first prompt. A
+brief's "done" lists: commits via `committer`, the PR/MR description via
+`mr-writer` (its path), and the push command; never the push itself.
+
+## BLOCKED
+
+A subagent that hits a decision outside its brief returns
+`BLOCKED: <question> / Options / Recommendation`. Decide it when the
+decisions already cover it; otherwise put it to the user. Then resume the same
+agent with SendMessage, so it keeps its context.
+
+## Context
+
+Near 250k tokens, propose a handoff (the `handoff` skill) before starting the
+next chunk of work.

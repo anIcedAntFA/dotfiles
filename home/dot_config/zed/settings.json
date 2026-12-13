@@ -103,7 +103,6 @@
     "**/node_modules",
     "**/.next",
     "**/.turbo",
-    "**/dist",
     "**/.cache",
     "..."
   ],

@@ -5,7 +5,7 @@
 > hướng dẫn cài đặt.
 >
 > - Cần **lệnh và config** → [`ripgrep.md`](ripgrep.md), [`fd.md`](fd.md).
-> - Cần hiểu **RTK** (lớp nén output cho AI agent) → [`rtk.md`](rtk.md).
+> - Cần biết **vì sao đã bỏ RTK** (lớp nén output cho AI agent) → [`rtk.md`](rtk.md).
 > - Cần biết **AI agent bị ép dùng `rg`/`fd` ra sao** → [`claude-code.md`](claude-code.md#search-rule-and-guard-hook).
 > - Cần **nguồn gốc từng khẳng định** → [`research/search-tools-and-rtk.md`](research/search-tools-and-rtk.md).
 
@@ -195,8 +195,8 @@ Hai cách một kết quả nhỏ hơn sự thật, cần phân biệt rạch r�
 - **Silent narrowing** (thu hẹp im lặng): bị bỏ sót mà output không nói gì. Bốn
   nguyên nhân ở bảng trên đều thuộc loại này. Đây là thứ phải thiết kế để tránh.
 - **Signalled truncation** (cắt bớt có báo): output bị cắt nhưng ghi rõ "còn N
-  kết quả nữa, xem ở đây". `head` thì không báo; RTK thì có
-  ([`rtk.md`](rtk.md#what-rtk-can-cost-you)). Loại này chấp nhận được.
+  kết quả nữa, xem ở đây". `head` thì không báo; RTK (đã bỏ,
+  xem [`rtk.md`](rtk.md)) thì có. Loại này chấp nhận được.
 
 ### Thang leo (escalation ladder)
 
@@ -285,8 +285,8 @@ Với người dùng, mục 4 là một lưu ý. Với AI agent, nó là một l
 - **Agent quen tay gõ `grep` và `find`.** Trên máy này, trước khi có rule, lịch
   sử ghi 722 lần `grep` so với 92 lần `rg`. Con số gồm cả `cmd | grep`, nên nó
   cho thấy thói quen chứ không đếm riêng `grep -r`.
-- **Lớp proxy có thể đổi tool sau lưng agent.** [RTK](rtk.md) tự đổi lệnh để nén
-  output. Với `grep` thì vô hại: `rtk grep` vẫn chạy `grep` thật. Nhưng
+- **Lớp proxy có thể đổi tool sau lưng agent.** RTK (đã bỏ, xem [`rtk.md`](rtk.md)) từng
+  tự đổi lệnh để nén output. Với `grep` thì vô hại: `rtk grep` vẫn chạy `grep` thật. Nhưng
   `rtk find` _không phải_ `find` — nó là một bản viết lại, có áp dụng ignore và
   bỏ file ẩn. Agent gõ một tool nhìn thấy tất cả, nhận về một tool không nhìn
   thấy tất cả, và không có lý do gì để nghi ngờ:
@@ -303,7 +303,7 @@ Cách giải ở repo này gồm hai nửa:
   không tự đổi lệnh — vì dịch máy móc `grep`→`rg` không an toàn, và vì một lời
   từ chối khiến agent _tự gõ_ `rg`, tức là biết mình đang ở mức visibility nào.
 
-Phân biệt hai loại hook: **rewrite hook** đổi lệnh rồi cho chạy (RTK); **guard
+Phân biệt hai loại hook: **rewrite hook** đổi lệnh rồi cho chạy (RTK, đã bỏ); **guard
 hook** từ chối và nói lý do. Cái đầu tiện nhưng che giấu; cái sau tốn một lượt
 nhưng minh bạch.
 
@@ -318,8 +318,7 @@ Ba bài độc lập rút được từ bộ tài liệu này:
    một quyết định thiết kế.
 2. **"Kết quả rỗng không có nghĩa là không có"** — mục 4: bốn kiểu silent
    narrowing, cái bẫy stdin, và thang leo.
-3. **"Ép AI agent dùng đúng tool search"** — mục 7 cùng [`rtk.md`](rtk.md) và
-   [`claude-code.md`](claude-code.md#search-rule-and-guard-hook): rule mềm, guard
+3. **"Ép AI agent dùng đúng tool search"** — mục 7 cùng [`claude-code.md`](claude-code.md#search-rule-and-guard-hook): rule mềm, guard
    hook, và vì sao _từ chối_ tốt hơn _tự sửa_.
 
 ---
