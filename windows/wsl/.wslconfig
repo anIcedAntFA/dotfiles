@@ -5,11 +5,20 @@
 # https://learn.microsoft.com/en-us/windows/wsl/wsl-config#wslconfig
 
 [wsl2]
-# The VM takes up to half of host RAM by default. Uncomment to cap it.
-# memory=12GB
+# Sized for a 32 GB host. memory is a ceiling, not a reservation: Linux fills it
+# with page cache. Keep room for Windows (browser + Teams need the rest).
+memory=12GB
+processors=6
+swap=4GB
 
-# Behind the work VPN: if DNS or connections fail inside the guest while they
-# work on Windows, try these three first (Microsoft's enterprise guidance).
-# networkingMode=mirrored
-# dnsTunneling=true
-# autoProxy=true
+# Mirrored networking is on because the work VPN needs it: without these three,
+# DNS or connections fail inside the guest while they work on Windows
+# (Microsoft's enterprise guidance).
+networkingMode=mirrored
+dnsTunneling=true
+autoProxy=true
+
+[experimental]
+# Hands page cache the guest no longer needs back to Windows, so VmmemWSL
+# tracks what processes really use instead of the cap.
+autoMemoryReclaim=gradual
