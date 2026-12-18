@@ -3,11 +3,11 @@
   "Sources": [
     {
       "Packages": [
+        { "PackageIdentifier": "Microsoft.WSL" },
         { "PackageIdentifier": "wez.wezterm.nightly" },
-        { "PackageIdentifier": "Microsoft.PowerToys" },
-        { "PackageIdentifier": "glzr-io.glazewm" },
         { "PackageIdentifier": "DEVCOM.JetBrainsMonoNerdFont" },
         { "PackageIdentifier": "Git.Git" },
+        { "PackageIdentifier": "Python.Python.3.11" },
         { "PackageIdentifier": "Microsoft.VisualStudioCode" },
         { "PackageIdentifier": "ZedIndustries.Zed" },
         { "PackageIdentifier": "Waterfox.Waterfox" },
@@ -15,9 +15,7 @@
         { "PackageIdentifier": "SlackTechnologies.Slack" },
         { "PackageIdentifier": "Microsoft.Teams" },
         { "PackageIdentifier": "Bruno.Bruno" },
-        { "PackageIdentifier": "ShareX.ShareX" },
-        { "PackageIdentifier": "OBSProject.OBSStudio" },
-        { "PackageIdentifier": "SumatraPDF.SumatraPDF" }
+        { "PackageIdentifier": "t8y2.DBX" }
       ],
       "SourceDetails": {
         "Argument": "https://cdn.winget.microsoft.com/cache",

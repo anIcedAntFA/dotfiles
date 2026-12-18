@@ -1,6 +1,9 @@
 # Migrating this setup from EndeavourOS + niri to Windows 11
 
 > **Note (2026-12-09):** rtk was dropped; see [docs/rtk.md](../rtk.md).
+>
+> **Note (2026-12-10):** GlazeWM and PowerToys dropped; see
+> [ADR 0025](../adr/0025-wsl-guest-for-the-terminal-layer-on-windows.md).
 
 Research note — investigated 2026-10-12. Question: the work machine may no
 longer run Linux, so which parts of this repo's workflow (niri, Noctalia, fish,

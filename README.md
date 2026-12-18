@@ -128,7 +128,7 @@ flowchart LR
     apply(("chezmoi<br/>apply"))
     home["$HOME<br/>~/.config · ~/.local · ~/.ssh"]
     sys["/etc<br/>greetd · pam · zram · hosts"]
-    host["Windows host<br/>GlazeWM · WezTerm · .wslconfig"]
+    host["Windows host<br/>WezTerm · .wslconfig"]
 
     src --> apply
     vars --> apply
@@ -195,7 +195,7 @@ dotfiles/
 │   ├── private_dot_ssh/       → ~/.ssh     (0600, templated hosts)
 │   └── private_dot_gnupg/     → ~/.gnupg
 ├── etc/                     /etc files, applied by hand (greetd, pam, zram, pacman)
-├── windows/                 Windows-host config, applied by hand (GlazeWM, WezTerm, WSL)
+├── windows/                 Windows-host config, applied by hand (WezTerm, WSL)
 ├── packages/                snapshots: desktop, WSL, winget, VS Code extensions
 ├── docs/                    per-tool guides
 │   ├── adr/                   Architecture Decision Records
