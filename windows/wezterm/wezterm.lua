@@ -4,7 +4,7 @@
 --
 -- A port of home/dot_config/ghostty/config: same font, same two palettes, same
 -- background images, same Alt keybind model (docs/adr/0008-terminal-workspace-model.md):
---   GlazeWM owns Win+*, WezTerm owns Alt+* and the Alt+Space leader,
+--   Windows owns Win+*, WezTerm owns Alt+* and the Alt+Space leader,
 --   zellij owns Ctrl-modal.
 -- Not ported: the cursor shader, equalize_splits and the tab overview grid have
 -- no WezTerm equivalent.
@@ -52,7 +52,7 @@ config.color_schemes = {
 	},
 }
 
--- Follow the Windows light/dark setting (PowerToys Light Switch flips it).
+-- Follow the Windows light/dark setting (switched by hand in Windows settings).
 -- WezTerm reloads this file when the setting changes. wezterm.gui is absent in
 -- the mux server, hence the guard.
 local mode = "dark"
@@ -61,8 +61,37 @@ if wezterm.gui and wezterm.gui.get_appearance():find("Light") then
 end
 config.color_scheme = "dotfiles-" .. mode
 
+-- Zed has no per-mode font weight, and Windows has no darkman hook to swap it
+-- (docs/adr/0013): 200 in dark, 400 in light. This file is re-run on every
+-- light/dark flip, so do it here. Rewrite in place and only on a real change —
+-- Zed watches the file, and this runs on every config load.
+local function sync_zed_font_weight()
+	local path = (os.getenv("APPDATA") or "") .. "\\Zed\\settings.json"
+	local file = io.open(path, "rb")
+	if not file then
+		return
+	end
+	local text = file:read("a")
+	file:close()
+
+	local weight = mode == "dark" and 200 or 400
+	local pattern = '("buffer_font_weight":%s*)([%d%.]+)'
+	local _, current = text:match(pattern)
+	if not current or tonumber(current) == weight then
+		return
+	end
+	file = io.open(path, "wb")
+	if file then
+		file:write((text:gsub(pattern, "%1" .. weight, 1)))
+		file:close()
+	end
+end
+if wezterm.gui then
+	sync_zed_font_weight()
+end
+
 -- Opaque window; depth comes from a faint image over the palette background,
--- as in Ghostty (background-image-opacity = 0.15, fit = cover).
+-- as in Ghostty (fit = cover), a touch fainter than its 0.15.
 config.background = {
 	{
 		source = { Color = config.color_schemes[config.color_scheme].background },
@@ -71,7 +100,7 @@ config.background = {
 	},
 	{
 		source = { File = wezterm.config_dir .. "/backgrounds/" .. mode .. ".jpg" },
-		opacity = 0.15,
+		opacity = 0.1,
 		width = "Cover",
 		height = "Cover",
 		horizontal_align = "Center",
@@ -88,10 +117,10 @@ config.font_size = 14
 -- --- Cursor ------------------------------------------------------------------
 -- A block, not Ghostty's bar: Ghostty thickens its bar and sweeps it with a
 -- shader; WezTerm's bar is a hairline that gets lost over the background image.
-config.default_cursor_style = "BlinkingBlock"
+config.default_cursor_style = "SteadyBlock"
 
 -- --- Window ------------------------------------------------------------------
--- No title bar (GlazeWM draws the borders).
+-- No title bar; Windows still draws the resize border.
 config.window_decorations = "RESIZE"
 config.window_padding = { left = 8, right = 8, top = 8, bottom = 8 }
 config.scrollback_lines = 10000

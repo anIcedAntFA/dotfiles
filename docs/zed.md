@@ -71,9 +71,9 @@ self-healing transient. Full rationale and alternatives:
 [ADR 0013](adr/0013-zed-per-theme-font-weight-via-darkman-hook.md) (the Zed
 counterpart of [ADR 0011](adr/0011-vscode-custom-css-for-font-weight.md)).
 
-**On a Windows host the weight stays 400 in both modes.** There is no darkman
-there, and nothing else rewrites the file — WezTerm follows the Windows mode for
-colours only (its font weight is fixed). Accepted as cosmetic.
+**On a Windows host there is no darkman**, so WezTerm's `sync_zed_font_weight()`
+in [windows/wezterm/wezterm.lua](../windows/wezterm/wezterm.lua) does the same
+job for Windows Zed when the palette flips (200 in dark, 400 in light).
 
 > Keep `buffer_font_weight` a single-line integer key — the hook edits it by
 > regex.
