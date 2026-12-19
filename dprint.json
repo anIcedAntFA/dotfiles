@@ -16,6 +16,7 @@
     ".gemini/**",
     ".claude/**",
     ".docs/**",
+    ".private/**",
     ".mcp.json"
   ],
   "plugins": [

@@ -90,3 +90,7 @@ home/dot_local/share/applications/userapp-*.desktop
 skills-lock.json
 
 .docs
+
+# Private companion repo (a separate git repo nested here) and per-machine agent notes.
+/.private/
+/CLAUDE.local.md

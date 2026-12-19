@@ -7,7 +7,7 @@ default:
 
 # One-time setup: install pinned tooling (mise) + git hooks.
 # All dev tools are pinned in ./mise.toml — no Node/pnpm. Run `mise trust` first
-# if this is a fresh checkout. See docs/adr/0007-node-free-toolchain-via-mise.md.
+# if this is a fresh checkout.
 setup:
     mise install
     lefthook install
@@ -17,7 +17,7 @@ setup:
 fmt:
     #!/usr/bin/env bash
     set -euo pipefail
-    shell=$(shfmt -f . | grep -vE 'node_modules|/\.(agents|gemini|claude)/')
+    shell=$(shfmt -f . | grep -vE 'node_modules|/\.(agents|gemini|claude|private)/')
     dprint fmt
     [ -n "$shell" ] && shfmt -w $shell
     fish_indent -w $(find home -name '*.fish')
@@ -27,9 +27,9 @@ fmt:
 check:
     #!/usr/bin/env bash
     set -euo pipefail
-    shell=$(shfmt -f . | grep -vE 'node_modules|/\.(agents|gemini|claude)/')
+    shell=$(shfmt -f . | grep -vE 'node_modules|/\.(agents|gemini|claude|private)/')
     echo "▶ dprint";      dprint check
-    echo "▶ rumdl";       rumdl check . --exclude 'home/,node_modules/,.agents/,.claude/,.gemini/,.docs/'
+    echo "▶ rumdl";       rumdl check . --exclude 'home/,node_modules/,.agents/,.claude/,.gemini/,.docs/,.private/'
     echo "▶ shellcheck";  [ -n "$shell" ] && shellcheck $shell
     echo "▶ shfmt";       [ -n "$shell" ] && shfmt -d $shell
     echo "▶ fish-fmt";    fish_indent --check $(find home -name '*.fish')
@@ -37,7 +37,7 @@ check:
     echo "▶ go";          just check-go
     just secrets
 
-# gofmt + vet + test every Go module under tools/ (ADR 0027). Each tool is its
+# gofmt + vet + test every Go module under tools/. Each tool is its
 # own module, so the commands run per module directory.
 check-go:
     #!/usr/bin/env bash
@@ -91,7 +91,7 @@ validate-fastfetch:
     chezmoi execute-template < "$src" > home/dot_config/fastfetch/.rendered.jsonc
     fastfetch -c home/dot_config/fastfetch/.rendered.jsonc --logo none > /dev/null
     rm -f home/dot_config/fastfetch/.rendered.jsonc
-    # Mask logos (ADR 0024): a colour key that is used but not defined renders as
+    # Mask logos: a colour key that is used but not defined renders as
     # an EMPTY escape — the art silently loses a whole region and still lines up,
     # which is the same failure shape as the PUA trap above. So: both palettes
     # must exist, agree on their key set, and match the grid exactly.
@@ -113,7 +113,7 @@ validate-fastfetch:
                 for (k in U) if (!(k in L)) { print f ": grid uses " k " with no palette entry" > "/dev/stderr"; bad = 1 }
                 for (k in L) if (!(k in U)) { print f ": palette defines unused " k > "/dev/stderr"; bad = 1 }
                 exit bad
-            }' "$f" || { echo "❌ mask palette error above (docs/adr/0024-…)" >&2; exit 1; }
+            }' "$f" || { echo "❌ mask palette error above" >&2; exit 1; }
     done
     echo "✅ fastfetch config is valid"
 
