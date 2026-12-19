@@ -14,8 +14,9 @@
 // the `machine` chezmoi var — one of: work | laptop | home. See the profile
 // table just below and docs/niri-config.md for the full explanation.
 //
-// Theme colors (focus-ring / border / shadow / tabs) are NOT set here — they
-// live in ./noctalia.kdl, which is `include`d at the very bottom and wins.
+// Theme colors (focus-ring / border / tabs) are NOT set here — they
+// live in ./noctalia.kdl, which is `include`d at the very bottom and wins. The
+// include is optional: if the file is missing, niri warns and keeps the rest.
 // ----------------------------------------------------------------------------
 
 // --- Per-machine profile table ----------------------------------------------
@@ -208,11 +209,11 @@ layout {
 	}
 
 	shadow {
-		// on
+		on
 		softness 40
 		spread 8
 		offset x=0 y=8
-		// color comes from noctalia.kdl.
+		color "#00000070"
 	}
 
 	struts {
@@ -435,7 +436,7 @@ binds {
 	// --- Overview & window lifecycle ----------------------------------------
 	// Overview: zoomed-out view of workspaces/windows (also: top-left hot
 	// corner, or a four-finger swipe up on a touchpad).
-	Mod+O repeat=false { toggle-overview; }
+	Mod+O repeat=false hotkey-overlay-title="Overview" { toggle-overview; }
 	Mod+Q repeat=false { close-window; }
 	Mod+Shift+Slash { show-hotkey-overlay; }
 
@@ -449,6 +450,8 @@ binds {
 	// Mod+Z is fcitx5's input-method TriggerKey (Super+Z), see docs/fcitx5.md.
 	Mod+G hotkey-overlay-title="Open a Browser: google-chrome" { spawn "google-chrome-stable"; }
 	Mod+E hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
+	// Trial: luciole (Noctalia's file manager) beside Nautilus, which stays the default.
+	Mod+Ctrl+E hotkey-overlay-title="Open a File Manager: luciole (trial)" { spawn "luciole"; }
 	Mod+Shift+Z hotkey-overlay-title="Open an Editor: zed" { spawn "zeditor"; }
 	// Noctalia session (power) menu -- logout / reboot / shutdown / lock.
 	Mod+X hotkey-overlay-title="Session menu (Noctalia)" { spawn-sh "noctalia msg panel-toggle session"; }
@@ -474,8 +477,8 @@ binds {
 	Mod+Ctrl+S		 hotkey-overlay-title="Screenshot (monitor: focused)" { spawn "dot-screenshot" "monitor-focused"; }
 	Mod+Ctrl+Shift+S hotkey-overlay-title="Screenshot (monitor: all)" { spawn "dot-screenshot" "monitor-all"; }
 	// niri's own built-in screenshot actions (write straight to disk):
-	Ctrl+Print { screenshot-screen; }
-	Alt+Print { screenshot-window; }
+	Ctrl+Print hotkey-overlay-title="Screenshot (screen)" { screenshot-screen; }
+	Alt+Print hotkey-overlay-title="Screenshot (window)" { screenshot-window; }
 	// dot-screenrec drives gpu-screen-recorder (NVENC h264; VA-API encode is
 	// unavailable on this NVIDIA box). Start records, then stop them explicitly
 	// (no terminal to Ctrl-C). See docs/screen-recording.md.
@@ -595,17 +598,20 @@ binds {
 	Mod+Comma  { consume-window-into-column; }
 	Mod+Period { expel-window-from-column; }
 
-	Mod+R { switch-preset-column-width; }
+	Mod+R hotkey-overlay-title="Cycle preset column width" { switch-preset-column-width; }
 	// Mod+R { switch-preset-column-width-back; }	// cycle in reverse
-	Mod+Shift+R { switch-preset-window-height; }
+	Mod+Shift+R hotkey-overlay-title="Cycle preset window height" { switch-preset-window-height; }
 	Mod+Ctrl+R	{ reset-window-height; }
 
-	Mod+F		{ maximize-column; }
-	Mod+Shift+F { fullscreen-window; }
+	Mod+F		hotkey-overlay-title="Maximize column" { maximize-column; }
+	// Fills the working area edge to edge, ignoring gaps and struts (unlike
+	// maximize-column).
+	Mod+M		hotkey-overlay-title="Maximize window to edges" { maximize-window-to-edges; }
+	Mod+Shift+F hotkey-overlay-title="Fullscreen" { fullscreen-window; }
 	// Expand the focused column to fill space not used by other visible columns.
-	Mod+Ctrl+F	{ expand-column-to-available-width; }
+	Mod+Ctrl+F	hotkey-overlay-title="Expand column to available width" { expand-column-to-available-width; }
 
-	Mod+C	   { center-column; }
+	Mod+C	   hotkey-overlay-title="Center column" { center-column; }
 	Mod+Ctrl+C { center-visible-columns; }
 
 	// Finer width/height adjustments. set-column-width also accepts pixels
@@ -616,11 +622,11 @@ binds {
 	Mod+Shift+Equal { set-window-height "+5%"; }
 
 	// Floating <-> tiling.
-	Mod+V		{ toggle-window-floating; }
-	Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+	Mod+V		hotkey-overlay-title="Toggle floating" { toggle-window-floating; }
+	Mod+Shift+V hotkey-overlay-title="Switch focus floating/tiling" { switch-focus-between-floating-and-tiling; }
 
 	// Tabbed column: stack a column's windows as vertical tabs.
-	Mod+W { toggle-column-tabbed-display; }
+	Mod+W hotkey-overlay-title="Tabbed column" { toggle-column-tabbed-display; }
 
 	// --- Mouse wheel & touchpad scroll --------------------------------------
 	// cooldown-ms rate-limits the wheel so you don't fly through workspaces.
@@ -649,17 +655,18 @@ binds {
 	// --- System -------------------------------------------------------------
 	// Escape hatch for remote-desktop/KVM apps that want the raw keystrokes.
 	// allow-inhibiting=false keeps this bind working even while inhibited.
-	Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+	Mod+Escape allow-inhibiting=false hotkey-overlay-title="Toggle shortcuts inhibit" { toggle-keyboard-shortcuts-inhibit; }
 
 	// Quit shows a confirmation dialog to avoid accidental exits.
 	Mod+Shift+E { quit; }
-	Ctrl+Alt+Delete { quit; }
+	Ctrl+Alt+Delete hotkey-overlay-title=null { quit; }
 
 	// Power off the monitors (any input turns them back on).
-	Mod+Shift+P { power-off-monitors; }
+	Mod+Shift+P hotkey-overlay-title="Power off monitors" { power-off-monitors; }
 }
 
 // ============================================================================
-// Theme overrides -- keep this last so its colors win.
+// Theme overrides -- keep this last so its colors win. Optional: a missing file
+// (before Noctalia's first run) logs a warning instead of failing the config.
 // ============================================================================
-include "./noctalia.kdl"
+include optional=true "./noctalia.kdl"

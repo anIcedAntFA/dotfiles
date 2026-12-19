@@ -18,8 +18,9 @@ theme = light:latte,dark:dracula
 # Opaque window: depth comes from the background-image in the theme files, not
 # from window transparency. background-opacity DOES work on niri, but Noctalia
 # runs with the wallpaper disabled (a solid-colour desktop), so a see-through
-# window would only pick up that flat colour. background-blur is a no-op on niri
-# regardless (it needs the KDE/KWin blur protocol).
+# window would only pick up that flat colour. Blur is left off too: niri 26.04
+# can blur any window through a `background-effect { blur true }` window rule,
+# but it only shows behind a translucent window, and this one is opaque.
 background-opacity = 1
 
 # --- Font -------------------------------------------------------------------

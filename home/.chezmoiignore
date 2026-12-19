@@ -34,7 +34,6 @@
 .config/qt5ct
 .config/qt6ct
 .config/xdg-desktop-portal
-.config/environment.d/electron.conf
 .config/environment.d/fcitx5.conf
 .config/environment.d/qt.conf
 .config/environment.d/wayland.conf
@@ -50,7 +49,6 @@
 .config/satty
 .config/zathura
 .config/Code
-.config/code-flags.conf
 # The browser runs on the Windows host too.
 .waterfox
 .local/bin/dot-waterfox

@@ -113,6 +113,20 @@ rather than `Print` so it works on keyboards without a dedicated `Print` key:
 Audio variants aren't bound by default — run them from a terminal, or add a bind
 passing the `audio` arg if you record talking demos often.
 
+## Screencasts from the shell: `niri msg casts`
+
+Screen shares (Slack, Meet, OBS) go through niri's screencast support; the
+recorder above does not, it captures over DRM/KMS. When a share misbehaves, list
+the active screencasts and stop one:
+
+```sh
+niri msg casts                                  # list active screencasts
+niri msg action stop-cast --session-id <ID>     # stop one (all its streams)
+```
+
+`<ID>` is the session id shown by `niri msg casts`. wlr-screencopy casts cannot
+be stopped this way.
+
 ## References
 
 - [gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder/) · `man gpu-screen-recorder.1`

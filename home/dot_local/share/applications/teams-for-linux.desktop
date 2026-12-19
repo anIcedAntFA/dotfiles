@@ -1,7 +1,7 @@
 [Desktop Entry]
 Name=Teams for Linux
-# Ozone/Wayland comes from ELECTRON_OZONE_PLATFORM_HINT=auto (environment.d/electron.conf);
-# this override only adds --enable-wayland-ime so fcitx5 reaches Teams over Wayland text-input.
+# Electron 38+ picks native Wayland on its own in a Wayland session; this override
+# only adds --enable-wayland-ime so fcitx5 reaches Teams over Wayland text-input.
 Exec=env XDG_CURRENT_DESKTOP=GNOME /opt/teams-for-linux/teams-for-linux --enable-wayland-ime %U
 Terminal=false
 Type=Application

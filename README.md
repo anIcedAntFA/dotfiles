@@ -61,7 +61,7 @@
 | **Editor**       | [Zed](https://zed.dev/) daily, [VS Code](https://code.visualstudio.com/) alongside                                                  |
 | **Browser**      | [Waterfox](https://www.waterfox.com/)                                                                                               |
 | **Files**        | [Nautilus](https://apps.gnome.org/Nautilus/) (GUI) · [superfile](https://superfile.dev/) (TUI)                                      |
-| **Runtimes**     | [mise](https://mise.jdx.dev/) — node, pnpm, go, bun, yarn                                                                           |
+| **Runtimes**     | [mise](https://mise.jdx.dev/) — node, pnpm, bun, yarn · go from pacman                                                              |
 | **Secrets**      | [gopass](https://www.gopass.pw/) (GPG + git) · gnome-keyring for desktop apps                                                       |
 | **Dotfiles**     | [chezmoi](https://www.chezmoi.io/)                                                                                                  |
 

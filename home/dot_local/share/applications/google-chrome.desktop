@@ -1,8 +1,9 @@
 [Desktop Entry]
 # Override of /usr/share/applications/google-chrome.desktop (translations dropped —
 # only the launch behaviour is customised). Google Chrome is Chromium, NOT Electron,
-# so it ignores ELECTRON_OZONE_PLATFORM_HINT *and* the chrome-flags.conf mechanism
-# (that one is Chromium-launcher only). The Ozone hint therefore has to live here.
+# so it gets none of Electron's native-Wayland default and ignores the
+# chrome-flags.conf mechanism (that one is Chromium-launcher only). The Ozone hint
+# therefore has to live here.
 #   --ozone-platform-hint=auto  -> native Wayland in a Wayland session
 #   --enable-wayland-ime        -> fcitx5 over Wayland text-input
 Version=1.0

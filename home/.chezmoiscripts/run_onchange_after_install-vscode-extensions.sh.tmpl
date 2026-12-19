@@ -2,7 +2,8 @@
        run_onchange_install-packages.sh.tmpl. Re-runs whenever the extension
        list changes, thanks to the content hash embedded below. Gated by the
        same `installPackages` prompt — same trust boundary as the other
-       auto-install scripts. */ -}}
+       auto-install scripts. `after_`, so one bad extension fails loudly without
+       stopping chezmoi from writing the config files first. */ -}}
 {{- $repoRoot := joinPath .chezmoi.sourceDir ".." -}}
 {{- $extList := joinPath $repoRoot "packages" "vscode-extensions.txt" -}}
 #!/usr/bin/env bash
@@ -20,11 +21,21 @@ if ! command -v code >/dev/null 2>&1; then
 fi
 
 echo "==> Installing VS Code extensions from packages/vscode-extensions.txt…"
+failed=()
 while IFS= read -r ext; do
   # Skip blank lines and # comments (the list is grouped with comment headers).
   case "$ext" in '' | \#*) continue ;; esac
-  code --install-extension "$ext" >/dev/null
+  # </dev/null: `code` must not read the list from the loop's stdin.
+  if ! code --install-extension "$ext" >/dev/null </dev/null; then
+    failed+=("$ext")
+  fi
 done <"$ext_list"
+
+if [ "${#failed[@]}" -gt 0 ]; then
+  echo "==> ${#failed[@]} VS Code extension(s) failed to install:" >&2
+  printf '    %s\n' "${failed[@]}" >&2
+  exit 1
+fi
 echo "==> VS Code extension install complete."
 {{- else -}}
 # Extension auto-install is disabled (installPackages=false).

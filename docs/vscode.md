@@ -165,9 +165,9 @@ tracked user `settings.json`. Import Cost is already in the on-demand group
 ### Rendering path — XWayland vs native Wayland
 
 If jank persists **even in a tiny repo** with extensions disabled, the extension
-host is exonerated — suspect the _rendering path_. VS Code bundles an Electron
-older than 38.2, so it defaults to **XWayland** even in a Wayland session. Setting
-`XDG_SESSION_TYPE=wayland` does **not** change this. Under XWayland the compositor
+host is exonerated — suspect the _rendering path_. Electron before 38 defaults to
+**XWayland** even in a Wayland session, and setting `XDG_SESSION_TYPE=wayland` does
+**not** change that. Under XWayland the compositor
 software-scales the window: blurry text and caret/scroll jank, worst on
 fractionally-scaled (`home`'s 4K@1.25) or rotated outputs.
 
@@ -180,18 +180,15 @@ xwininfo -root -tree 2>/dev/null | rg -i code    # a hit ⇒ XWayland
 niri msg windows | rg -i code                    # inspect the app-id
 ```
 
-The fix is Ozone. It's applied centrally by
-[`ELECTRON_OZONE_PLATFORM_HINT=auto`](../home/dot_config/environment.d/electron.conf)
-(all Electron apps at once). VS Code's own
-[`code-flags.conf`](../home/dot_config/code-flags.conf) carries no active flag: as
-of VS Code 1.131 / Electron 42, fcitx5 reaches VS Code over the Wayland
+Nothing needs setting today: Electron 38 removed `ELECTRON_OZONE_PLATFORM_HINT`
+and picks native Wayland by default in a Wayland session, and every Electron app
+here is on 43 or newer (VS Code 43, Slack 45, Teams 45, Discord 44, Bruno 43), so
+there is no session variable and no `code-flags.conf`. As of VS Code 1.131 /
+Electron 42, fcitx5 reaches VS Code over the Wayland
 `text-input` protocol on its own — Vietnamese composes with no
 `--enable-wayland-ime` (verified via a `program:code frontend:wayland_v2` context
-in `fcitx5-diagnose`). The flag is kept commented as a fallback for older Electron;
-passing it on 42 only draws VS Code's harmless "not in the list of known options"
-warning. `environment.d` and the flags file are read **only at session start**, so
-a full logout/login (not `chezmoi apply` alone) is needed for the switch to take
-effect. See [xdg-environment.md](xdg-environment.md) and [fcitx5.md](fcitx5.md).
+in `fcitx5-diagnose`). Passing the flag to VS Code only draws its harmless "not in
+the list of known options" warning, so it is left out. See [xdg-environment.md](xdg-environment.md) and [fcitx5.md](fcitx5.md).
 
 ## Settings notes
 
@@ -208,7 +205,7 @@ effect. See [xdg-environment.md](xdg-environment.md) and [fcitx5.md](fcitx5.md).
 ## Install
 
 Extensions are installed on `chezmoi apply` (if `installPackages` was enabled) by
-[`run_onchange_install-vscode-extensions.sh.tmpl`](../home/.chezmoiscripts/run_onchange_install-vscode-extensions.sh.tmpl),
+[`run_onchange_after_install-vscode-extensions.sh.tmpl`](../home/.chezmoiscripts/run_onchange_after_install-vscode-extensions.sh.tmpl),
 or by hand:
 
 ```sh

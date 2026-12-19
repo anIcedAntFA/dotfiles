@@ -1,6 +1,5 @@
 [tools]
 bun = "1.4.4"
-go = "1.27.4"
 "go:golang.org/x/tools/gopls" = "latest"
 node = "26.13.1"
 pnpm = "12.18.0"
