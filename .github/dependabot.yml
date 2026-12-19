@@ -3,7 +3,7 @@ version: 2
 updates:
   # No npm/language ecosystem: dev tooling is pinned in mise.toml (dprint, rumdl,
   # …), which Dependabot doesn't track. Those pin to "latest" and update on
-  # `mise install`. See docs/adr/0007-node-free-toolchain-via-mise.md.
+  # `mise install`.
 
   # GitHub Actions used by the CI workflow
   - package-ecosystem: github-actions

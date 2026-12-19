@@ -6,7 +6,7 @@
 // then open it via the `zj` picker, or directly:
 //   zellij --session myproject --layout myproject
 //
-// Model (ADR 0008): one session per PROJECT, one tab per REPO, panes for the
+// Model: one session per PROJECT, one tab per REPO, panes for the
 // code editor + a script + a log/monitor. `_`-prefixed layouts are hidden from
 // the `zj` picker, so this template won't show up there.
 //

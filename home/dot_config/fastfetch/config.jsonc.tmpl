@@ -14,7 +14,7 @@
   // passed to the random-logo script; the script + the ASCII files carry the color
   // (command-raw skips fastfetch's own $1-$9 coloring), and the script pads every
   // logo to a fixed width so the module block never shifts between launches.
-  // See docs/fastfetch.md. Per-machine mechanism: docs/adr/0006-*.
+  // See docs/fastfetch.md.
   //
   // LAYOUT RULE — no absolute cursor escapes.
   // Four groups drawn with an opening header, a left rail, and a `╰─` foot. The
@@ -52,7 +52,7 @@
     // Note it still goes through the script. A mask logo (logos/pc/yay.txt) is
     // NOT printable on its own — it is a grid of colour-region letters that has
     // to be resolved against the light/dark palette first — so `"type":
-    // "file-raw"` with a path renders the letters literally. See ADR 0024.
+    // "file-raw"` with a path renders the letters literally.
     "padding": { "top": 1, "left": 2 },
   },
 
@@ -133,7 +133,7 @@
       "format": "{pretty-name} + tuigreet",
     },
     {
-      // darkman owns the light/dark mode (ADR 0019); Ghostty maps it to
+      // darkman owns the light/dark mode; Ghostty maps it to
       // `theme = light:latte,dark:dracula`. 3 ms.
       // This row used to carry a sun/moon glyph (U+F0599 / U+F0594) in its VALUE,
       // argued for as STATE rather than identity. Dropped: the value already ends

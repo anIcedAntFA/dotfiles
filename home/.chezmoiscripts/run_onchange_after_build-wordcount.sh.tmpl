@@ -3,7 +3,7 @@
        task. chezmoi deploys files, not build output, so the binary is compiled
        here on apply and never committed. Re-runs whenever a file in the tool
        changes, thanks to the content hashes embedded below. See
-       docs/adr/0027-go-tools-built-on-apply.md and docs/zed.md. */ -}}
+       docs/zed.md. */ -}}
 {{- $toolDir := joinPath .chezmoi.sourceDir ".." "tools" "wordcount" -}}
 #!/usr/bin/env bash
 set -euo pipefail

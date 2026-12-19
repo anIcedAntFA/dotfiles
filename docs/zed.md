@@ -35,7 +35,7 @@ External formatters must be on `PATH` (mise provides them): **dprint**, **shfmt*
 
 ### Windows host + WSL guest
 
-Under [ADR 0025](adr/0025-wsl-guest-for-the-terminal-layer-on-windows.md) Zed
+When the terminal layer runs in a WSL guest, Zed
 runs natively on Windows and opens repos in the WSL guest through Zed's WSL
 remote. That makes **two** settings files, both fed from the same source:
 
@@ -67,13 +67,12 @@ light); Zed hot-reloads it.
 
 The source keeps the **400 light baseline**, so a `chezmoi apply` while in dark
 mode shows 400 until the next transition or a manual `Mod+Shift+D` — an accepted,
-self-healing transient. Full rationale and alternatives:
-[ADR 0013](adr/0013-zed-per-theme-font-weight-via-darkman-hook.md) (the Zed
-counterpart of [ADR 0011](adr/0011-vscode-custom-css-for-font-weight.md)).
+self-healing transient. Zed cannot do this itself, so the hook is the cheapest
+mechanism: no patched application files and nothing to re-enable after an update.
 
-**On a Windows host there is no darkman**, so WezTerm's `sync_zed_font_weight()`
-in [windows/wezterm/wezterm.lua](../windows/wezterm/wezterm.lua) does the same
-job for Windows Zed when the palette flips (200 in dark, 400 in light).
+**On a Windows host there is no darkman**, so the weight in the copied
+`settings.json` is not switched automatically: set it by hand if you want the
+dark value there.
 
 > Keep `buffer_font_weight` a single-line integer key — the hook edits it by
 > regex.
@@ -255,8 +254,7 @@ lands, a global **task** does the job on demand:
   whole file.
 
 The counter is [`tools/wordcount`](../tools/wordcount), a small Go program that
-`chezmoi apply` builds into `~/.local/bin/dot-wordcount`
-([ADR 0027](adr/0027-go-tools-built-on-apply.md)). It parses the Markdown
+`chezmoi apply` builds into `~/.local/bin/dot-wordcount`. It parses the Markdown
 (goldmark, CommonMark + GFM) and counts only **prose**, so the number matches
 what a reader reads — `wc -w` on the same file counts far more:
 

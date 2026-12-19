@@ -30,7 +30,7 @@ is called: chezmoi cannot template a file's name, only its contents
 The repo is public. Company names, hosts, emails, paths and tokens are template
 variables (`{{ .workEmail }}`, `{{ .workGitHost }}`, `{{ .workVpnPortal }}`,
 `{{ .ghqCompanyRoot }}`) filled from `~/.config/chezmoi/chezmoi.toml`, which is
-gitignored ([ADR 0002](adr/0002-private-data-via-templates.md)). Secrets live in
+gitignored. Secrets live in
 the gopass store, not in files here.
 
 Two guards catch a slip:
@@ -45,8 +45,7 @@ Two guards catch a slip:
 Company-specific Claude rules, skills, hooks and registry settings belong to a
 separate agent kit, or are done by hand. On a machine with `machine = "work"` the
 kit owns Claude Code's settings and this repo steps aside; on other machines this
-repo supplies a personal set. See
-[ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md).
+repo supplies a personal set.
 
 ## Related
 

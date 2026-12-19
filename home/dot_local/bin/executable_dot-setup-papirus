@@ -17,7 +17,7 @@
 # folder-dracula-purple-*.svg); we copy just the chosen colour and strip the colour
 # infix so they become the theme's DEFAULT folder icons (folder.svg, folder-*.svg,
 # user-*.svg). Idempotent; re-run after a Papirus/upstream update. See
-# docs/theme-sync.md and docs/adr/0021.
+# docs/theme-sync.md.
 set -eu
 
 # Must run as your user (NOT sudo): themes are built under your $HOME. Running with

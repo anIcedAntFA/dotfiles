@@ -35,11 +35,11 @@ at the `editor.fontWeight` baseline (300); light bumps to 400, easier to read on
 a bright background.
 
 A depth texture reusing Ghostty's background images was tried here and
-**abandoned** — see [ADR 0011](adr/0011-vscode-custom-css-for-font-weight.md).
+**abandoned**: Chromium blocks `file://` images from VS Code's workbench
+origin, so it never rendered.
 
 > [!WARNING]
-> Custom CSS **patches VS Code's own files**. The costs, accepted deliberately
-> (see [ADR 0011](adr/0011-vscode-custom-css-for-font-weight.md)):
+> Custom CSS **patches VS Code's own files**. The costs, accepted deliberately:
 >
 > 1. **Enable it:** Command Palette → **Enable Custom CSS and JS**, then reload.
 >    Re-run this **after every VS Code update** (the patch is wiped and the

@@ -2,9 +2,7 @@
 
 [Waterfox](https://www.waterfox.com/) is the daily browser (Gecko engine, 6.7.x on
 Gecko ESR 153; maintained by BrowserWorks, MPL-2.0). It replaced Zen. Chrome stays
-for testing and for the work VPN's SSO login ([vpn.md](vpn.md)). The raw research,
-with sources and an `UNVERIFIED` list, is in
-[research/waterfox.md](research/waterfox.md) — this page is the working summary.
+for testing and for the work VPN's SSO login ([vpn.md](vpn.md)).
 
 ## What's managed, and where
 

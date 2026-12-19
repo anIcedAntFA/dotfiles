@@ -17,7 +17,7 @@
 # Noctalia template anymore: its @define-color overrides were read only at app
 # launch, so a live toggle left open GTK apps inverted -- gtk3/gtk4 were dropped
 # from [theme.templates] and GTK now self-follows via adw-gtk3 + libadwaita. See
-# docs/theme-sync.md, docs/adr/0019 and docs/adr/0021.
+# docs/theme-sync.md.
 set -eu
 
 case "$1" in
@@ -50,7 +50,7 @@ fi
 # `theme-mode-set dark|light` is a *fixed* mode (never `auto`), which also keeps
 # Noctalia's own sunrise/sunset scheduler inert -- darkman is the sole scheduler.
 # If Noctalia isn't running this msg fails harmlessly and the gsettings write below
-# is the canonical fallback. See docs/adr/0019 and docs/theme-sync.md.
+# is the canonical fallback. See docs/theme-sync.md.
 if command -v noctalia >/dev/null 2>&1; then
 	noctalia msg theme-mode-set "$1" >/dev/null 2>&1 || true
 fi
@@ -73,7 +73,7 @@ fi
 # therefore switches BOTH the light/dark panel icons and the folder colour at once,
 # with no sudo and no `papirus-folders` run at toggle time. If those user themes
 # aren't built yet, gsettings still accepts the name and GTK falls back to the
-# inherited stock variant. See docs/theme-sync.md and docs/adr/0021.
+# inherited stock variant. See docs/theme-sync.md.
 case "$1" in
 dark) icon_theme=Papirus-Dracula ;;
 *) icon_theme=Papirus-Latte ;;
@@ -90,8 +90,7 @@ gsettings set org.gnome.desktop.interface icon-theme "$icon_theme"
 #     (Dracula purple / Latte sapphire). libadwaita reads this from the appearance
 #     portal and repaints live; adw-gtk3 honours it for GTK3.
 # Both are plain interface gsettings, broadcast by the gtk portal like the two
-# above, so every open GTK app repaints without a relaunch. See docs/theme-sync.md
-# and docs/adr/0021.
+# above, so every open GTK app repaints without a relaunch. See docs/theme-sync.md.
 case "$1" in
 dark)
 	gtk_theme=adw-gtk3-dark
@@ -109,7 +108,7 @@ gsettings set org.gnome.desktop.interface accent-color "$accent"
 # here: Catppuccin Latte (light) / Dracula (dark), matching the MineScheme identity.
 # Edit in place -- a running superfile reads its config only at launch, so this
 # takes effect on the next launch (accepted, same as other TUIs). chezmoi tracks
-# the light baseline. See docs/theme-sync.md and docs/adr/0021.
+# the light baseline. See docs/theme-sync.md.
 case "$1" in
 dark) spf_theme=dracula ;;
 *) spf_theme=catppuccin-latte ;;
@@ -131,7 +130,7 @@ fi
 # (not jq) because the file is JSONC (comments + trailing commas).
 # chezmoi's source keeps the 400 light baseline, so a `chezmoi apply` while in
 # dark mode reverts the weight to 400 until the next toggle -- an accepted
-# trade-off. See docs/adr/0013-zed-per-theme-font-weight-via-darkman-hook.md.
+# trade-off.
 zed_settings="${XDG_CONFIG_HOME:-$HOME/.config}/zed/settings.json"
 case "$1" in
 dark) weight=200 ;;

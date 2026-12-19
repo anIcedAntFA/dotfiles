@@ -6,7 +6,7 @@
 // host. See docs/zed.md.
 //
 // `buffer_font_weight` is swapped per color-scheme by darkman, not by Zed —
-// see docs/zed.md and docs/adr/0013-zed-per-theme-font-weight-via-darkman-hook.md.
+// see docs/zed.md.
 {
   // ── Fonts & UI ────────────────────────────────────────────────────────────
   "buffer_font_family": "JetBrainsMono Nerd Font Mono",

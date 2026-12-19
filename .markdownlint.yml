@@ -59,7 +59,7 @@ MD012:
 # MD013/line-length : Line length : https://github.com/DavidAnson/markdownlint/blob/v0.33.0/doc/md013.md
 # Disabled: dprint owns formatting with textWrap:maintain (no hard wrapping), so
 # line length is intentionally not enforced. Avoids dprint vs rumdl fights. This
-# file is consumed unchanged by rumdl (the Markdown linter) — see ADR 0007.
+# file is consumed unchanged by rumdl (the Markdown linter).
 MD013: false
 
 # MD014/commands-show-output : Dollar signs used before commands without showing output : https://github.com/DavidAnson/markdownlint/blob/v0.33.0/doc/md014.md
@@ -177,7 +177,7 @@ MD041:
 MD042: true
 
 # MD043/required-headings : Required heading structure : https://github.com/DavidAnson/markdownlint/blob/v0.33.0/doc/md043.md
-# Disabled: this repo has many docs (README, ADRs, per-tool guides) with different
+# Disabled: this repo has many docs (README, per-tool guides) with different
 # structures. Enforcing one fixed heading list across all of them is wrong.
 MD043: false
 

@@ -23,7 +23,7 @@
 # 2. COLOUR. Styles use ANSI colour NAMES, never hex, so the terminal resolves
 #    them against the active theme and the prompt follows the desktop light/dark
 #    switch — Ghostty is `theme = light:latte,dark:dracula`, zellij mirrors it.
-#    See ADR 0023. Brand marks are the documented exception.
+#    Brand marks are the documented exception.
 #
 # 3. PROSE. The left prompt is a sentence. starship's *default* formats already
 #    supply the connectors — "at", "on", "via", "is" — so this file sets almost
@@ -73,7 +73,7 @@ format = 'at [$ssh_symbol$hostname]($style) ' # "at", not the default "in"
 #
 # Templated because the real hostname must not enter a public repo (rule 1 in
 # CLAUDE.md); `hostAlias` is prompted by .chezmoi.toml.tmpl and lives only in
-# the untracked ~/.config/chezmoi/chezmoi.toml. See ADR 0002.
+# the untracked ~/.config/chezmoi/chezmoi.toml.
 #
 # The key comes from `output "hostname"`, NOT `.chezmoi.hostname`: chezmoi
 # derives the latter from a reverse-DNS lookup, which on a VPN answers with the

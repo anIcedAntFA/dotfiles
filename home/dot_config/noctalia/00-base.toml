@@ -8,7 +8,7 @@
 # 10-machine.toml. Machine-specific bits (monitors, wallpaper, DPI, lockscreen
 # widget positions) live in 10-machine.toml.tmpl. Custom palette (the
 # Catppuccin-Latte/Dracula identity) is palettes/MineScheme.json.
-# See docs/adr/0020 + docs/adr/0021 + docs/theme-sync.md.
+# See docs/theme-sync.md.
 
 [backdrop]
 blur_intensity = 0.59999998658895493
@@ -137,7 +137,7 @@ password_style = "random"
 # dark = Dracula, light = Catppuccin Latte. Every enabled template renders that
 # palette per mode, so btop/gtk/qt/niri all follow it automatically.
 # darkman owns the dark/light MODE (via `noctalia msg theme-mode-set`), so `mode`
-# here is only an initial default. See docs/adr/0021.
+# here is only an initial default.
 [theme]
 builtin = "Catppuccin"
 community_palette = "Oxocarbon"
@@ -152,6 +152,6 @@ wallpaper_scheme = "m3-content"
     # (whose @define-color overrides are read only at app launch) only made
     # already-open GTK apps invert on a live toggle. GTK is now Tier A
     # (self-follow); the darkman hook flips gtk-theme + a named accent-color.
-    # See docs/adr/0021 and docs/theme-sync.md.
+    # See docs/theme-sync.md.
     builtin_ids = [ "btop", "niri", "qt" ]
     community_ids = [ "zathura" ]

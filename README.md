@@ -63,7 +63,7 @@
 | **Files**        | [Nautilus](https://apps.gnome.org/Nautilus/) (GUI) · [superfile](https://superfile.dev/) (TUI)                                      |
 | **Runtimes**     | [mise](https://mise.jdx.dev/) — node, pnpm, go, bun, yarn                                                                           |
 | **Secrets**      | [gopass](https://www.gopass.pw/) (GPG + git) · gnome-keyring for desktop apps                                                       |
-| **Dotfiles**     | [chezmoi](https://www.chezmoi.io/) — [why (ADR)](docs/adr/0001-adopt-chezmoi.md)                                                    |
+| **Dotfiles**     | [chezmoi](https://www.chezmoi.io/)                                                                                                  |
 
 ## Architecture
 
@@ -106,15 +106,15 @@ flowchart LR
 
 Apps that read the portal follow on their own. The hook drives the rest
 directly. The wallpaper has no portal fallback, which is why it gets its own
-hook. See [ADR 0019](docs/adr/0019-darkman-owns-mode-noctalia-follows.md).
+hook.
 
 </details>
 
 ## How a machine gets configured
 
 Only `home/` goes through chezmoi. Your private answers live in a gitignored
-`chezmoi.toml` on each machine, never in this repo. Files under `etc/` and
-`windows/` are copied **by hand**, since they need root or another OS.
+`chezmoi.toml` on each machine, never in this repo. Files under `etc/` are
+copied **by hand**, since they need root.
 
 ```mermaid
 flowchart LR
@@ -122,27 +122,23 @@ flowchart LR
         src["home/<br/>chezmoi source"]
         pkgs["packages/<br/>snapshots"]
         etc["etc/"]
-        win["windows/"]
     end
     vars["chezmoi.toml<br/>email · machine · work host<br/><i>gitignored, per box</i>"]
     apply(("chezmoi<br/>apply"))
     home["$HOME<br/>~/.config · ~/.local · ~/.ssh"]
     sys["/etc<br/>greetd · pam · zram · hosts"]
-    host["Windows host<br/>WezTerm · .wslconfig"]
 
     src --> apply
     vars --> apply
     pkgs -- "installPackages = yes" --> apply
     apply --> home
     etc -. "sudo cp, by hand" .-> sys
-    win -. "copy, by hand" .-> host
 ```
 
 ## Machine profiles
 
 One config, three boxes. The `machine` answer picks the **profile**. Templates
-such as niri outputs, Noctalia DPI and wallpapers branch on it
-([ADR 0006](docs/adr/0006-per-machine-niri-via-chezmoi-template.md)).
+such as niri outputs, Noctalia DPI and wallpapers branch on it.
 
 | Profile  | Outputs                                | Extras beyond the shared snapshot |
 | -------- | -------------------------------------- | --------------------------------- |
@@ -153,7 +149,7 @@ such as niri outputs, Noctalia DPI and wallpapers branch on it
 There is a second, independent question: **where** the config runs. On a
 **Desktop host** (Linux on the hardware) everything applies. In a **WSL guest**
 only the terminal layer applies, and the **Windows host** around it provides
-the desktop ([windows.md](docs/windows.md)). Terms are defined in
+the desktop ([wsl.md](docs/wsl.md)). Terms are defined in
 [CONTEXT.md](CONTEXT.md).
 
 ## Quick start
@@ -195,11 +191,8 @@ dotfiles/
 │   ├── private_dot_ssh/       → ~/.ssh     (0600, templated hosts)
 │   └── private_dot_gnupg/     → ~/.gnupg
 ├── etc/                     /etc files, applied by hand (greetd, pam, zram, pacman)
-├── windows/                 Windows-host config, applied by hand (WezTerm, WSL)
-├── packages/                snapshots: desktop, WSL, winget, VS Code extensions
+├── packages/                snapshots: desktop, WSL, VS Code extensions
 ├── docs/                    per-tool guides
-│   ├── adr/                   Architecture Decision Records
-│   └── research/              source notes behind larger decisions
 ├── images/
 │   ├── wallpaper/             <subject>-light / -dark pairs + CREDITS.md
 │   └── thumbnail/             fastfetch logo art sources
@@ -210,7 +203,6 @@ dotfiles/
 ## Guides
 
 Each guide covers **what the tool is, why it's here, and how it's set up**.
-Larger decisions are recorded as [ADRs](docs/adr/).
 
 <details open>
 <summary>Desktop — niri, Noctalia, login, theming</summary>
@@ -282,14 +274,14 @@ Larger decisions are recorded as [ADRs](docs/adr/).
 </details>
 
 <details>
-<summary>System — packages, memory, dotfile workflow, Windows</summary>
+<summary>System — packages, memory, dotfile workflow, WSL</summary>
 
 | Guide                           | About                                                      |
 | ------------------------------- | ---------------------------------------------------------- |
 | [chezmoi.md](docs/chezmoi.md)   | Daily workflow: templates, add / re-add, diff              |
 | [packages.md](docs/packages.md) | What's installed and why; snapshots and per-profile extras |
 | [zram.md](docs/zram.md)         | Compressed RAM swap, and why zero swap kills apps          |
-| [windows.md](docs/windows.md)   | Windows host + Arch WSL guest: the split and setup order   |
+| [wsl.md](docs/wsl.md)           | Arch in a WSL guest: what applies, and the setup order     |
 
 </details>
 
@@ -316,8 +308,7 @@ just fmt      # auto-format everything
 
 Every dev tool is pinned to an exact version in [`mise.toml`](mise.toml), so CI
 and every checkout run the same ones. Upgrade on purpose with `mise up --bump`.
-There's no Node or pnpm in the repo
-([ADR 0007](docs/adr/0007-node-free-toolchain-via-mise.md)).
+There's no Node or pnpm in the repo.
 
 | Job     | Tools                                                                                            |
 | ------- | ------------------------------------------------------------------------------------------------ |

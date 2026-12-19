@@ -7,7 +7,6 @@
 > - Cần **lệnh và config** → [`ripgrep.md`](ripgrep.md), [`fd.md`](fd.md).
 > - Cần biết **vì sao đã bỏ RTK** (lớp nén output cho AI agent) → [`rtk.md`](rtk.md).
 > - Cần biết **AI agent bị ép dùng `rg`/`fd` ra sao** → [`claude-code.md`](claude-code.md#search-rule-and-guard-hook).
-> - Cần **nguồn gốc từng khẳng định** → [`research/search-tools-and-rtk.md`](research/search-tools-and-rtk.md).
 
 ---
 
@@ -334,5 +333,3 @@ Ba bài độc lập rút được từ bộ tài liệu này:
   — thư của Mike Haertel, tác giả gốc GNU grep
 - [GNU grep manual](https://www.gnu.org/software/grep/manual/grep.html) ·
   [GNU findutils manual](https://www.gnu.org/software/findutils/manual/html_mono/find.html)
-- [`research/search-tools-and-rtk.md`](research/search-tools-and-rtk.md) — ghi
-  chú có dẫn nguồn cho các khẳng định trong tài liệu này

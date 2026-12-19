@@ -7,7 +7,7 @@ can't declare "open these repos, each with an editor, a `btop`, and a log tail"
 and restore that later. [zellij](https://zellij.dev/) supplies exactly that — and
 it's **optional**: Ghostty stays fully usable without it.
 
-The division of labour ([ADR 0008](adr/0008-terminal-workspace-model.md)):
+The division of labour:
 
 ```text
 Ghostty window

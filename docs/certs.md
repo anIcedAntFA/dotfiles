@@ -34,8 +34,8 @@ gopass cat work/certs/aws-apps   < /etc/ca-certificates/trust-source/anchors/aws
 gopass sync
 ```
 
-For **why** these system secrets go in gopass rather than chezmoi, see
-[ADR 0005](adr/0005-system-certs-in-gopass.md).
+These system secrets go in gopass rather than chezmoi: the bytes stay in the
+private store, out of this public repo, and `/etc` files are not chezmoi-managed.
 
 ## Restoring on a fresh machine
 
@@ -68,5 +68,3 @@ points at) exists again automatically.
 
 - [vpn.md](vpn.md) — the corporate VPN, which depends on the `vn-ca` cert
 - [gopass.md](gopass.md) — the store these cert bytes live in
-- [ADR 0005](adr/0005-system-certs-in-gopass.md) — why gopass, not chezmoi
-- [ADR 0002](adr/0002-private-data-via-templates.md) — the in-repo no-encryption policy this is scoped against

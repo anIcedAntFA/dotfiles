@@ -34,15 +34,13 @@ Mod+Shift+D (toggle) ────┘   (writer/      │
 
      Noctalia's bar, Zed's font weight, and btop's theme are hook-driven, not portal-driven; everything
      to the right of the portal just reads the one gsetting. Noctalia *follows* here (it does not own the
-     mode) — see docs/adr/0019.
+     mode).
 ```
 
 [darkman](https://darkman.whynothugo.nl/) is the **writer and scheduler**; the gtk
-portal is the **broadcaster**. See
-[ADR 0010](adr/0010-darkman-behind-gtk-portal.md) for why darkman writes the
-gsetting instead of being the Settings portal itself (short version: it keeps the
-`Settings=gtk` routing and lets `fish`, which reads the dconf key directly, work
-unchanged).
+portal is the **broadcaster**. darkman writes the gsetting instead of being the
+Settings portal itself: that keeps the `Settings=gtk` routing and lets `fish`,
+which reads the dconf key directly, work unchanged.
 
 The **color-scheme** (the dark/light _mode_) and a **theme** (an app's actual
 palette for that mode) are different things — see
@@ -68,22 +66,21 @@ mode, and we deliberately didn't build one.
   — darkman's transition hook; `$1` is `dark`/`light`, it runs `gsettings set …
   color-scheme prefer-*`. Runs on **both** the schedule and manual toggles. It also:
   drives Noctalia with `noctalia msg theme-mode-set "$1"` (Noctalia _follows_
-  darkman — [ADR 0019](adr/0019-darkman-owns-mode-noctalia-follows.md) — and its
+  darkman, so darkman stays the sole writer — and its
   templates re-render btop/qt/niri from the MineScheme palette per mode);
   re-runs fish's `auto-sync-theme` so **running** shells re-theme live via universal
   vars; flips the Papirus icon variant (`icon-theme` → `Papirus-Dracula`/`Papirus-Latte`);
   flips `gtk-theme` (`adw-gtk3`/`adw-gtk3-dark`) + a named `accent-color`
   (`purple`/`teal`) so GTK/libadwaita apps self-follow live (no gtk template —
-  see above and [ADR 0021](adr/0021-tiered-app-theming-minescheme-identity.md));
+  see above);
   swaps superfile's `theme` (`dracula`/`catppuccin-latte`); and `sed`-swaps Zed's
-  `buffer_font_weight` (200 dark / 400 light —
-  [ADR 0013](adr/0013-zed-per-theme-font-weight-via-darkman-hook.md)). btop is **no
-  longer** swapped here — it's a Noctalia template again ([ADR 0021](adr/0021-tiered-app-theming-minescheme-identity.md)).
+  `buffer_font_weight` (200 dark / 400 light). btop is **no
+  longer** swapped here — it's a Noctalia template again.
   **`WAYLAND_DISPLAY` guard:** darkman's service can start before niri exports
   `WAYLAND_DISPLAY`, and `noctalia msg` needs it to find its socket — so the hook
   pulls it from `systemctl --user show-environment` when its own env lacks it.
   Without this, scheduled toggles silently fail to move Noctalia while a hand-run
-  one works ([ADR 0019](adr/0019-darkman-owns-mode-noctalia-follows.md)).
+  one works.
 - [`home/dot_local/share/darkman/executable_set-wallpaper.tmpl`](../home/dot_local/share/darkman/executable_set-wallpaper.tmpl)
   — per-machine (`.tmpl`, branches on `.machine`). darkman runs _every_ executable
   in its hook dir, so this second hook sets a per-output, per-mode wallpaper via
@@ -106,8 +103,7 @@ mode, and we deliberately didn't build one.
   **dark mode under a light wallpaper**. After the mode loop converges (proof
   Noctalia's startup assertion is done) the reconcile re-runs `set-wallpaper
   "$(darkman get)"` once; a single post-startup `wallpaper-set` sticks. See
-  [ADR 0019](adr/0019-darkman-owns-mode-noctalia-follows.md) and the **Wallpaper** term
-  in [CONTEXT.md](../CONTEXT.md).
+  the **Wallpaper** term in [CONTEXT.md](../CONTEXT.md).
 - `window.autoDetectColorScheme` + `workbench.preferred{Light,Dark}ColorTheme` in
   [VS Code settings](../home/dot_config/Code/User/settings.json) — native follow,
   no script.
@@ -153,11 +149,11 @@ mode, and we deliberately didn't build one.
     (+ `gtk-3.0`) with `@define-color` overrides read **only at app launch**. On a
     live toggle libadwaita flipped its base but the stale override rode on top, so
     already-open Nautilus/ghostty **inverted** until relaunched. Dropping gtk3/gtk4
-    from `[theme.templates]` (ADR 0021) traded the exact Dracula/Latte chrome
+    from `[theme.templates]` traded the exact Dracula/Latte chrome
     colours for correct **live** switching via adw-gtk3 + libadwaita. The identity
     survives as the named accent (purple/teal) + Noctalia's own bar/niri/qt.
 
-## Tiers: who themes what (ADR 0021)
+## Tiers: who themes what
 
 Each app gets its theme by capability, not by one universal mechanism:
 
@@ -169,7 +165,7 @@ Each app gets its theme by capability, not by one universal mechanism:
 - **Noctalia template** (can't self-switch → renders the MineScheme palette per
   mode): **btop**, qt, niri, zathura. Enabled via
   `[theme.templates].builtin_ids`/`community_ids` in `00-base.toml`. (gtk3/gtk4
-  were **removed** — libadwaita self-follows live; see above and ADR 0021.)
+  were **removed** — libadwaita self-follows live; see above.)
 - **darkman hook** (Tier C, only when a template can't): fish live-sync, Zed font
   weight, Papirus icon variant, superfile theme, and the GTK `gtk-theme` +
   `accent-color` gsettings.

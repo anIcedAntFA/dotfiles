@@ -18,9 +18,8 @@
 # + palettes/ ship everywhere, and 10-machine.toml.tmpl branches per `.machine`
 # (monitors, wallpaper, DPI). The per-output wallpaper darkman hook is likewise a
 # `.tmpl` that branches per machine. Nothing here is home-only any more.
-# See docs/adr/0020 (supersedes 0012).
 
-# WSL guest (Linux inside Windows — see CONTEXT.md, docs/windows.md, ADR 0025):
+# WSL guest (Linux inside Windows — see CONTEXT.md, docs/wsl.md):
 # the Windows host owns the desktop, so only the terminal layer applies. Detected
 # from the kernel release string, which WSL2 tags with "microsoft"; nothing is
 # prompted, and a Desktop host renders this block empty. `.chezmoi.kernel` only
@@ -77,7 +76,7 @@
 # On the work machine a separate agent kit owns Claude Code's settings, rules,
 # subagents, skills and hooks, so this repo must not write them there. Every
 # other machine gets the personal equivalent from here. The overlap between the
-# two copies is accepted and synced by hand. See docs/adr/0028.
+# two copies is accepted and synced by hand.
 {{ if eq .machine "work" }}
 .claude/settings.json
 .claude/rules

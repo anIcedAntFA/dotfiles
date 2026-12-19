@@ -25,8 +25,7 @@ rendered file as disposable.
 
 Why a template at all? Three machines (office desktop, personal laptop, home
 desktop) with different monitors, DPI, and startup apps share one config, and the
-differences are selected by a single variable. See
-[ADR 0006](adr/0006-per-machine-niri-via-chezmoi-template.md) for the decision.
+differences are selected by a single variable.
 
 ## KDL in 30 seconds
 
@@ -186,8 +185,7 @@ that monitor **enumerated with a logical position**. Apps launched before then
 have no positioned output to resolve against and collapse onto whatever's active.
 The fix therefore keys on **which output an app's workspace is pinned to** — a
 **login-ready** one (the primary, positioned the instant niri comes up) vs a
-**late-enumerating** one (a secondary monitor, positioned _after_ login). See
-[ADR 0022](adr/0022-login-ready-vs-late-enumerating-output-startup.md) and the
+**late-enumerating** one (a secondary monitor, positioned _after_ login). See the
 CONTEXT.md glossary.
 
 - **Login-ready output → plain spawn.** The primary (`work`'s `HDMI-A-2`, `home`'s
@@ -217,7 +215,7 @@ against the display's init time on a given boot (a `sleep 3` on Teams still lost
 race after a cold boot). `work` batches its `DP-1` apps; `home` batches its `DP-3`
 apps — the two boxes are structurally identical.
 
-**Why ghostty is _not_ gated on the output** (it was, twice — see ADR 0022). The gate
+**Why ghostty is _not_ gated on the output** (it was, twice). The gate
 keys on the output, not on "a named workspace reports that output" — an earlier version
 polled for the latter, but niri doesn't surface an empty persistent workspace until a
 window occupies it (chicken-and-egg), so that poll stalled. Re-basing it on output

@@ -10,11 +10,11 @@
 # with the schedule (e.g. shut down in light, boot after sunset), the whole desktop
 # comes up in the wrong mode until a manual `Mod+Shift+D` -- and because darkman's
 # INTERNAL mode is already correct, the first toggle is a visual no-op and it takes
-# two presses to flip. See docs/theme-sync.md and docs/adr/0019.
+# two presses to flip. See docs/theme-sync.md.
 #
 # Fixed-mode Noctalia does NOT keep re-asserting (verified: an external gsetting
 # write holds), so a single post-startup reconcile is enough and it sticks. darkman
-# is the source of truth for the mode (ADR 0019); this only pushes that truth into
+# is the source of truth for the mode; this only pushes that truth into
 # Noctalia once it can receive it.
 #
 # Spawned from the niri config (spawn-at-startup) right after Noctalia, so it
@@ -33,7 +33,7 @@ log_line "start"
 # WAYLAND_DISPLAY guard, same as the darkman hook: this can start before niri has
 # exported WAYLAND_DISPLAY into the systemd user environment, and `noctalia msg`
 # derives its socket name from it. Pull it from the manager env when our own lacks
-# it. See docs/adr/0019.
+# it.
 if [ -z "${WAYLAND_DISPLAY:-}" ]; then
 	WAYLAND_DISPLAY=$(systemctl --user show-environment 2>/dev/null |
 		sed -n 's/^WAYLAND_DISPLAY=//p')
@@ -96,7 +96,7 @@ fi
 # won't re-fire it without a transition, so re-drive it here now that Noctalia is up.
 # Placed AFTER the mode loop deliberately: that loop converging is our proof Noctalia's
 # one-shot startup assertion is done, so a single wallpaper-set sticks (verified) -- no
-# separate wallpaper poll is needed. See docs/theme-sync.md and docs/adr/0019.
+# separate wallpaper poll is needed. See docs/theme-sync.md.
 wp="$HOME/.local/share/darkman/set-wallpaper"
 if [ -x "$wp" ]; then
 	"$wp" "$target" || true

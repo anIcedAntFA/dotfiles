@@ -26,7 +26,7 @@ pre-commit:
     fish-fmt:
       glob: "*.fish"
       run: fish_indent --check {staged_files}
-    # Syntax check, not just formatting — ADR 0003/0007 promise `fish -n`. Looped
+    # Syntax check, not just formatting — the toolchain promises `fish -n`. Looped
     # because `fish -n a b` only checks the first arg and treats the rest as $argv.
     fish-syntax:
       glob: "*.fish"
@@ -42,8 +42,8 @@ pre-commit:
     git-email:
       run: scripts/check-git-email.sh commit
 
-# Enforce gitmoji + Conventional Commits (CLAUDE.md) without Node — no commitlint,
-# per ADR 0007 (node-free toolchain). {1} is the commit-message file; auto-generated
+# Enforce gitmoji + Conventional Commits (CLAUDE.md) without Node — no commitlint
+# (node-free toolchain). {1} is the commit-message file; auto-generated
 # messages (merge/revert/fixup/squash) are exempt. The leading `[^\x00-\x7F]+` (PCRE)
 # gate requires a gitmoji without enumerating them (robust to multi-codepoint emoji);
 # it's used instead of `[:ascii:]`, which glibc rejects under the hook's C locale.

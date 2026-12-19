@@ -2,8 +2,7 @@
 
 These are personal dotfiles, but because the repo is public it deliberately
 contains **no secrets** — machine-specific and identity values are injected by
-[chezmoi](https://www.chezmoi.io/) templates at apply time (see
-[docs/adr/0002](docs/adr/0002-private-data-via-templates.md)), and every commit
+[chezmoi](https://www.chezmoi.io/) templates at apply time, and every commit
 is scanned with [gitleaks](https://github.com/gitleaks/gitleaks) via the
 pre-commit hook and CI.
 

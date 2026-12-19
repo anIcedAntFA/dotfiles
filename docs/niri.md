@@ -36,8 +36,7 @@ yay -S --needed niri xwayland-satellite noctalia-shell noctalia-qs \
 
 The main config is a **chezmoi template** so one file serves three machines
 (office desktop, laptop, home desktop) — outputs, DPI, and startup apps branch on
-the `machine` var. See [niri-config.md](niri-config.md) and
-[ADR 0006](adr/0006-per-machine-niri-via-chezmoi-template.md).
+the `machine` var. See [niri-config.md](niri-config.md).
 
 niri uses the [KDL](https://kdl.dev/) document language, so it isn't touched by
 dprint — validate it instead (see below).

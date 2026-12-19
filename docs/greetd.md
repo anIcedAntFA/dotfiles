@@ -164,8 +164,8 @@ Then sign into Zed once — it now sticks across relaunches and reboots.
 The three PAM lines are all `optional`, so a missing module can never lock you out
 of login. Alternative providers (KWallet, or `pass-secret-service` backed by the
 gopass [Store](../CONTEXT.md)) exist but gnome-keyring is the lightest drop-in for
-a non-GNOME session. Full rationale and the security trade-off:
-[ADR 0014](adr/0014-gnome-keyring-secret-service-via-greetd-pam.md).
+a non-GNOME session. The security trade-off is in
+[secret-service.md](secret-service.md#the-security-trade-off).
 
 ## References
 

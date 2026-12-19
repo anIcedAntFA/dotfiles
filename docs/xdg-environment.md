@@ -92,7 +92,7 @@ org.freedesktop.impl.portal.Settings=gtk          # dark/light mode, accent colo
 
 > **Was `wlr` until the Noctalia v4→v5 move.** `xdg-desktop-portal-wlr` was
 > removed then (niri isn't wlroots-based; upstream routes screencast through the
-> gnome portal — see [ADR 0017](adr/0017-migrate-noctalia-v4-to-v5.md)), but
+> gnome portal), but
 > `portals.conf` was left pointing at the now-uninstalled `wlr` backend, which
 > silently broke screen sharing until this was repointed to `gnome`.
 

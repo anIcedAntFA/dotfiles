@@ -4,7 +4,7 @@
 > RAM / CPU / paging / kernel. Nó **không** phải hướng dẫn cài đặt.
 >
 > - Cần **cài & vận hành** trên máy này → xem runbook [`zram.md`](zram.md).
-> - Cần **lý do chọn** zram thay vì swapfile/capping → xem [ADR 0015](adr/0015-zram-swap-for-oom-resilience.md).
+> - Cần **lý do chọn** zram thay vì swapfile/capping → xem phần mở đầu của [`zram.md`](zram.md).
 > - Cần **hiểu tại sao nó hoạt động** → bạn đang ở đúng chỗ.
 
 ---
@@ -566,8 +566,8 @@ Số thật, không phải ví dụ:
 > 0 OOM boot này. Lệnh để tự chụp lại nằm ngay trên đó.
 
 Đây chỉ là _lý thuyết + số_. Muốn **tự dựng lại** trên máy khác → theo runbook
-[`zram.md`](zram.md). Muốn hiểu **vì sao chọn zram** thay vì swapfile/capping →
-[ADR 0015](adr/0015-zram-swap-for-oom-resilience.md).
+[`zram.md`](zram.md). Muốn hiểu **vì sao chọn zram** thay vì swapfile/capping → xem
+phần mở đầu của [`zram.md`](zram.md).
 
 ---
 
@@ -582,5 +582,4 @@ Số thật, không phải ví dụ:
   [`zram-generator.conf(5)`](https://man.archlinux.org/man/zram-generator.conf.5)
 - Chris Down — _zswap vs zram, when to use what_ (giải thích rất rõ chuyện
   reclaim-choice của zram-only)
-- Runbook & quyết định trong repo này: [`zram.md`](zram.md) ·
-  [ADR 0015](adr/0015-zram-swap-for-oom-resilience.md)
+- Runbook trong repo này: [`zram.md`](zram.md)

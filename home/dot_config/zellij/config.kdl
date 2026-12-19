@@ -4,7 +4,7 @@
 // Ghostty is the host window; zellij owns project sessions, tabs and panes.
 // Keybinds stay at zellij DEFAULTS (Ctrl-modal: Ctrl+p pane, Ctrl+t tab,
 // Ctrl+n resize, Ctrl+o session, Ctrl+s scroll…) so they never collide with
-// Ghostty's Alt / Ctrl+Space namespace — see ADR 0008. Inside a zellij session,
+// Ghostty's Alt / Ctrl+Space namespace. Inside a zellij session,
 // drive panes with the Ctrl-modal keys, NOT Alt: Ghostty intercepts Alt+hjkl
 // before zellij ever sees it. The status bar advertises the current mode's keys.
 

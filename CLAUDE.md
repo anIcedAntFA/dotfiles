@@ -21,16 +21,14 @@ The repo is **public** and feeds a blog, so it must stay free of private data.
    `~/.config/`, `private_dot_ssh/` → `~/.ssh/` (0600), `*.tmpl` = templated.
 3. **System files under `etc/` are NOT chezmoi-managed.** They mirror `/etc/*`
    and are applied by hand (`sudo cp`), documented per guide. Keep them at the
-   repo root, never under `home/`. The same holds for `windows/` (config for
-   the Windows host around a WSL guest): copied by hand, never under `home/`.
+   repo root, never under `home/`.
 4. **Run `just check` before committing.** It's what CI runs.
 
 ## Toolchain
 
 - `just fmt` — format everything · `just check` — format-check + lint + secret scan
 - All dev tools are pinned in `mise.toml` and installed by `just setup`
-  (`mise install`) — **no Node/pnpm in the repo**. See
-  [ADR 0007](docs/adr/0007-node-free-toolchain-via-mise.md). Run `mise trust` once
+  (`mise install`) — **no Node/pnpm in the repo**. Run `mise trust` once
   on a fresh checkout.
 - **dprint** formats md/json/jsonc/yaml/toml (config `dprint.json`). Note: unlike
   the old oxfmt, dprint _does_ normalize embedded json/toml/yaml code blocks inside
@@ -63,7 +61,7 @@ The repo is **public** and feeds a blog, so it must stay free of private data.
 
 - Don't format app-managed configs (e.g. `home/dot_config/noctalia/**` and
   `home/dot_config/zed/**` are excluded in `dprint.json`).
-- A hard-to-reverse decision with real trade-offs → record an ADR in `docs/adr/`.
+- Guides state their reason in place and cite no decision-record numbers;
+  decision records live outside this repo.
 - `tools/` holds small Go tools, one module each, compiled into `~/.local/bin`
-  by a `run_onchange_` script on `chezmoi apply`; binaries are never committed —
-  [ADR 0027](docs/adr/0027-go-tools-built-on-apply.md).
+  by a `run_onchange_` script on `chezmoi apply`; binaries are never committed.

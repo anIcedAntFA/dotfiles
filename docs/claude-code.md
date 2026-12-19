@@ -54,7 +54,7 @@ Claude flag and subcommand passes straight through.
 
 ## What each machine gets
 
-The gate is the chezmoi var `machine` ([ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)).
+The gate is the chezmoi var `machine`.
 
 - **`machine = "work"`** — a separate agent kit owns Claude Code's settings, rules,
   subagents, skills, hooks and statusline for both Accounts. `home/.chezmoiignore`
@@ -156,7 +156,7 @@ claude mcp add --scope user playwright -- npx @playwright/mcp@0.0.85
 ```
 
 Skills are not installed with `npx skills add`: it pulls unpinned third-party
-instructions into the agent ([ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)).
+instructions into the agent.
 
 Stack-specific skills go in the project that uses that stack, not on the
 machine. The Cloudflare set is installed with project scope inside the
@@ -250,9 +250,6 @@ company-specific rule or skill. Those belong to the agent kit or to you.
 - [rtk.md](rtk.md) — why the output filter was dropped
 - [work-and-personal.md](work-and-personal.md) — the wider work/personal split
 - [ripgrep.md](ripgrep.md) · [fd.md](fd.md) — the tools the search rule points at
-- [ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md) — why this design
-- [ADR 0002](adr/0002-private-data-via-templates.md) — private paths via templates
-- [ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md) — personal config here, company config in an agent kit
 
 ## References
 

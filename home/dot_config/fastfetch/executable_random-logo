@@ -54,15 +54,15 @@ fi
 [ -n "$logo" ] && [ -f "$logo" ] || exit 0
 
 # Dark/light mode, for MASK logos (below). darkman is the single WRITER and
-# scheduler of this key (ADR 0019) — this is only ever a read, ~4 ms. Same key
-# `auto-sync-theme.fish` reads, which keeps this Tier A in ADR 0021's taxonomy:
+# scheduler of this key — this is only ever a read, ~4 ms. Same key
+# `auto-sync-theme.fish` reads, which keeps this a self-following config (docs/theme-sync.md):
 # the config follows the mode itself, with no darkman hook to install.
 mode=light
 case "$(dconf read /org/gnome/desktop/interface/color-scheme 2>/dev/null)" in
 *dark*) mode=dark ;;
 esac
 
-# TWO LOGO FORMATS — see ADR 0024.
+# TWO LOGO FORMATS.
 #
 # 1. MASK (preferred). Two palette header lines then a grid of one character per
 #    PIXEL, each letter naming a colour region:

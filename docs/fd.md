@@ -28,7 +28,7 @@ It's in [`packages/pacman-explicit.txt`](../packages/pacman-explicit.txt).
 | `fd -g '*.test.ts'`         | Glob instead of regex.                                   |
 | `fd -e md`                  | By extension.                                            |
 | `fd -t f` · `-t d` · `-t x` | Files · directories · executables.                       |
-| `fd -p 'docs/adr/.*zram'`   | Match against the full path, not just the name.          |
+| `fd -p 'docs/.*zram'`       | Match against the full path, not just the name.          |
 | `fd -d 2`                   | Limit depth.                                             |
 | `fd -E node_modules`        | Exclude a glob for this call.                            |
 | `fd --changed-within 2d`    | Modified in the last two days.                           |
@@ -102,4 +102,3 @@ Per-directory rules go in `.ignore` (read by fd **and** ripgrep) or `.fdignore`
 
 - [fd README](https://github.com/sharkdp/fd#readme)
 - `man fd` · `fd --help`
-- [docs/research/search-tools-and-rtk.md](research/search-tools-and-rtk.md) — sourced notes behind this guide

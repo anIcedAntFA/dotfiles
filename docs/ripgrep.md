@@ -22,20 +22,20 @@ It's in [`packages/pacman-explicit.txt`](../packages/pacman-explicit.txt).
 
 ## Usage
 
-| Command                         | Action                                             |
-| ------------------------------- | -------------------------------------------------- |
-| `rg PATTERN [PATH]`             | Regex search under `PATH` (or `.`), recursive.     |
-| `rg -F 'a.b(c)'`                | Literal string — no regex escaping.                |
-| `rg -w word` · `rg -i` · `-s`   | Whole word · ignore case · force case-sensitive.   |
-| `rg -l PATTERN` · `rg -c`       | File names only · match count per file.            |
-| `rg -A 2 -B 2` · `rg -C 2`      | Context lines after / before / around.             |
-| `rg -g '*.md' -g '!docs/adr/*'` | Include / exclude by glob.                         |
-| `rg -t fish` · `rg -T md`       | Include / exclude by file type (`rg --type-list`). |
-| `rg --files`                    | List the files rg _would_ search — no pattern.     |
-| `rg -U 'a\nb'`                  | Multi-line match.                                  |
-| `rg -P '(?<=x)y'`               | PCRE2: lookaround and backreferences.              |
-| `rg -r '$1' 'f(o+)'`            | Print matches rewritten (it never edits files).    |
-| `rg -u` · `-uu` · `-uuu`        | Widen what it sees — see below.                    |
+| Command                       | Action                                             |
+| ----------------------------- | -------------------------------------------------- |
+| `rg PATTERN [PATH]`           | Regex search under `PATH` (or `.`), recursive.     |
+| `rg -F 'a.b(c)'`              | Literal string — no regex escaping.                |
+| `rg -w word` · `rg -i` · `-s` | Whole word · ignore case · force case-sensitive.   |
+| `rg -l PATTERN` · `rg -c`     | File names only · match count per file.            |
+| `rg -A 2 -B 2` · `rg -C 2`    | Context lines after / before / around.             |
+| `rg -g '*.md' -g '!*.vi.md'`  | Include / exclude by glob.                         |
+| `rg -t fish` · `rg -T md`     | Include / exclude by file type (`rg --type-list`). |
+| `rg --files`                  | List the files rg _would_ search — no pattern.     |
+| `rg -U 'a\nb'`                | Multi-line match.                                  |
+| `rg -P '(?<=x)y'`             | PCRE2: lookaround and backreferences.              |
+| `rg -r '$1' 'f(o+)'`          | Print matches rewritten (it never edits files).    |
+| `rg -u` · `-uu` · `-uuu`      | Widen what it sees — see below.                    |
 
 The default regex engine has no backreferences or lookaround; that is what keeps
 its worst case linear. `-P` switches engine for the patterns that need them.
@@ -142,4 +142,3 @@ default.
 - [ripgrep user guide](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md)
 - [ripgrep config file](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#configuration-file)
 - [Automatic filtering](https://github.com/BurntSushi/ripgrep/blob/master/GUIDE.md#automatic-filtering) — the ignore-file precedence
-- [docs/research/search-tools-and-rtk.md](research/search-tools-and-rtk.md) — sourced notes behind this guide

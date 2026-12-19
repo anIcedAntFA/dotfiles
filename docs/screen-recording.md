@@ -19,8 +19,7 @@ buffers through a VA-API frame context regardless of encoder, so it dies the
 instant it starts (`Failed to create vaapi frame context … Unsupported format:
 bgr0`). gpu-screen-recorder's KMS capture + NVENC sidesteps VA-API entirely. Since
 it is cross-vendor, the whole repo uses the one tool rather than templating the
-script per GPU. Full reasoning in
-[ADR 0018](adr/0018-gpu-screen-recorder-for-nvidia.md).
+script per GPU.
 
 Two things it deliberately does _not_ do here, which shape the script below:
 
@@ -45,8 +44,7 @@ sudo pacman -S --needed gpu-screen-recorder slurp jq libnotify
 > **No screencast portal needed for recording.** Monitor capture goes straight
 > through DRM/KMS, so `dot-screenrec` works even while the screencast _portal_ is
 > misconfigured. Screen **sharing** (a browser/app screencast) is the separate
-> concern that needs `xdg-desktop-portal-gnome` — see
-> [ADR 0017](adr/0017-migrate-noctalia-v4-to-v5.md).
+> concern that needs `xdg-desktop-portal-gnome`.
 
 ## GPU / hardware encoding
 
@@ -119,4 +117,3 @@ passing the `audio` arg if you record talking demos often.
 
 - [gpu-screen-recorder](https://git.dec05eba.com/gpu-screen-recorder/) · `man gpu-screen-recorder.1`
 - [slurp](https://github.com/emersion/slurp)
-- [ADR 0018](adr/0018-gpu-screen-recorder-for-nvidia.md) — why this tool over wl-screenrec

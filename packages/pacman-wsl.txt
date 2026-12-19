@@ -1,4 +1,4 @@
-# WSL guest package set — the terminal layer only (see docs/windows.md).
+# WSL guest package set — the terminal layer only (see docs/wsl.md).
 # Hand-curated subset of pacman-explicit.txt: no kernel, firmware, bootloader,
 # compositor, audio, input method or GUI apps — the Windows host supplies those.
 # Every name here is in Arch's own core/extra, so a stock Arch WSL image can
