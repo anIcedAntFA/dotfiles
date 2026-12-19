@@ -49,3 +49,8 @@ boot and a Windows host with a WSL guest on the next.
 - The research behind the tool choices is in
   [docs/research/windows-migration.md](../research/windows-migration.md); the
   procedure is [docs/windows.md](../windows.md).
+- **Amended (GlazeWM dropped 2026-12-10).** GlazeWM was tried once on the work
+  box and dropped; window management falls back to Windows' built-in Snap, so
+  the "i3-style" consequence above no longer applies. PowerToys is no longer
+  used either: the launcher is Windows Start search and light/dark is switched
+  by hand. `windows/glazewm/` and both winget entries are gone.

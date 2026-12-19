@@ -32,21 +32,19 @@ still `work`.
 
 | On the Desktop host         | On the Windows host                                         |
 | --------------------------- | ----------------------------------------------------------- |
-| niri                        | GlazeWM — `windows/glazewm/config.yaml`, niri-style keys    |
+| niri                        | Windows' built-in Snap (no third-party window manager)      |
 | Ghostty                     | WezTerm (nightly) — `windows/wezterm/wezterm.lua`           |
-| Noctalia launcher           | PowerToys Command Palette                                   |
+| Noctalia launcher           | Windows Start search                                        |
 | Noctalia clipboard          | `Win+V`                                                     |
-| darkman                     | PowerToys Light Switch                                      |
+| darkman                     | Windows' own light/dark setting, switched by hand           |
 | fcitx5-bamboo / -hangul     | Built-in Vietnamese Telex and Korean IMEs                   |
-| satty, dot-screenshot       | Snipping Tool (`Win+Shift+S`) or ShareX                     |
-| gpu-screen-recorder         | OBS Studio                                                  |
-| zathura                     | SumatraPDF                                                  |
+| satty, dot-screenshot       | Snipping Tool (`Win+Shift+S`)                               |
 | gnome-keyring               | Not needed — nothing in the guest asks for a Secret Service |
 | GlobalProtect (openconnect) | The official client, deployed by IT                         |
 
-GlazeWM is an i3-style tree, not a scrolling strip. komorebi does have a
-scrolling layout, but its licence forbids use at work without a paid individual
-licence, so it is not used here.
+Window management on the host is Windows' built-in Snap. GlazeWM was tried once
+and dropped (2026-12-10; see ADR 0025). komorebi has a scrolling layout, but its
+licence forbids use at work without a paid individual licence, so it is not used.
 
 ## Before leaving Linux
 
@@ -115,7 +113,6 @@ Run in order. Each step that needs an elevated terminal says so.
    | From                                   | To                                           |
    | -------------------------------------- | -------------------------------------------- |
    | `windows/wsl/.wslconfig`               | `%USERPROFILE%\.wslconfig`                   |
-   | `windows/glazewm/config.yaml`          | `%USERPROFILE%\.glzr\glazewm\config.yaml`    |
    | `windows/wezterm/wezterm.lua`          | `%USERPROFILE%\.config\wezterm\wezterm.lua`  |
    | `home/dot_config/ghostty/backgrounds/` | `%USERPROFILE%\.config\wezterm\backgrounds\` |
    | `home/dot_config/zed/*.json`           | `%APPDATA%\Zed\`                             |
@@ -138,10 +135,7 @@ Run in order. Each step that needs an elevated terminal says so.
 4. **Input:** Settings → Time & language → Language & region → add Vietnamese
    (Telex) and Korean.
 
-5. **PowerToys:** enable Command Palette and Light Switch. Rebind Command
-   Palette to `Win+D` if GlazeWM leaves that key free.
-
-6. **Editors:** VS Code with the _WSL_ extension, or Zed's WSL remote — both open
+5. **Editors:** VS Code with the _WSL_ extension, or Zed's WSL remote — both open
    folders that live in the guest. Each installer puts a launcher on the guest's
    `PATH`, so `code .` and `zed .` typed in the guest open that folder in the
    Windows editor, connected to the guest; Zed's launcher is a script that runs
@@ -235,31 +229,36 @@ Nothing below could be checked from Linux.
 - [x] `powercfg /a` — Fast Startup / hibernation state; may it be turned off?
       _2026-10-12: `powercfg /h off` accepted; hibernation and Fast Startup are
       both unavailable, only S3 standby is left._
-- [ ] `winget --version` works and reaches its source through the proxy.
-      _2026-10-12: v1.29.380. Reaching the source is still untried._
-- [ ] Is a third-party window manager allowed? GlazeWM starts and takes the
-      `Win` binds (`Win+L` cannot be rebound; `Win+digit` should be).
+- [x] `winget --version` works and reaches its source through the proxy.
+      _2026-10-12: v1.29.380. 2026-12-10: yes — `winget export` resolved
+      packages from the winget source._
 - [x] WezTerm loads `wezterm.lua` without a config error and opens in the Arch
       guest (domain `WSL:archlinux`). _2026-10-13: yes, after one fix — a
       background layer's `vertical_align` takes `Middle`, not `Center`._
 - [x] WezTerm: the background image shows, and palette + image flip when
       Windows switches light/dark. _2026-10-13: yes, switched by hand; the
-      scheduled switch (PowerToys Light Switch) is untried._
+      scheduled switch is gone with PowerToys, so switching is by hand (Windows' own
+      setting)._
 - [ ] WezTerm: `Alt+Space` works as the leader (Windows uses it for the window
-      menu) and the `Alt` binds do not collide with GlazeWM.
-- [ ] Networking inside the guest with the VPN up. If it fails, uncomment the
-      three lines in `.wslconfig`.
-- [ ] `gopass ls` decrypts one secret; `git commit -S` signs; `ssh -T` reaches
+      menu).
+- [x] Networking inside the guest with the VPN up. If it fails, uncomment the
+      three lines in `.wslconfig`. _2026-12-10: works with mirrored networking
+      on (the three lines are active)._
+- [x] `gopass ls` decrypts one secret; `git commit -S` signs; `ssh -T` reaches
       both git hosts — **before** anything on the Linux side is removed.
       _2026-10-13: `ssh -T` reaches GitHub and `git commit -S` signs (SSH key);
-      gopass has no store yet, the work git host is untried._
+      gopass has no store yet, the work git host is untried. 2026-12-11:
+      `git commit -S` and `ssh -T` to GitHub confirmed; gopass itself is
+      deferred to S34 (a later gopass branch)._
 - [ ] Claude Code inside the guest: both accounts (`claude`, `claude-work`), the
       search-guard hook, the status line.
 - [ ] `wl-copy` / `wl-paste` reach the Windows clipboard through WSLg (used by
       `dot-clip-copy` / `dot-clip-paste`). _2026-10-13: they round-trip inside
       the guest; pasting into a Windows app is untried._
-- [ ] fish theme: `auto-sync-theme` is a no-op without dconf, so the guest keeps
-      whichever theme was last chosen. Decide whether to pin one.
+- [x] fish theme: `auto-sync-theme` is a no-op without dconf, so the guest keeps
+      whichever theme was last chosen. Decide whether to pin one. _2026-12-11:
+      decided: no pin — `auto-sync-theme` is a no-op without dconf, so WSL keeps
+      the last-chosen theme; switch by hand._
 - [x] Fonts: JetBrainsMono Nerd Font renders prompt glyphs in WezTerm.
 - [ ] WezTerm: the tab bar follows the palette, and `LEADER` / `RESIZE` show at
       its right edge while those layers are active. _2026-10-13: the block
@@ -271,7 +270,7 @@ Nothing below could be checked from Linux.
 - [Arch Linux WSL image](https://gitlab.archlinux.org/archlinux/archlinux-wsl)
 - [WSL configuration (`wsl.conf`, `.wslconfig`)](https://learn.microsoft.com/en-us/windows/wsl/wsl-config)
 - [Mount a Linux disk in WSL 2 — limitations](https://learn.microsoft.com/en-us/windows/wsl/wsl2-mount-disk)
-- [GlazeWM](https://github.com/glzr-io/glazewm) · [komorebi licence](https://github.com/LGUG2Z/komorebi/blob/master/LICENSE.md)
+- [komorebi licence](https://github.com/LGUG2Z/komorebi/blob/master/LICENSE.md)
 - [WezTerm configuration files](https://wezterm.org/config/files.html) · [WSL domains](https://wezterm.org/config/lua/WslDomain.html)
 - [`winget import`](https://learn.microsoft.com/en-us/windows/package-manager/winget/import)
 - [chezmoi: detect WSL](https://www.chezmoi.io/user-guide/machines/windows/#detect-windows-subsystem-for-linux-wsl)

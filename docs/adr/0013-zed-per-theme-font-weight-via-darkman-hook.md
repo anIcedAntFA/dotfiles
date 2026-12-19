@@ -71,3 +71,7 @@ weight to `400.0`), re-breaking the watch until the next restart.
   does (ExtraLight); a font without one would fall back and defeat the effect.
 - Editing `buffer_font_weight` by hand, or letting a formatter reflow it onto
   multiple lines, will break the `sed`. Keep it as one line.
+- **Amended (Windows host, 2026-12-11).** On the Windows host there is no
+  darkman, so WezTerm's `sync_zed_font_weight()` in
+  [windows/wezterm/wezterm.lua](../../windows/wezterm/wezterm.lua) does the same
+  job for Windows Zed when the palette flips: 200 in dark, 400 in light.

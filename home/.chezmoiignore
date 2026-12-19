@@ -52,6 +52,12 @@
 .config/zathura
 .config/Code
 .config/code-flags.conf
+# The browser runs on the Windows host too.
+.waterfox
+.local/bin/dot-waterfox
+# btop rewrites its own config on upgrade, and the repo's `noctalia` theme only
+# exists on a Desktop host, so the guest keeps btop's own file.
+.config/btop
 
 # Session scripts that drive the above. dot-clip-copy/-paste stay: WSLg bridges
 # the Wayland clipboard to Windows.
