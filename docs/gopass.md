@@ -4,9 +4,7 @@
 
 Passwords live in [gopass](https://www.gopass.pw/): GPG-encrypted files, versioned
 in a **private git repo**, driven from the terminal. Self-custodied, offline-first,
-and it reuses the "files + git" model everything else here already uses. For the
-full rationale and rejected alternatives (Bitwarden, `pass`, KeePassXC) see
-[ADR 0004](adr/0004-terminal-password-manager-gopass.md).
+and it reuses the "files + git" model everything else here already uses.
 
 > [!IMPORTANT]
 > The password **store is never part of this repo.** This public repo only tracks
@@ -167,4 +165,3 @@ max-cache-ttl 7200
 - [gopass — documentation](https://github.com/gopasspw/gopass/tree/master/docs)
 - [gopass — getting started](https://www.gopass.pw/)
 - [certs.md](certs.md) — storing corporate CA certs in the store
-- [ADR 0004 — why gopass](adr/0004-terminal-password-manager-gopass.md)

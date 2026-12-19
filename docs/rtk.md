@@ -57,10 +57,6 @@ and `find` and says what to run instead. On a large repo `rg` took 14 ms against
 short, honest output need no compression layer.
 
 - [ripgrep.md](ripgrep.md) · [fd.md](fd.md) — the tools
-- [ADR 0026](adr/0026-multi-account-claude-code-via-config-dir.md) — the account
-  split, with the amendment that records the drop
-- [research/search-tools-and-rtk.md](research/search-tools-and-rtk.md) — the
-  dated research record from when RTK was in use
 
 ## Removing it
 

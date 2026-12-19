@@ -37,7 +37,7 @@ From [`home/dot_config/ghostty/config`](../home/dot_config/ghostty/config):
 ## Keybinds
 
 The keybind model gives each of three consumers **its own modifier** so nothing
-intercepts anything else — see [ADR 0008](adr/0008-terminal-workspace-model.md):
+intercepts anything else:
 
 - **niri** owns `Super+*` (the compositor grabs these first).
 - **Ghostty** owns `Alt+*`, leader included.
@@ -112,7 +112,7 @@ outward, so the normal `Alt+*` binds keep working inside it.
 
 > zellij has its own resize mode (`Ctrl+n`) **with** a status bar indicator. When
 > zellij is running, prefer it. This table exists because Ghostty must stand on its
-> own without a multiplexer (ADR 0008), and that case still needs a way to resize.
+> own without a multiplexer, and that case still needs a way to resize.
 
 ### Considered and skipped
 

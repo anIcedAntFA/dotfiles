@@ -104,6 +104,13 @@ other way.
 _Avoid_: "drift" for a newer app-owned file (the repo is the stale side); tracking
 a snapshot of runtime state or generated output.
 
+**Public repo** vs **Private companion**:
+The **public repo** is the only chezmoi source: it holds what any Linux or WSL user
+can apply or learn from. The **private companion** is a separate repo that holds what
+only the maintainer needs (decision records, Windows-host config, per-machine notes),
+and never secrets.
+_Avoid_: "private branch", "personal dotfiles" (personal already names a git identity).
+
 ## Desktop
 
 **Desktop shell** vs **Login shell**:
@@ -139,7 +146,7 @@ classifies it, not the app: an app whose workspace lives on a login-ready output
 **plain-spawns** (`spawn-at-startup "app"`; the window-rule's `open-on-workspace`
 routes it), while one pinned to a late-enumerating output goes through
 **`dot-niri-startup`**, which waits for that output to be positioned before
-launching. See [ADR 0022](docs/adr/0022-login-ready-vs-late-enumerating-output-startup.md).
+launching.
 _Avoid_: "primary/secondary" as if it were about monitor _importance_ (here it's
 purely login-time readiness); gating an app on a login-ready output (the poll is a
 no-op there — a plain spawn is correct and keeps stderr on the journal).
@@ -153,8 +160,7 @@ Compositor-level named workspace (`terminal`, `coding`, `browser`…), pinned to
 monitor via `open-on-output`. Owns `Super`-prefixed keys. This is where a
 Ghostty _window_ lives.
 A workspace _name_ pins to at most one output, and can host more than one app —
-e.g. `browser` holds both waterfox and chrome (see
-[ADR 0009](docs/adr/0009-zen-browser-not-forced-across-outputs.md), superseded).
+e.g. `browser` holds both waterfox and chrome.
 Separately, whether an app actually _lands_ on its pinned workspace depends on
 a window-rule's `open-on-workspace` — pinning the workspace to an output and
 forcing a window onto it are two independent mechanisms; not every app uses
@@ -187,8 +193,8 @@ _Avoid_: calling it a mode, or a prefix key.
 **Key table**:
 A Ghostty _named_ set of bindings (`resize/h=…`) that stays active until
 `deactivate_key_table`. Sticky, and Ghostty renders **no indicator** for it — the
-only cue is what the keys do. Owned by the Ghostty layer. (WezTerm, its stand-in
-on a **Windows host**, has the same two concepts and does show which is active.)
+only cue is what the keys do. Owned by the Ghostty layer. (Some terminals, such as
+WezTerm, have the same two concepts and do show which is active.)
 _Avoid_: conflating with a leader (that one is one-shot) or a zellij mode.
 
 **zellij mode**:
@@ -206,7 +212,7 @@ sunrise/sunset schedule and a manual keybind. It is a _mode_, not a colour palet
 it _selects_ a theme per app but is not itself one. The Noctalia **desktop shell**
 can also write this gsetting, but it is deliberately kept a _follower_
 (`colorSchemes.syncGsettings:false` + darkman's hook drives it) so darkman stays
-the sole writer — see [ADR 0019](docs/adr/0019-darkman-owns-mode-noctalia-follows.md).
+the sole writer.
 _Avoid_: calling the mode a "theme"; "dark mode" when you mean the palette; assuming
 the desktop shell owns the mode (darkman does).
 
@@ -222,8 +228,7 @@ fails silently, Noctalia asserts its stale persisted image) while the mode self-
 — the classic symptom is **dark mode under a light wallpaper**. Because it can't
 self-heal, the wallpaper is re-driven by the same login **reconcile**
 ([`dot-theme-reconcile`](home/dot_local/bin/executable_dot-theme-reconcile)) that
-fixes the mode, once Noctalia can receive it. See
-[ADR 0019](docs/adr/0019-darkman-owns-mode-noctalia-follows.md), docs/theme-sync.md.
+fixes the mode, once Noctalia can receive it. See docs/theme-sync.md.
 _Avoid_: assuming the wallpaper follows the mode "for free" (it has no gsetting
 fallback); treating a stale boot wallpaper as a Noctalia bug (it's the IPC-only
 boot race).
@@ -246,8 +251,7 @@ file that encodes this setup's whole identity: **`light` = Catppuccin Latte,
 `~/.config/noctalia/palettes/MineScheme.json` (the v4 `colorschemes/<name>/…`
 path is dead). Because Noctalia's own palette _is_ MineScheme, every Noctalia
 template (btop, qt, niri…) renders that identity automatically. (GTK is **not**
-templated — libadwaita + adw-gtk3 self-follow the mode live; see
-[ADR 0021](docs/adr/0021-tiered-app-theming-minescheme-identity.md).)
+templated — libadwaita + adw-gtk3 self-follow the mode live.)
 _Avoid_: calling the Noctalia palette a **Theme** (a palette is Noctalia's
 source colours; a Theme is one app's rendered result); assuming the built-in
 Catppuccin palette is active (source is `custom`→MineScheme).
@@ -290,10 +294,9 @@ A **subject colour** belongs to the thing depicted — a penguin's black, a
 grizzly's brown, a beak's orange — and is therefore **the same in both modes**. A
 **ring colour** is the outline separating a figure from the ground; its job is
 contrast, not likeness, so it is **drawn from MineScheme per mode** (Latte in
-light, Dracula in dark). This is the seam between
-[ADR 0023](docs/adr/0023-starship-ansi-colours-over-hex-palette.md) (a logo colour
-is fixed) and [ADR 0021](docs/adr/0021-tiered-app-theming-minescheme-identity.md)
-(MineScheme is the identity) — they apply to different parts of the same drawing.
+light, Dracula in dark). "A logo colour is fixed" and
+"MineScheme is the identity" are both true here: they apply to different parts of
+the same drawing.
 _Avoid_: the bare word **identity** for a subject colour — `CONTEXT.md` already
 uses it for MineScheme (above) and for personal/work git config (below); inverting
 a subject colour to gain contrast (that is the ring's job).
@@ -341,7 +344,7 @@ decides whether fcitx reaches it. **Theme-follow** is whether it repaints on the
 `org.freedesktop.appearance color-scheme` portal broadcast — a native-Wayland app
 gets the broadcast, but whether it _acts_ on a **live** change is app/version
 dependent (Chrome does; Waterfox reads the portal, live repaint unverified; Discord's stock Electron does so reliably only at launch —
-see [docs/research/discord-wayland-theme-follow.md](docs/research/discord-wayland-theme-follow.md)).
+see [electron/electron#38977](https://github.com/electron/electron/pull/38977)).
 _Avoid_: assuming Ozone alone makes an app follow the theme; assuming portal
 broadcast reaching an app means it repaints live.
 

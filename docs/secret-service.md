@@ -4,10 +4,8 @@ Deep dive into how app credentials (Zed's GitHub sign-in, Chrome's password-stor
 key, AI provider API keys) get **stored and unlocked** on a niri + greetd session —
 and why a minimal Wayland setup needs plumbing that GNOME/KDE hand you for free.
 
-This is the **understand** doc. The **do** steps live in [greetd.md](greetd.md),
-the **why we chose gnome-keyring** in
-[ADR 0014](adr/0014-gnome-keyring-secret-service-via-greetd-pam.md), and the exact
-terms in [CONTEXT.md](../CONTEXT.md).
+This is the **understand** doc. The **do** steps live in [greetd.md](greetd.md)
+and the exact terms in [CONTEXT.md](../CONTEXT.md).
 
 ## The symptom
 
@@ -80,7 +78,7 @@ only one of them hard-depends on the keyring:
   Same destination (`org.freedesktop.secrets`), different route.
 - **C** is Zed alone: a native Secret Service client with no fallback tier, so it
   simply fails to store when no provider answers. This is exactly why the fix is
-  **Zed-specific** — the ADR's "not a Zed bug, missing infrastructure" point.
+  **Zed-specific** — it is not a Zed bug, it is missing infrastructure.
 
 > [!NOTE]
 > Now that gnome-keyring is installed, **B** apps may re-prompt _once_ as they migrate
@@ -228,8 +226,7 @@ else depends on it.
 PAM auto-unlock **couples the keyring password to your login password** — unlocking
 one unlocks the other. That's the accepted cost of a no-second-prompt flow, and it's
 exactly what GDM/SDDM do. The reasoning: anyone who has your login password already
-has your session; the keyring adds no weaker link. Full rationale in
-[ADR 0014](adr/0014-gnome-keyring-secret-service-via-greetd-pam.md#the-security-trade-off).
+has your session; the keyring adds no weaker link.
 
 ## Verifying it
 
@@ -260,7 +257,7 @@ _second_ secret store — bridge the Secret Service straight to gopass. That's
 **pass-secret-service**: a daemon that claims `org.freedesktop.secrets` but persists
 each secret as a GPG file in your pass/gopass store. Apps can't tell the difference.
 
-The piece that makes it _seamless_ (and that ADR 0014 was written before weighing) is
+The piece that makes it _seamless_ is
 **`pam_gnupg`** — the GPG analog of `pam_gnome_keyring`. It hands your login password
 to `gpg-agent` at login, presetting your key's passphrase, so no pinentry ever fires
 during the session:
@@ -321,4 +318,4 @@ those two points. The flow above is the blueprint when that day comes.
 - [cruegge/pam-gnupg](https://github.com/cruegge/pam-gnupg) — unlock gpg-agent at login
 - [grimsteel/pass-secret-service](https://github.com/grimsteel/pass-secret-service)
 - [Chromium — Linux password storage](https://chromium.googlesource.com/chromium/src/+/HEAD/docs/linux/password_storage.md)
-- [greetd.md](greetd.md) · [gopass.md](gopass.md) · [ADR 0014](adr/0014-gnome-keyring-secret-service-via-greetd-pam.md)
+- [greetd.md](greetd.md) · [gopass.md](gopass.md)

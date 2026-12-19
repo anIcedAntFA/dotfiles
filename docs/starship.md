@@ -64,7 +64,7 @@ This is the one templated part of the config, which is why the source file is
 `starship.toml.tmpl`. The real hostname must not enter a public repo, so the
 label is prompted by [`.chezmoi.toml.tmpl`](../home/.chezmoi.toml.tmpl) as
 `hostAlias` and stored only in the untracked `~/.config/chezmoi/chezmoi.toml`
-(see [chezmoi.md](chezmoi.md) and [ADR 0002](adr/0002-private-data-via-templates.md)).
+(see [chezmoi.md](chezmoi.md)).
 
 The key is `{{ output "hostname" | trim }}`, **not** `{{ .chezmoi.hostname }}`.
 chezmoi derives its own `hostname` from a reverse-DNS lookup, which on a VPN
@@ -105,8 +105,7 @@ trap below for what happens otherwise.
 The only edits to that block are five `style` lines, each marked `# was NNN`.
 starship's default styles are ANSI colour names nearly everywhere, but `c`, `cpp`,
 `php`, `package` and `terraform` ship with 256-colour indices, which are fixed RGB
-and ignore the theme. See
-[ADR 0023](adr/0023-starship-ansi-colours-over-hex-palette.md).
+and ignore the theme.
 
 ## Git
 
@@ -136,8 +135,7 @@ without an explicit value that state is permanently invisible.
 Emoji were considered and rejected. Measured, they occupy twice the width (12
 terminal columns for six symbols against six) and they ignore `style` entirely —
 they carry their own fixed colours, so the "this repo is dirty" red never
-reaches them, and they clash with the monochrome glyphs on either side. See
-[ADR 0023](adr/0023-starship-ansi-colours-over-hex-palette.md).
+reaches them, and they clash with the monochrome glyphs on either side.
 
 ### `git_state` — the half-finished, dangerous states
 
@@ -302,8 +300,7 @@ the default is a 256-colour index or hex rather than an ANSI name — check with
 - **The prompt feels slow** — run `starship timings`. Anything over ~20ms is
   almost always a module running a command.
 - **Colours look wrong after a theme switch** — check for a hex or 256-colour
-  value that should be an ANSI name; see
-  [ADR 0023](adr/0023-starship-ansi-colours-over-hex-palette.md).
+  value that should be an ANSI name.
 - **Boxes instead of glyphs** — the terminal font is not a Nerd Font. Ghostty's is
   set in [ghostty.md](ghostty.md).
 

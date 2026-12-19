@@ -65,8 +65,8 @@ mise trust      # once, to allow the repo's mise.toml
 mise install    # or: just setup
 ```
 
-See [ADR 0007](adr/0007-node-free-toolchain-via-mise.md) for why the repo dropped
-its Node/pnpm toolchain in favour of mise-provisioned single binaries.
+The repo has no Node/pnpm toolchain: mise provisions single binaries instead, so
+a clone needs no package manager or lockfile.
 
 ## Per-project versions
 

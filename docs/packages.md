@@ -13,9 +13,7 @@ setup what it is — grouped by purpose, with a short _why_ and a link each.
 - **Per-profile extras** — hardware- or box-specific packages, listed
   [below](#per-profile-extras) instead of in the shared snapshot.
 - **`packages/pacman-wsl.txt`** + **`packages/aur-wsl.txt`** — the hand-curated
-  terminal-only subset installed on a WSL guest, and **`packages/winget.json`** —
-  the GUI apps for the Windows host around it (`winget import`). See
-  [windows.md](windows.md).
+  terminal-only subset installed on a WSL guest. See [wsl.md](wsl.md).
 - **`packages/vscode-extensions.txt`** — VS Code extension IDs (`code
   --list-extensions`), installed via
   [`run_onchange_install-vscode-extensions.sh.tmpl`](../home/.chezmoiscripts/run_onchange_install-vscode-extensions.sh.tmpl).
@@ -94,26 +92,26 @@ Or let chezmoi do it on `chezmoi apply` — answer **yes** to the
 
 ## Development
 
-| Package                                                                                                                                | Why                                                                                                                      |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| [`git`](https://git-scm.com/) + [`git-cliff`](https://git-cliff.org/) + [`git-filter-repo`](https://github.com/newren/git-filter-repo) | VCS, changelog generation, history rewriting.                                                                            |
-| [`gitleaks`](https://github.com/gitleaks/gitleaks)                                                                                     | Secret scanning (wired into this repo's hooks/CI).                                                                       |
-| [`github-cli`](https://cli.github.com/) (`gh`)                                                                                         | GitHub from the terminal — PRs, issues, releases. See [git.md](git.md).                                                  |
-| [`gopass`](https://www.gopass.pw/) + `gnupg`                                                                                           | Terminal password manager (GPG + git). See [gopass.md](gopass.md) · [ADR](adr/0004-terminal-password-manager-gopass.md). |
-| [`direnv`](https://direnv.net/)                                                                                                        | Per-directory env / auto-`.envrc`. See [direnv.md](direnv.md).                                                           |
-| [`turbo`](https://turborepo.com/)                                                                                                      | Monorepo build system / task runner.                                                                                     |
-| [`bruno-bin`](https://www.usebruno.com/)                                                                                               | Git-friendly, offline API client (Postman alternative).                                                                  |
-| [`mise`](https://mise.jdx.dev/)                                                                                                        | Runtime version manager (node, pnpm, bun, go…).                                                                          |
-| [`uv`](https://github.com/astral-sh/uv)                                                                                                | Fast Python package manager.                                                                                             |
-| [`docker`](https://www.docker.com/) + `docker-compose` + `docker-buildx` + [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Containers + TUI. See [docker.md](docker.md).                                                                            |
-| [`neovim`](https://neovim.io/)                                                                                                         | Editor.                                                                                                                  |
-| [`visual-studio-code-bin`](https://code.visualstudio.com/)                                                                             | Editor/IDE.                                                                                                              |
-| [`jetbrains-toolbox`](https://www.jetbrains.com/toolbox-app/)                                                                          | JetBrains IDE manager.                                                                                                   |
-| [`go`](https://go.dev/)                                                                                                                | Go toolchain.                                                                                                            |
-| [`postman-bin`](https://www.postman.com/)                                                                                              | API client.                                                                                                              |
-| [`postgresql`](https://www.postgresql.org/) + [`pgadmin4-bin`](https://www.pgadmin.org/) + `navicat-premium-lite-en`                   | Database + GUIs.                                                                                                         |
-| [`flyctl`](https://fly.io/docs/flyctl/)                                                                                                | fly.io deployment CLI.                                                                                                   |
-| [`gemini-cli`](https://github.com/google-gemini/gemini-cli)                                                                            | Terminal AI agent.                                                                                                       |
+| Package                                                                                                                                | Why                                                                     |
+| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| [`git`](https://git-scm.com/) + [`git-cliff`](https://git-cliff.org/) + [`git-filter-repo`](https://github.com/newren/git-filter-repo) | VCS, changelog generation, history rewriting.                           |
+| [`gitleaks`](https://github.com/gitleaks/gitleaks)                                                                                     | Secret scanning (wired into this repo's hooks/CI).                      |
+| [`github-cli`](https://cli.github.com/) (`gh`)                                                                                         | GitHub from the terminal — PRs, issues, releases. See [git.md](git.md). |
+| [`gopass`](https://www.gopass.pw/) + `gnupg`                                                                                           | Terminal password manager (GPG + git). See [gopass.md](gopass.md).      |
+| [`direnv`](https://direnv.net/)                                                                                                        | Per-directory env / auto-`.envrc`. See [direnv.md](direnv.md).          |
+| [`turbo`](https://turborepo.com/)                                                                                                      | Monorepo build system / task runner.                                    |
+| [`bruno-bin`](https://www.usebruno.com/)                                                                                               | Git-friendly, offline API client (Postman alternative).                 |
+| [`mise`](https://mise.jdx.dev/)                                                                                                        | Runtime version manager (node, pnpm, bun, go…).                         |
+| [`uv`](https://github.com/astral-sh/uv)                                                                                                | Fast Python package manager.                                            |
+| [`docker`](https://www.docker.com/) + `docker-compose` + `docker-buildx` + [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Containers + TUI. See [docker.md](docker.md).                           |
+| [`neovim`](https://neovim.io/)                                                                                                         | Editor.                                                                 |
+| [`visual-studio-code-bin`](https://code.visualstudio.com/)                                                                             | Editor/IDE.                                                             |
+| [`jetbrains-toolbox`](https://www.jetbrains.com/toolbox-app/)                                                                          | JetBrains IDE manager.                                                  |
+| [`go`](https://go.dev/)                                                                                                                | Go toolchain.                                                           |
+| [`postman-bin`](https://www.postman.com/)                                                                                              | API client.                                                             |
+| [`postgresql`](https://www.postgresql.org/) + [`pgadmin4-bin`](https://www.pgadmin.org/) + `navicat-premium-lite-en`                   | Database + GUIs.                                                        |
+| [`flyctl`](https://fly.io/docs/flyctl/)                                                                                                | fly.io deployment CLI.                                                  |
+| [`gemini-cli`](https://github.com/google-gemini/gemini-cli)                                                                            | Terminal AI agent.                                                      |
 
 ## Browsers & communication
 

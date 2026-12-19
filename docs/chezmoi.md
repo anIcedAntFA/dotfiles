@@ -1,8 +1,9 @@
 # chezmoi — how these dotfiles are managed
 
 [chezmoi](https://www.chezmoi.io/) is what turns this repo into your live `$HOME`.
-This guide is the practical "how I actually use it day to day" — for _why_ we chose
-it, see [ADR 0001](adr/0001-adopt-chezmoi.md) and [0002](adr/0002-private-data-via-templates.md).
+This guide is the practical "how I actually use it day to day". We chose it
+because the repo is public but must carry per-machine private values, and chezmoi
+templates plus prompted data solve exactly that.
 
 ## The mental model: three states
 
@@ -215,8 +216,8 @@ Scripts under `home/.chezmoiscripts/` run during `chezmoi apply`:
 - **Secrets** — no secret is committed, encrypted or not. Machine-local secrets go
   in an untracked file (e.g. `~/.config/fish/local.fish`); passwords live in
   [gopass](gopass.md), a separate encrypted store. chezmoi's own `encrypted_` +
-  age/gpg support exists but we deliberately don't use it (see
-  [ADR 0002](adr/0002-private-data-via-templates.md)).
+  age/gpg support exists but we deliberately don't use it: the repo
+  holds no real secrets, only templated values.
 
 ## References
 

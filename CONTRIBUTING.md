@@ -7,7 +7,7 @@ welcome. 🎉
 
 - **Never commit private data** — emails, tokens, passwords, work hostnames, or
   company names. Machine-specific values are handled by
-  [chezmoi templates](docs/adr/0002-private-data-via-templates.md); secrets go in
+  chezmoi templates; secrets go in
   an untracked local file (see [docs/fish.md](docs/fish.md)).
 - **Keep changes focused.** One concern per pull request.
 - **Review before applying.** Understand what a config does before suggesting it.
@@ -21,8 +21,7 @@ just setup     # installs pinned tooling via mise (no Node) + git hooks
 
 All dev tools (dprint, rumdl, shellcheck, shfmt, just, lefthook, gitleaks) are
 pinned in [`mise.toml`](mise.toml) and installed by [mise](https://mise.jdx.dev/) —
-there's no `package.json`. `fish_indent` comes with fish itself. See
-[ADR 0007](docs/adr/0007-node-free-toolchain-via-mise.md).
+there's no `package.json`. `fish_indent` comes with fish itself.
 
 This is a [chezmoi](https://www.chezmoi.io/) repo with `.chezmoiroot` pointing at
 [`home/`](home/). Edit the source files under `home/` — not your live `$HOME`.

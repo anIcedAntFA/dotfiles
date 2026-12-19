@@ -22,8 +22,9 @@ spike was enough. **zram** adds a compressed swap device that lives _in RAM_: co
 pages get compressed instead of the system falling off a cliff, turning a hard
 OOM-kill into graceful slowdown-and-reclaim. No disk, no SSD wear.
 
-For **why zram** over a disk swapfile or just capping Docker, see
-[ADR 0015](adr/0015-zram-swap-for-oom-resilience.md).
+zram beats a disk swapfile because it is RAM-speed and costs no SSD wear. It beats
+just capping Docker because a cap stops one trigger and leaves every other spike
+without a cushion.
 
 ## Install
 
@@ -210,4 +211,3 @@ the [packages guide](packages.md) on snapshot drift).
   [`zram-generator.conf(5)`](https://man.archlinux.org/man/zram-generator.conf.5)
 - [Arch Wiki — zram](https://wiki.archlinux.org/title/Zram) ·
   [Arch Wiki — zswap](https://wiki.archlinux.org/title/Zswap)
-- Decision & alternatives: [ADR 0015](adr/0015-zram-swap-for-oom-resilience.md)

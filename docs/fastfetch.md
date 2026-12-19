@@ -58,7 +58,7 @@ plenty of headroom; a mask could go to 62 rows before it pushed the banner talle
 substitution, so a logo carries its own colour. There are two ways to write one,
 and `random-logo` detects which by looking for a `#light` header on line 1.
 
-A **mask** (preferred — [ADR 0024](adr/0024-fastfetch-logos-as-masks-with-render-time-ring-palettes.md))
+A **mask** (preferred)
 is two palette lines then a grid of **one character per pixel**, each letter naming
 a colour _region_ rather than a colour:
 

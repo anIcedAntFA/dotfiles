@@ -89,7 +89,7 @@ One naming subtlety catches people out:
 Commits and tags are signed so GitHub/GitLab show a **Verified** badge. We sign
 with the **existing SSH key**, not GPG — no extra keys, no `gpg-agent`/`pinentry`,
 and each identity signs with its own key. (Our one GPG key is dedicated to
-[gopass](gopass.md); see [ADR 0004](adr/0004-terminal-password-manager-gopass.md).)
+[gopass](gopass.md).)
 
 The config is in `config`:
 
@@ -230,8 +230,7 @@ An email passes if it is the personal address (`chezmoi execute-template '{{ .em
 GitHub's `noreply@github.com` (web merges), or ends in `@users.noreply.github.com`.
 It is an allowlist, so no company domain is written in the repo. If chezmoi is
 missing or returns nothing, the hook fails. It prints the commit and a short reason,
-never the address. See [ADR 0028](adr/0028-personal-dotfiles-company-config-in-agent-kit.md)
-and [work-and-personal.md](work-and-personal.md).
+never the address. See [work-and-personal.md](work-and-personal.md).
 
 ## Related
 

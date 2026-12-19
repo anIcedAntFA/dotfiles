@@ -6,7 +6,7 @@
 remembers the directories you visit and lets you jump to them by a fragment of the
 path. It **replaced** the older `jethrokuan/z` fisher plugin here — faster,
 SQLite-backed, and actively maintained. See [fish.md](fish.md) for how it slots
-into the shell, and [ADR 0008](adr/0008-terminal-workspace-model.md) for the swap.
+into the shell.
 
 ## Install
 
