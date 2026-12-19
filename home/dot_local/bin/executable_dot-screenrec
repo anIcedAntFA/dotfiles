@@ -15,7 +15,7 @@
 # which fails on NVIDIA ("Failed to create vaapi frame context ... Unsupported
 # format: bgr0") for both hardware and --no-hw software paths. gpu-screen-recorder
 # captures via DRM/KMS and encodes with NVENC directly, no VA-API involved. It also
-# needs no screencast portal for monitor capture. See docs/adr/0018 and
+# needs no screencast portal for monitor capture. See
 # docs/screen-recording.md.
 
 set -o errexit

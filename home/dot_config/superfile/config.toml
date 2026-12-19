@@ -97,7 +97,7 @@ file_panel_name_percent = 50
 # NOTE: darkman's set-color-scheme hook rewrites this line in place per mode --
 # catppuccin-latte (light) / dracula (dark), matching the MineScheme identity.
 # This tracked value is the light baseline; a running superfile picks up the new
-# theme on next launch. See docs/theme-sync.md and docs/adr/0021.
+# theme on next launch. See docs/theme-sync.md.
 theme = "catppuccin-latte"
 
 # -- Code Previewer

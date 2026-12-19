@@ -9,7 +9,7 @@
 # Upgrade on purpose: `mise outdated`, then `mise up --bump`, then `just check`.
 #
 # Daily runtimes (node, go, …) live in ~/.config/mise/config.toml, not here.
-# See docs/adr/0007-node-free-toolchain-via-mise.md and docs/mise.md.
+# See docs/mise.md.
 
 [tools]
 dprint = "0.64.3" # formats md / json / jsonc / yaml / toml (dprint.json)

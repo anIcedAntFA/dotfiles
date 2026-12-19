@@ -1,7 +1,7 @@
 # ============================================================================
 # Ghostty — main configuration
 # ============================================================================
-# Keybind model (see docs/adr/0008-terminal-workspace-model.md):
+# Keybind model:
 #   niri   owns  Super+*        (compositor grabs these before Ghostty)
 #   Ghostty owns Alt+*, including the Alt+Space leader   <- this file
 #   zellij owns  Ctrl-modal     (Ctrl+g/p/t/n/o/s…, passed straight through)

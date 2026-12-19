@@ -1,7 +1,7 @@
 #!/bin/sh
 # Launch ghostty at login with a short settle delay + boot stderr/exit capture.
 #
-# Why this exists (ADR 0022, docs/niri-config.md): ghostty's plain `spawn-at-startup`
+# Why this exists (docs/niri-config.md): ghostty's plain `spawn-at-startup`
 # window fails to appear at boot -- the process starts and exits 0 with NO stderr, no
 # coredump, and NO window, ~0.5s after niri comes up. Ruled out: it is NOT the
 # login-ready vs late-enumerating OUTPUT race (the outputs are already positioned when
@@ -16,11 +16,11 @@
 #   1. sleep a short beat so the session settles past the failure window. This is the
 #      working-hypothesis FIX -- a fixed delay, not a readiness gate: we don't yet know
 #      WHICH signal is the missing precondition, so a nudge beats gating on the wrong
-#      one (the trap that made three earlier ghostty fixes wrong -- see ADR 0022).
+#      one (the trap that made three earlier ghostty fixes wrong).
 #   2. capture ghostty's stderr + exit code to a per-boot log, so if the delay is NOT
 #      enough the next boot still says why: an early `exit rc=0` line = still
 #      reproduced (delay didn't help); no such line = the delay fixed it. This restores
-#      the stderr that ADR 0022's plain-spawn was supposed to surface but didn't
+#      the stderr that the plain spawn was supposed to surface but didn't
 #      (ghostty logs nothing on this exit). Temporary -- drop the wrapper once a few
 #      boots confirm the fix and just `spawn-at-startup "ghostty"`.
 #

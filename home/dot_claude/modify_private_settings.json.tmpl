@@ -5,8 +5,8 @@
 #
 # Why merge instead of owning the file: Claude Code rewrites settings.json
 # itself (enabled plugins, model, theme, the permission allow-list it grows as
-# you approve commands). A tracked copy would drift after every UI change
-# (same reasoning as ADR 0012). So the baseline below is applied on top of
+# you approve commands). A tracked copy would drift after every UI change.
+# So the baseline below is applied on top of
 # whatever is there, and every key it does not name is left alone.
 #
 # Merge rules:
@@ -18,7 +18,7 @@
 #   everything else (plugins, model, theme, ...) untouched
 #
 # Idempotent: running it on its own output changes nothing. Empty stdin (no
-# file yet) starts from {}. See docs/adr/0028 and docs/claude-code.md.
+# file yet) starts from {}. See docs/claude-code.md.
 set -euo pipefail
 
 baseline=$(

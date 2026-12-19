@@ -71,7 +71,7 @@ environment {
 
 // Noctalia v5 needs this to let its panels trigger notification actions and
 // window activation (it activates windows without a valid xdg-activation serial).
-// Recommended verbatim by the Noctalia niri integration page. See docs/adr/0017.
+// Recommended verbatim by the Noctalia niri integration page.
 debug {
 	honor-xdg-activation-with-invalid-serial
 }
@@ -255,19 +255,19 @@ workspace "tools" {
 // STARTUP (spawn-at-startup)
 // ============================================================================
 // Noctalia (the shell) starts everywhere. v5 is a native binary (`noctalia`),
-// not the old Quickshell `qs -c noctalia-shell`. See docs/adr/0017.
+// not the old Quickshell `qs -c noctalia-shell`.
 // ghostty is NOT spawned here: it's per-machine below. On every box its "terminal"
 // workspace is on the login-ready primary output, so the OUTPUT never gates it -- but
 // a plain spawn silently exits 0 at boot with no window (a session-readiness race, not
 // the output race), so it's wrapped in dot-spawn-ghostty (short settle delay + boot
 // stderr/exit log). The late-enumerating secondary output's apps are still gated via
-// dot-niri-startup. See ADR 0022 + docs/niri-config.md.
+// dot-niri-startup. See docs/niri-config.md.
 spawn-at-startup "noctalia"
 // Reconcile Noctalia's dark/light mode to darkman's once Noctalia's IPC is up.
 // darkman.service starts before Noctalia at boot, so darkman's hook can't reach
 // Noctalia in time; Noctalia then asserts its stale persisted mode and the desktop
 // boots in the wrong mode. This pushes darkman's schedule-correct mode back into
-// Noctalia after it's ready. See docs/theme-sync.md and docs/adr/0019.
+// Noctalia after it's ready. See docs/theme-sync.md.
 spawn-at-startup "dot-theme-reconcile"
 // Vietnamese input (fcitx5) and the GTK3/xsettings theme bridge -- both
 // machine-agnostic, so they start everywhere. See docs/fcitx5.md.
@@ -282,7 +282,7 @@ spawn-at-startup "xsettingsd"
 // Single output, ready at login, and "terminal" is unpinned (empty ws table), so
 // ghostty can't miss its workspace. It's still wrapped in dot-spawn-ghostty for the
 // boot silent-exit race (a short settle delay + stderr/exit log) -- orthogonal to
-// routing, harmless on the lone panel. See ADR 0022.
+// routing, harmless on the lone panel.
 spawn-at-startup "dot-spawn-ghostty"
 spawn-at-startup "dot-waterfox"
 {{- end }}
@@ -300,7 +300,7 @@ spawn-at-startup "zeditor"
 // proved the plain spawn silently exits 0 at boot with no window -- NOT the output
 // race (the output is up), not single-instance, not a crash. dot-spawn-ghostty adds a
 // short settle delay + captures boot stderr/exit to ~/.local/state/ghostty-boot.log.
-// See ADR 0022 + docs/niri-config.md.
+// See docs/niri-config.md.
 spawn-at-startup "dot-spawn-ghostty"
 spawn-at-startup "dot-niri-startup" "DP-1" "dot-waterfox" "google-chrome-stable" "slack" "teams-for-linux"
 {{- end }}
@@ -317,7 +317,7 @@ spawn-at-startup "zeditor"
 // proved the plain spawn silently exits 0 at boot with no window -- NOT the output
 // race (the output is up), not single-instance, not a crash. dot-spawn-ghostty adds a
 // short settle delay + captures boot stderr/exit to ~/.local/state/ghostty-boot.log.
-// See ADR 0022 + docs/niri-config.md.
+// See docs/niri-config.md.
 spawn-at-startup "dot-spawn-ghostty"
 spawn-at-startup "dot-niri-startup" "DP-3" "dot-waterfox" "google-chrome-stable" "discord"
 {{- end }}
@@ -371,7 +371,7 @@ window-rule {
 
 // Both browsers share the one "browser" workspace. waterfox spawns first
 // (spawn-at-startup order above), so it takes the first column and chrome the
-// next. See docs/adr/0009 (superseded) for the old per-output split.
+// next.
 window-rule {
 	match app-id="waterfox"
 	open-on-workspace "browser"
@@ -403,7 +403,7 @@ window-rule {
 }
 
 // Noctalia v5 settings window (Mod+A) opens floating at a fixed size, per the
-// upstream niri integration page. app-id is dev.noctalia.Noctalia. See adr/0017.
+// upstream niri integration page. app-id is dev.noctalia.Noctalia.
 window-rule {
 	match app-id="dev.noctalia.Noctalia"
 	open-floating true
@@ -456,7 +456,7 @@ binds {
 	Mod+A hotkey-overlay-title="Settings (Noctalia)" { spawn-sh "noctalia msg settings-toggle"; }
 	// Noctalia's own lock screen (ext-session-lock via the shell). Themed to match
 	// the bar; routed through the noctalia binary, so it depends on the shell being
-	// healthy -- see docs/adr/0016. Media/brightness binds below stay usable while
+	// healthy. Media/brightness binds below stay usable while
 	// locked via allow-when-locked.
 	Super+Alt+L hotkey-overlay-title="Lock the Screen (Noctalia)" { spawn-sh "noctalia msg session lock"; }
 
@@ -478,7 +478,7 @@ binds {
 	Alt+Print { screenshot-window; }
 	// dot-screenrec drives gpu-screen-recorder (NVENC h264; VA-API encode is
 	// unavailable on this NVIDIA box). Start records, then stop them explicitly
-	// (no terminal to Ctrl-C). See docs/screen-recording.md and docs/adr/0018.
+	// (no terminal to Ctrl-C). See docs/screen-recording.md.
 	Mod+Backslash		hotkey-overlay-title="Record (region)" { spawn "dot-screenrec" "region"; }
 	Mod+Shift+Backslash hotkey-overlay-title="Record (screen)" { spawn "dot-screenrec" "screen"; }
 	Mod+Ctrl+Backslash	hotkey-overlay-title="Record (stop & save)" { spawn "dot-screenrec" "stop"; }
