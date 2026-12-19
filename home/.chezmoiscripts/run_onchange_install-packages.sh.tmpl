@@ -5,7 +5,7 @@
        source dir (home/), so we reach them via the sourceDir. */ -}}
 {{- $repoRoot := joinPath .chezmoi.sourceDir ".." -}}
 {{- /* A WSL guest installs only the terminal layer — the Windows host owns the
-       desktop (docs/windows.md). Same kernel-release test as .chezmoiignore. */ -}}
+       desktop (docs/wsl.md). Same kernel-release test as .chezmoiignore. */ -}}
 {{- $wsl := and (eq .chezmoi.os "linux") (.chezmoi.kernel.osrelease | lower | contains "microsoft") -}}
 {{- $pacList := joinPath $repoRoot "packages" (ternary "pacman-wsl.txt" "pacman-explicit.txt" $wsl) -}}
 {{- $aurList := joinPath $repoRoot "packages" (ternary "aur-wsl.txt" "aur.txt" $wsl) -}}
