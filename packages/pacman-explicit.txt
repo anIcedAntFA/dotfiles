@@ -130,6 +130,7 @@ linux-headers
 logrotate
 lsb-release
 lsscsi
+luciole
 lvm2
 man-db
 man-pages
@@ -207,8 +208,8 @@ smartmontools
 s-nail
 socat
 sof-firmware
-sudo
 starship
+sudo
 superfile
 swaybg
 swaylock

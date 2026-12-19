@@ -450,6 +450,8 @@ binds {
 	// Mod+Z is fcitx5's input-method TriggerKey (Super+Z), see docs/fcitx5.md.
 	Mod+G hotkey-overlay-title="Open a Browser: google-chrome" { spawn "google-chrome-stable"; }
 	Mod+E hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
+	// Trial: luciole (Noctalia's file manager) beside Nautilus, which stays the default.
+	Mod+Ctrl+E hotkey-overlay-title="Open a File Manager: luciole (trial)" { spawn "luciole"; }
 	Mod+Shift+Z hotkey-overlay-title="Open an Editor: zed" { spawn "zeditor"; }
 	// Noctalia session (power) menu -- logout / reboot / shutdown / lock.
 	Mod+X hotkey-overlay-title="Session menu (Noctalia)" { spawn-sh "noctalia msg panel-toggle session"; }
