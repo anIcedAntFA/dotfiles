@@ -3,7 +3,7 @@
 ## Why
 
 [mise](https://mise.jdx.dev/) manages language runtimes (Node, Bun, pnpm, Yarn,
-Go…) per project and globally — one tool replacing nvm/fnm/volta/asdf. It reads a
+and Go when a project pins it) per project and globally — one tool replacing nvm/fnm/volta/asdf. It reads a
 declarative config and installs the exact versions, so every machine and project
 gets the same toolchain.
 
@@ -23,7 +23,7 @@ mise activate fish | source
 
 [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml) pins the
 global runtimes to exact versions: **node** (the current LTS line), **pnpm**,
-**yarn**, **bun** and **go**, plus `gopls` and `wrangler` tracking `latest`. The
+**yarn** and **bun**, plus `gopls` and `wrangler` tracking `latest`. The
 file is the source of truth; this guide doesn't repeat the numbers, so it can't
 drift from them.
 
@@ -47,13 +47,21 @@ mise install
 These are the runtimes you want on **every** machine. Project-specific linters
 (gofumpt, golangci-lint, …) belong in a project's own `mise.toml`, not here.
 
+### Go comes from pacman
+
+Go is deliberately not pinned globally: it is a system package (`go`, in both
+package lists). Two Go installs would fight over `PATH`, and a non-interactive
+`chezmoi apply` may not have mise's `PATH`, so the `dot-wordcount` build would
+depend on how apply was run. `gopls` is installed with whatever `go` is on `PATH`;
+mise supplies Go only for a project whose own `mise.toml` pins it.
+
 ## Repo tooling vs global runtimes
 
 There are two mise files, with different jobs — don't conflate them:
 
 | File                         | Scope                       | chezmoi?       | Holds                           |
 | ---------------------------- | --------------------------- | -------------- | ------------------------------- |
-| `~/.config/mise/config.toml` | your machine, every project | yes (dotfile)  | daily runtimes (node, go, bun…) |
+| `~/.config/mise/config.toml` | your machine, every project | yes (dotfile)  | daily runtimes (node, bun…)     |
 | `<repo>/mise.toml`           | one project                 | no (repo file) | that project's build/lint tools |
 
 This dotfiles repo carries its own [`mise.toml`](../mise.toml) pinning
