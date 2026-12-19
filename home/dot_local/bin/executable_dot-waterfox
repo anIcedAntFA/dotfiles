@@ -6,4 +6,7 @@
 # profile to a fixed path lets chezmoi manage `~/.waterfox/main/user.js`. The niri
 # binds/autostart and the `.desktop` override all go through this wrapper so every
 # entry point lands on the same profile. See docs/waterfox.md.
+
+set -eu
+
 exec waterfox --profile "$HOME/.waterfox/main" "$@"

@@ -208,6 +208,7 @@ s-nail
 socat
 sof-firmware
 sudo
+starship
 superfile
 swaybg
 swaylock

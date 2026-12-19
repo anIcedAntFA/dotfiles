@@ -3,7 +3,7 @@
 # Keeps what a resumed session needs and names the file to resume from.
 # Never blocks compaction. Shared by both config dirs.
 
-set -o nounset
+set -euo pipefail
 
 focus=""
 if command -v jq >/dev/null; then

@@ -16,7 +16,7 @@ setup what it is — grouped by purpose, with a short _why_ and a link each.
   terminal-only subset installed on a WSL guest. See [wsl.md](wsl.md).
 - **`packages/vscode-extensions.txt`** — VS Code extension IDs (`code
   --list-extensions`), installed via
-  [`run_onchange_install-vscode-extensions.sh.tmpl`](../home/.chezmoiscripts/run_onchange_install-vscode-extensions.sh.tmpl).
+  [`run_onchange_after_install-vscode-extensions.sh.tmpl`](../home/.chezmoiscripts/run_onchange_after_install-vscode-extensions.sh.tmpl).
   VS Code's own settings live as a real chezmoi dotfile at
   [`home/dot_config/Code/User/settings.json`](../home/dot_config/Code/User/settings.json).
 - **This file** — the human-readable subset worth explaining. It deliberately
@@ -60,15 +60,15 @@ Or let chezmoi do it on `chezmoi apply` — answer **yes** to the
 
 ## Terminals & shell
 
-| Package                                               | Why                                                                            |
-| ----------------------------------------------------- | ------------------------------------------------------------------------------ |
-| [`ghostty`](https://ghostty.org/)                     | Primary GPU-accelerated terminal (with cursor shaders).                        |
-| [`alacritty`](https://github.com/alacritty/alacritty) | Fallback/second terminal.                                                      |
-| [`fish`](https://fishshell.com/)                      | Interactive shell.                                                             |
-| [`fisher`](https://github.com/jorgebucaran/fisher)    | fish plugin manager.                                                           |
-| [`starship`](https://starship.rs/)                    | Cross-shell prompt. Installed via the official script (see below), not pacman. |
-| [`peco`](https://github.com/peco/peco)                | Interactive filtering (history / cd).                                          |
-| [`ghq`](https://github.com/x-motemen/ghq)             | Clone & organize repos under `~/workspace`.                                    |
+| Package                                               | Why                                                     |
+| ----------------------------------------------------- | ------------------------------------------------------- |
+| [`ghostty`](https://ghostty.org/)                     | Primary GPU-accelerated terminal (with cursor shaders). |
+| [`alacritty`](https://github.com/alacritty/alacritty) | Fallback/second terminal.                               |
+| [`fish`](https://fishshell.com/)                      | Interactive shell.                                      |
+| [`fisher`](https://github.com/jorgebucaran/fisher)    | fish plugin manager.                                    |
+| [`starship`](https://starship.rs/)                    | Cross-shell prompt (pacman).                            |
+| [`peco`](https://github.com/peco/peco)                | Interactive filtering (history / cd).                   |
+| [`ghq`](https://github.com/x-motemen/ghq)             | Clone & organize repos under `~/workspace`.             |
 
 ## Modern CLI tools
 
@@ -92,26 +92,26 @@ Or let chezmoi do it on `chezmoi apply` — answer **yes** to the
 
 ## Development
 
-| Package                                                                                                                                | Why                                                                     |
-| -------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| [`git`](https://git-scm.com/) + [`git-cliff`](https://git-cliff.org/) + [`git-filter-repo`](https://github.com/newren/git-filter-repo) | VCS, changelog generation, history rewriting.                           |
-| [`gitleaks`](https://github.com/gitleaks/gitleaks)                                                                                     | Secret scanning (wired into this repo's hooks/CI).                      |
-| [`github-cli`](https://cli.github.com/) (`gh`)                                                                                         | GitHub from the terminal — PRs, issues, releases. See [git.md](git.md). |
-| [`gopass`](https://www.gopass.pw/) + `gnupg`                                                                                           | Terminal password manager (GPG + git). See [gopass.md](gopass.md).      |
-| [`direnv`](https://direnv.net/)                                                                                                        | Per-directory env / auto-`.envrc`. See [direnv.md](direnv.md).          |
-| [`turbo`](https://turborepo.com/)                                                                                                      | Monorepo build system / task runner.                                    |
-| [`bruno-bin`](https://www.usebruno.com/)                                                                                               | Git-friendly, offline API client (Postman alternative).                 |
-| [`mise`](https://mise.jdx.dev/)                                                                                                        | Runtime version manager (node, pnpm, bun, go…).                         |
-| [`uv`](https://github.com/astral-sh/uv)                                                                                                | Fast Python package manager.                                            |
-| [`docker`](https://www.docker.com/) + `docker-compose` + `docker-buildx` + [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Containers + TUI. See [docker.md](docker.md).                           |
-| [`neovim`](https://neovim.io/)                                                                                                         | Editor.                                                                 |
-| [`visual-studio-code-bin`](https://code.visualstudio.com/)                                                                             | Editor/IDE.                                                             |
-| [`jetbrains-toolbox`](https://www.jetbrains.com/toolbox-app/)                                                                          | JetBrains IDE manager.                                                  |
-| [`go`](https://go.dev/)                                                                                                                | Go toolchain.                                                           |
-| [`postman-bin`](https://www.postman.com/)                                                                                              | API client.                                                             |
-| [`postgresql`](https://www.postgresql.org/) + [`pgadmin4-bin`](https://www.pgadmin.org/) + `navicat-premium-lite-en`                   | Database + GUIs.                                                        |
-| [`flyctl`](https://fly.io/docs/flyctl/)                                                                                                | fly.io deployment CLI.                                                  |
-| [`gemini-cli`](https://github.com/google-gemini/gemini-cli)                                                                            | Terminal AI agent.                                                      |
+| Package                                                                                                                                | Why                                                                              |
+| -------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| [`git`](https://git-scm.com/) + [`git-cliff`](https://git-cliff.org/) + [`git-filter-repo`](https://github.com/newren/git-filter-repo) | VCS, changelog generation, history rewriting.                                    |
+| [`gitleaks`](https://github.com/gitleaks/gitleaks)                                                                                     | Secret scanning (wired into this repo's hooks/CI).                               |
+| [`github-cli`](https://cli.github.com/) (`gh`)                                                                                         | GitHub from the terminal — PRs, issues, releases. See [git.md](git.md).          |
+| [`gopass`](https://www.gopass.pw/) + `gnupg`                                                                                           | Terminal password manager (GPG + git). See [gopass.md](gopass.md).               |
+| [`direnv`](https://direnv.net/)                                                                                                        | Per-directory env / auto-`.envrc`. See [direnv.md](direnv.md).                   |
+| [`turbo`](https://turborepo.com/)                                                                                                      | Monorepo build system / task runner.                                             |
+| [`bruno-bin`](https://www.usebruno.com/)                                                                                               | Git-friendly, offline API client (Postman alternative).                          |
+| [`mise`](https://mise.jdx.dev/)                                                                                                        | Runtime version manager (node, pnpm, bun, yarn; go only when a project pins it). |
+| [`uv`](https://github.com/astral-sh/uv)                                                                                                | Fast Python package manager.                                                     |
+| [`docker`](https://www.docker.com/) + `docker-compose` + `docker-buildx` + [`lazydocker`](https://github.com/jesseduffield/lazydocker) | Containers + TUI. See [docker.md](docker.md).                                    |
+| [`neovim`](https://neovim.io/)                                                                                                         | Editor.                                                                          |
+| [`visual-studio-code-bin`](https://code.visualstudio.com/)                                                                             | Editor/IDE.                                                                      |
+| [`jetbrains-toolbox`](https://www.jetbrains.com/toolbox-app/)                                                                          | JetBrains IDE manager.                                                           |
+| [`go`](https://go.dev/)                                                                                                                | Go toolchain (system package; mise only when a project pins one).                |
+| [`postman-bin`](https://www.postman.com/)                                                                                              | API client.                                                                      |
+| [`postgresql`](https://www.postgresql.org/) + [`pgadmin4-bin`](https://www.pgadmin.org/) + `navicat-premium-lite-en`                   | Database + GUIs.                                                                 |
+| [`flyctl`](https://fly.io/docs/flyctl/)                                                                                                | fly.io deployment CLI.                                                           |
+| [`gemini-cli`](https://github.com/google-gemini/gemini-cli)                                                                            | Terminal AI agent.                                                               |
 
 ## Browsers & communication
 
@@ -129,17 +129,17 @@ Or let chezmoi do it on `chezmoi apply` — answer **yes** to the
 
 ## Files, media & theming
 
-| Package                                                                                                                              | Why                                                                                        |
-| ------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| [`nautilus`](https://apps.gnome.org/Nautilus/) + `ffmpegthumbnailer`                                                                 | File manager (`Mod+E`) + video thumbnails.                                                 |
-| [`meld`](https://meldmerge.org/)                                                                                                     | Visual diff/merge.                                                                         |
-| [`mpv`](https://mpv.io/)                                                                                                             | Media player.                                                                              |
-| [`pavucontrol`](https://freedesktop.org/software/pulseaudio/pavucontrol/)                                                            | Audio control (PipeWire).                                                                  |
-| [`zathura`](https://pwmt.org/projects/zathura/)                                                                                      | Minimal document viewer.                                                                   |
-| `grim` + `slurp` + [`satty`](https://github.com/gabm/Satty) + [`gpu-screen-recorder`](https://git.dec05eba.com/gpu-screen-recorder/) | Screenshot capture, region select, annotation ([guide](screenshot.md)) + screen recording. |
-| `papirus-icon-theme` + `papirus-folders-git`                                                                                         | Icons.                                                                                     |
-| `bibata-cursor-theme-bin` / `banana-cursor-bin`                                                                                      | Cursors.                                                                                   |
-| `ttf-jetbrains-mono-nerd`, `noto-fonts{,-cjk,-emoji,-extra}`                                                                         | Fonts.                                                                                     |
+| Package                                                                                                                              | Why                                                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------- |
+| [`nautilus`](https://apps.gnome.org/Nautilus/) + `ffmpegthumbnailer`                                                                 | File manager (`Mod+E`) + video thumbnails.                                                                            |
+| [`luciole`](https://github.com/noctalia-dev/luciole)                                                                                 | File manager on trial (`Mod+Ctrl+E`) beside Nautilus, which stays the default: its 1.0 only shipped in December 2026. |
+| [`mpv`](https://mpv.io/)                                                                                                             | Media player.                                                                                                         |
+| [`pavucontrol`](https://freedesktop.org/software/pulseaudio/pavucontrol/)                                                            | Audio control (PipeWire).                                                                                             |
+| [`zathura`](https://pwmt.org/projects/zathura/)                                                                                      | Minimal document viewer.                                                                                              |
+| `grim` + `slurp` + [`satty`](https://github.com/gabm/Satty) + [`gpu-screen-recorder`](https://git.dec05eba.com/gpu-screen-recorder/) | Screenshot capture, region select, annotation ([guide](screenshot.md)) + screen recording.                            |
+| `papirus-icon-theme` + `papirus-folders-git`                                                                                         | Icons.                                                                                                                |
+| `bibata-cursor-theme-bin` / `banana-cursor-bin`                                                                                      | Cursors.                                                                                                              |
+| `ttf-jetbrains-mono-nerd`, `noto-fonts{,-cjk,-emoji,-extra}`                                                                         | Fonts.                                                                                                                |
 
 ## Networking & VPN
 
@@ -179,18 +179,24 @@ than pacman/AUR, so they **won't** show up in the snapshots. Track them here:
 
 | Tool                                                                            | Install method                                                         |
 | ------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
-| [starship](https://starship.rs/)                                                | Auto-installed — see below.                                            |
 | [Claude Code](https://claude.com/claude-code)                                   | Auto-installed — see below.                                            |
 | [Nix (Determinate)](https://determinate.systems/)                               | Determinate Nix installer (`determinate-nixd`) — manual, not automated |
 | [GlobalProtect-openconnect](https://github.com/yuezk/GlobalProtect-openconnect) | Built from source — manual, not automated                              |
 
 Unlike Nix and GlobalProtect (heavier, riskier to run unattended — a system
-daemon install and a from-source build, respectively), starship and claude are
-auto-installed by
+daemon install and a from-source build, respectively), claude is auto-installed
+by
 [`run_once_after_install-external-tools.sh.tmpl`](../home/.chezmoiscripts/run_once_after_install-external-tools.sh.tmpl)
 on `chezmoi apply`, gated by the same `installPackages` prompt as the
-pacman/AUR script. Each install is guarded by `command -v`, so it's a no-op if
+pacman/AUR script. The install is guarded by `command -v`, so it's a no-op if
 the tool is already present.
+
+> [!NOTE]
+> starship used to be installed by that script's curl installer, which puts the
+> binary in `/usr/local/bin`. A machine that ran the old script still has it
+> there, and `/usr/local/bin` comes before `/usr/bin` on `PATH`, so it shadows the
+> pacman package. After installing `starship` from pacman, remove the stray copy
+> with `sudo rm /usr/local/bin/starship`.
 
 > [!TIP]
 > To find hand-installed binaries not owned by pacman (pacman owns `/usr/bin`;

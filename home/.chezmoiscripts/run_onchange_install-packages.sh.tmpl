@@ -25,9 +25,18 @@ if ! command -v yay >/dev/null 2>&1; then
   exit 0
 fi
 
+# Check the lists up front: a failure inside `< <(...)` below would not trip
+# `set -e`, and an empty install would look like success.
+for list in "$pac_list" "$aur_list"; do
+  if [ ! -r "$list" ]; then
+    echo "package list missing or unreadable: $list" >&2
+    exit 1
+  fi
+done
+
 echo "==> Installing native + AUR packages with yay (--needed skips what you have)…"
 # Both lists are fed to yay; --needed makes this idempotent.
-mapfile -t pkgs < <(cat "$pac_list" "$aur_list" 2>/dev/null | grep -vE '^\s*(#|$)')
+mapfile -t pkgs < <(cat "$pac_list" "$aur_list" | grep -vE '^\s*(#|$)')
 if [ "${#pkgs[@]}" -gt 0 ]; then
   yay -S --needed --noconfirm "${pkgs[@]}"
 fi
