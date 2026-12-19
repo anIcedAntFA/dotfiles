@@ -30,7 +30,7 @@ Mod+Shift+D (toggle) ────┘   (writer/      │
                             ▼                  ▼                 ▼                                     ▼
                       VS Code (autoDetect)  Ghostty / Zed   Chrome · Waterfox  Discord·Slack·Teams  fish auto-sync-theme
                       Dracula ↔ Github Lt.  (portal-aware)  (portal, 0 cfg)    (Electron: needs     Dracula ↔ Catppuccin Latte
-                                                                                Wayland+Ozone)
+                                                                                native Wayland)
 
      Noctalia's bar, Zed's font weight, and btop's theme are hook-driven, not portal-driven; everything
      to the right of the portal just reads the one gsetting. Noctalia *follows* here (it does not own the
@@ -117,19 +117,18 @@ mode, and we deliberately didn't build one.
   follow the toggle with **no per-app setting** — the same mechanism as Ghostty;
   they just read the one gsetting the portal broadcasts. (This is why it feels
   "like gtk" — it is the gtk portal.)
-  - **Electron caveat 1 — must run on Wayland/Ozone.** An Electron app only reads
+  - **Electron caveat 1 — must run on native Wayland.** An Electron app only reads
     the appearance portal when it runs as a native Wayland client. On **XWayland**
     (the Electron default) it never sees the portal and its "sync with system"
-    theme stays stuck. Ozone/Wayland is selected by
-    `ELECTRON_OZONE_PLATFORM_HINT=auto` in
-    [`environment.d/electron.conf`](../home/dot_config/environment.d/electron.conf)
-    (session-wide, all Electron apps); the per-app
+    theme stays stuck. Electron 38+ picks native Wayland by default in a Wayland
+    session (the old `ELECTRON_OZONE_PLATFORM_HINT` variable was removed, so none
+    is set here); the per-app
     `~/.local/share/applications/*.desktop` overrides only add
     `XDG_CURRENT_DESKTOP=GNOME` + `--enable-wayland-ime` (fcitx5 text-input). Verify
     with `pgrep -af slack` / `teams-for-linux` — you should see `--ozone-platform=wayland`.
   - **Electron caveat 2 — Slack & Teams also need an app-level opt-in.** Running on
-    Wayland/Ozone is necessary but **not sufficient** for these two: unlike Discord
-    (which follows the portal once on Ozone), Slack and Teams default to a fixed
+    native Wayland is necessary but **not sufficient** for these two: unlike Discord
+    (which follows the portal once native), Slack and Teams default to a fixed
     theme and must be told to follow the OS:
     - **Teams** (teams-for-linux): set `"followSystemTheme": true` in
       `~/.config/teams-for-linux/config.json` (the file/key doesn't exist by

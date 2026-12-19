@@ -1,10 +1,9 @@
 [Desktop Entry]
 # Override of /usr/share/applications/discord.desktop. Discord runs only on the
-# `home` profile (see niri config.kdl.tmpl). Ozone/Wayland comes from
-# ELECTRON_OZONE_PLATFORM_HINT=auto (environment.d/electron.conf); this override
-# exists solely to add --enable-wayland-ime so fcitx5 reaches Discord over Wayland
-# text-input — without it, once Discord goes native Wayland it gets no input
-# method and Vietnamese typing dies there.
+# `home` profile (see niri config.kdl.tmpl). Electron 38+ picks native Wayland on
+# its own in a Wayland session; this override exists solely to add
+# --enable-wayland-ime so fcitx5 reaches Discord over Wayland text-input — kept
+# explicit so Vietnamese typing does not depend on the Electron default.
 Name=Discord
 StartupWMClass=discord
 Comment=All-in-one voice and text chat for gamers

@@ -26,3 +26,9 @@
 .config/ghostty/backgrounds/bg.jpeg
 .config/ghostty/themes/noctalia
 .config/ghostty/themes/catppuccin-latte.conf
+
+# Electron 38+ picks native Wayland on its own, so the session-wide
+# ELECTRON_OZONE_PLATFORM_HINT file and VS Code's all-commented flags file are
+# dead. Absent on a WSL guest (never applied there), which chezmoi treats as done.
+.config/environment.d/electron.conf
+.config/code-flags.conf

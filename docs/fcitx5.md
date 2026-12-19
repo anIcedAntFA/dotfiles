@@ -38,15 +38,14 @@ Older Electron didn't use `text-input` even on Wayland — it needed
 `--enable-wayland-ime`, or it got no input method at all (there's no XIM fallback
 once off X11). Newer Electron enables Wayland IME by default: VS Code 1.131 /
 Electron 42 reaches fcitx5 over `text-input` with no flag (`fcitx5-diagnose` shows a
-`program:code frontend:wayland_v2` context without it), so its
-[`code-flags.conf`](../home/dot_config/code-flags.conf) leaves the flag commented.
-Apps bundling older Electron — Slack, Teams, Discord — keep `--enable-wayland-ime`
-in their `.desktop` overrides in
-[`dot_local/share/applications/`](../home/dot_local/share/applications/); Chrome
-carries it there too (via its own `.desktop` override). Ozone/Wayland itself comes
-from `ELECTRON_OZONE_PLATFORM_HINT=auto` in
-[`environment.d/electron.conf`](../home/dot_config/environment.d/electron.conf) —
-separate from IME. See [vscode.md](vscode.md) and [xdg-environment.md](xdg-environment.md).
+`program:code frontend:wayland_v2` context without it), so VS Code gets no flag.
+Slack, Teams and Discord keep `--enable-wayland-ime` in their `.desktop` overrides
+in [`dot_local/share/applications/`](../home/dot_local/share/applications/) as an
+explicit opt-in; Chrome carries it there too (via its own `.desktop` override).
+Native Wayland itself is separate from IME: Electron 38 removed
+`ELECTRON_OZONE_PLATFORM_HINT` and picks native Wayland by default in a Wayland
+session, so no session variable is set here. See [vscode.md](vscode.md) and
+[xdg-environment.md](xdg-environment.md).
 
 The daemon autostarts under niri via `spawn-at-startup "fcitx5"` in
 [`config.kdl`](../home/dot_config/niri/config.kdl.tmpl) — machine-agnostic,
