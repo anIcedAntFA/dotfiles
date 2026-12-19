@@ -141,8 +141,10 @@ or a light-theme blend bug) were both wrong. The real reason a see-through windo
 seems to do nothing here: Noctalia runs with the **wallpaper disabled**, so the
 desktop is a solid colour. Under tiling, only that flat colour sits behind a
 terminal, so transparency merely tints the window — there's nothing with depth to
-reveal. (`background-blur` is also a no-op on niri; it needs the KDE/KWin blur
-protocol.)
+reveal. Blur does not help either: since niri 26.04 a
+[`background-effect { blur true }` window rule](https://niri-wm.github.io/niri/Configuration:-Window-Rules.html)
+can blur any window, but it only shows behind a translucent one, and this setup
+keeps Ghostty opaque, so blur is not enabled.)
 
 So depth comes from a **`background-image`** instead — an image drawn behind the
 text, independent of the desktop. The images are tracked

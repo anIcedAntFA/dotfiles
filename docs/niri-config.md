@@ -139,10 +139,11 @@ are the widths `Mod+R` cycles (1/3, 1/2, 2/3); `default-column-width` is what ne
 columns open at. `center-focused-column` decides whether the focused column
 recentres.
 
-**Colors live elsewhere.** `focus-ring`, `border`, and `shadow` here set only
-_structure_ (width, softness, offset). Their colours are themed by
+**Colors live elsewhere.** `focus-ring` and `border` here set only _structure_
+(width). Their colours are themed by
 [`noctalia.kdl`](../home/dot_config/niri/create_noctalia.kdl), which is `include`d last
-and wins. `border` is `off` because the `focus-ring` is used instead — remove
+and wins. `shadow` is the exception: its `color "#00000070"` is set here.
+`border` is `off` because the `focus-ring` is used instead — remove
 `off` to get per-window borders.
 
 ### named workspaces
@@ -270,8 +271,10 @@ lock screen), `allow-inhibiting=false` (survives shortcut inhibitors),
 ### animations & theme include
 
 `animations {}` is left at defaults (comments show how to slow down or disable).
-The final `include "./noctalia.kdl"` pulls in the shell's theme colours and must
-stay **last** so those colours win.
+The final `include optional=true "./noctalia.kdl"` pulls in the shell's theme
+colours and must stay **last** so those colours win. It is optional so a missing
+file (before Noctalia's first run) logs a warning instead of failing the whole
+config; the `create_` seed still gives first-boot colours.
 
 ## Troubleshooting
 

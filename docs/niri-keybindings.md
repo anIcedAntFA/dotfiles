@@ -34,18 +34,19 @@ interchangeable everywhere.
 
 ## Applications & launchers
 
-| Keybind       | Action / command                      | What it does                |
-| ------------- | ------------------------------------- | --------------------------- |
-| `Mod+D`       | `noctalia msg panel-toggle launcher`  | App launcher                |
-| `Mod+Shift+C` | `noctalia msg panel-toggle clipboard` | Clipboard history panel     |
-| `Mod+X`       | `noctalia msg panel-toggle session`   | Session/power menu          |
-| `Mod+A`       | `noctalia msg settings-toggle`        | Noctalia settings panel     |
-| `Mod+T`       | `spawn ghostty`                       | Open a terminal             |
-| `Mod+B`       | `spawn dot-waterfox`                  | Open the browser (waterfox) |
-| `Mod+G`       | `spawn google-chrome-stable`          | Open Google Chrome          |
-| `Mod+E`       | `spawn nautilus`                      | Open the file manager       |
-| `Mod+Shift+Z` | `spawn zeditor`                       | Open the Zed editor         |
-| `Super+Alt+L` | `noctalia msg session lock`           | Lock the screen (Noctalia)  |
+| Keybind       | Action / command                      | What it does                                      |
+| ------------- | ------------------------------------- | ------------------------------------------------- |
+| `Mod+D`       | `noctalia msg panel-toggle launcher`  | App launcher                                      |
+| `Mod+Shift+C` | `noctalia msg panel-toggle clipboard` | Clipboard history panel                           |
+| `Mod+X`       | `noctalia msg panel-toggle session`   | Session/power menu                                |
+| `Mod+A`       | `noctalia msg settings-toggle`        | Noctalia settings panel                           |
+| `Mod+T`       | `spawn ghostty`                       | Open a terminal                                   |
+| `Mod+B`       | `spawn dot-waterfox`                  | Open the browser (waterfox)                       |
+| `Mod+G`       | `spawn google-chrome-stable`          | Open Google Chrome                                |
+| `Mod+E`       | `spawn nautilus`                      | Open the file manager                             |
+| `Mod+Ctrl+E`  | `spawn luciole`                       | Open luciole (trial file manager beside Nautilus) |
+| `Mod+Shift+Z` | `spawn zeditor`                       | Open the Zed editor                               |
+| `Super+Alt+L` | `noctalia msg session lock`           | Lock the screen (Noctalia)                        |
 
 ## Screenshots & capture
 
@@ -130,27 +131,28 @@ Workspaces stack vertically; move between them with up/down.
 
 ## Column & window layout
 
-| Keybind       | Action                                     | What it does                             |
-| ------------- | ------------------------------------------ | ---------------------------------------- |
-| `Mod+[`       | `consume-or-expel-window-left`             | Pull in / push out a window on the left  |
-| `Mod+]`       | `consume-or-expel-window-right`            | Pull in / push out a window on the right |
-| `Mod+,`       | `consume-window-into-column`               | Pull the next window into this column    |
-| `Mod+.`       | `expel-window-from-column`                 | Push the bottom window out of the column |
-| `Mod+R`       | `switch-preset-column-width`               | Cycle column width (1/3 → 1/2 → 2/3)     |
-| `Mod+Shift+R` | `switch-preset-window-height`              | Cycle window height presets              |
-| `Mod+Ctrl+R`  | `reset-window-height`                      | Reset window height to automatic         |
-| `Mod+F`       | `maximize-column`                          | Maximise the focused column              |
-| `Mod+Shift+F` | `fullscreen-window`                        | Fullscreen the focused window            |
-| `Mod+Ctrl+F`  | `expand-column-to-available-width`         | Grow column into free space              |
-| `Mod+C`       | `center-column`                            | Centre the focused column on screen      |
-| `Mod+Ctrl+C`  | `center-visible-columns`                   | Centre all fully-visible columns         |
-| `Mod+-`       | `set-column-width "-10%"`                  | Shrink column width                      |
-| `Mod+=`       | `set-column-width "+5%"`                   | Grow column width                        |
-| `Mod+Shift+-` | `set-window-height "-10%"`                 | Shrink window height                     |
-| `Mod+Shift+=` | `set-window-height "+5%"`                  | Grow window height                       |
-| `Mod+V`       | `toggle-window-floating`                   | Move window between tiling ↔ floating    |
-| `Mod+Shift+V` | `switch-focus-between-floating-and-tiling` | Jump focus between the two layers        |
-| `Mod+W`       | `toggle-column-tabbed-display`             | Show the column's windows as tabs        |
+| Keybind       | Action                                     | What it does                                                           |
+| ------------- | ------------------------------------------ | ---------------------------------------------------------------------- |
+| `Mod+[`       | `consume-or-expel-window-left`             | Pull in / push out a window on the left                                |
+| `Mod+]`       | `consume-or-expel-window-right`            | Pull in / push out a window on the right                               |
+| `Mod+,`       | `consume-window-into-column`               | Pull the next window into this column                                  |
+| `Mod+.`       | `expel-window-from-column`                 | Push the bottom window out of the column                               |
+| `Mod+R`       | `switch-preset-column-width`               | Cycle column width (1/3 → 1/2 → 2/3)                                   |
+| `Mod+Shift+R` | `switch-preset-window-height`              | Cycle window height presets                                            |
+| `Mod+Ctrl+R`  | `reset-window-height`                      | Reset window height to automatic                                       |
+| `Mod+F`       | `maximize-column`                          | Maximise the focused column                                            |
+| `Mod+M`       | `maximize-window-to-edges`                 | Fill the screen edge to edge (ignores gaps and struts, unlike `Mod+F`) |
+| `Mod+Shift+F` | `fullscreen-window`                        | Fullscreen the focused window                                          |
+| `Mod+Ctrl+F`  | `expand-column-to-available-width`         | Grow column into free space                                            |
+| `Mod+C`       | `center-column`                            | Centre the focused column on screen                                    |
+| `Mod+Ctrl+C`  | `center-visible-columns`                   | Centre all fully-visible columns                                       |
+| `Mod+-`       | `set-column-width "-10%"`                  | Shrink column width                                                    |
+| `Mod+=`       | `set-column-width "+5%"`                   | Grow column width                                                      |
+| `Mod+Shift+-` | `set-window-height "-10%"`                 | Shrink window height                                                   |
+| `Mod+Shift+=` | `set-window-height "+5%"`                  | Grow window height                                                     |
+| `Mod+V`       | `toggle-window-floating`                   | Move window between tiling ↔ floating                                  |
+| `Mod+Shift+V` | `switch-focus-between-floating-and-tiling` | Jump focus between the two layers                                      |
+| `Mod+W`       | `toggle-column-tabbed-display`             | Show the column's windows as tabs                                      |
 
 ## Mouse wheel & touchpad scroll
 
