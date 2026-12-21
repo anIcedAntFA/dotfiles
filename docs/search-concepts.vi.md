@@ -281,9 +281,11 @@ Với người dùng, mục 4 là một lưu ý. Với AI agent, nó là một l
 
 - **Agent search qua shell và tin output.** Kết quả rỗng trở thành một dữ kiện:
   "repo này không có X". Mọi bước sau xây trên dữ kiện đó.
+
 - **Agent quen tay gõ `grep` và `find`.** Trên máy này, trước khi có rule, lịch
   sử ghi 722 lần `grep` so với 92 lần `rg`. Con số gồm cả `cmd | grep`, nên nó
   cho thấy thói quen chứ không đếm riêng `grep -r`.
+
 - **Lớp proxy có thể đổi tool sau lưng agent.** RTK (đã bỏ, xem [`rtk.md`](rtk.md)) từng
   tự đổi lệnh để nén output. Với `grep` thì vô hại: `rtk grep` vẫn chạy `grep` thật. Nhưng
   `rtk find` _không phải_ `find` — nó là một bản viết lại, có áp dụng ignore và

@@ -143,8 +143,10 @@ settings — the culprit is almost always the extension host, not rendering:
    Toggle **Developer: Toggle Rendering FPS** and scroll/type. If both feel
    smooth, animations (`cursorSmoothCaretAnimation`, `workbench.reduceMotion`)
    and the Wayland/GPU path are _not_ the cause — they're active here yet smooth.
+
 2. **Split workspace vs extension.** Reopen the _real_ heavy repo with
    `--disable-extensions`. Smooth ⇒ an extension is to blame, not raw file count.
+
 3. **Name the extension.** **Developer: Show Running Extensions** → record
    (⏺), type ~10s, stop. Read the **Profile** column (CPU _during_ typing) — not
    **Activation** (one-time startup cost; a big Activation number like Markdown

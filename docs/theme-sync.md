@@ -188,6 +188,7 @@ Noctalia's `papirus-icons` template can't do a per-mode Catppuccin/Dracula split
   the stock `Papirus-Light`/`-Dark` fails — they **symlink** size dirs to base
   `Papirus`, so `cp -r` hits "cannot overwrite non-directory". Run it as your user,
   **not** with `sudo` (sudo would build the themes under `/root`).
+
 - Per toggle: `set-color-scheme` flips `gsettings icon-theme` between
   `Papirus-Latte` and `Papirus-Dracula` — no `papirus-folders`, no sudo.
 

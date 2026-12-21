@@ -78,6 +78,7 @@ ripgrep does **not** read an XDG path on its own. It only loads the file named b
 `$RIPGREP_CONFIG_PATH`, so two pieces are needed:
 
 1. [`home/dot_config/ripgrep/config`](../home/dot_config/ripgrep/config) — the flags.
+
 2. `RIPGREP_CONFIG_PATH` exported in [`config.fish`](../home/dot_config/fish/config.fish):
 
    ```fish

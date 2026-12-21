@@ -65,6 +65,7 @@ refuse the newer profile — it just can't protect it. Pick one of:
   `IsRelative=1`, `Path=main`) and set `Default=main` under the install section in
   `profiles.ini` and in `installs.ini`, so a bare `waterfox` opens it too. Compare
   it with Zen before importing anything: on the `home` box bookmarks already matched.
+
 - **No Waterfox profile yet:** launch `dot-waterfox` once, then run the import wizard
   (**File ▸ Import data**) and pick the Zen profile. Not tested here. If Zen isn't
   detected, export bookmarks as HTML and logins via `about:logins` ▸ _Export_. Zen's

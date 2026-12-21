@@ -100,6 +100,7 @@ org.freedesktop.impl.portal.Settings=gtk          # dark/light mode, accent colo
   niri. (`dot-screenshot`/`dot-screenrec` capture directly via grim / KMS and
   don't use these portal interfaces — they matter for _apps_ that request a
   screenshot or a screen share, e.g. a browser call.)
+
 - **`Settings=gtk`** — `xdg-desktop-portal-gtk` implements the Settings
   interface by reading `gsettings` (`org.gnome.desktop.interface
   color-scheme`). This is the mechanism that lets portal-aware apps (Ghostty,
