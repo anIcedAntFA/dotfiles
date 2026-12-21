@@ -40,7 +40,7 @@ log_line "start: waiting for output to be enumerated with a logical position"
 # Bounded poll (~30s): don't hang the session forever on an unplugged output --
 # after the budget, launch anyway so a missing monitor degrades gracefully.
 tries=0
-gated=timeout
+gated='timeout'
 while [ "$tries" -lt 150 ]; do
 	# Normalise both possible shapes of `niri msg -j outputs` (object keyed by
 	# connector, or a flat array) to an array of output objects, then require one
