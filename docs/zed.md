@@ -209,6 +209,7 @@ Two independent layers:
   `allow_data_collection: "no"` are already set, so a switch back starts quiet
   and private. Claude is not a prediction provider — no Anthropic option exists,
   and it would be too slow for this layer anyway.
+
 - **Agents (ACP)** — `claude-acp` is registered for the Claude Agent. It owns
   its own auth: open a Claude Agent thread and `/login` with the Claude account
   (a Claude Team seat works). That seat does **not** come with an API key, so the

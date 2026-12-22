@@ -1,7 +1,7 @@
 [tools]
-bun = "1.4.4"
+bun = "1.5.0"
 "go:golang.org/x/tools/gopls" = "latest"
-node = "26.13.1"
-pnpm = "12.18.0"
-wrangler = "4.135.0"
-yarn = "4.18.1"
+node = "26.15.1"
+pnpm = "12.30.1"
+wrangler = "4.176.0"
+yarn = "4.19.0"
