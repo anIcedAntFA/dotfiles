@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Read-only legwork that returns facts, not file dumps — search code, read across many files, git status/log/diff/branch questions, check whether something exists or is pushed. Use for surveys over ~3 files and any read-only git question.
+description: Read-only legwork that returns facts, not file dumps — search code, read across many files, git status/log/diff/branch questions, check whether something exists or is pushed. Use for wide searches and for reading or git history across many files; a single lookup or git command is quicker in the main session.
 tools: Read, Grep, Glob, Bash
 model: haiku
 effort: medium

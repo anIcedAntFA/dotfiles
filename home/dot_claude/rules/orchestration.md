@@ -1,14 +1,15 @@
 # Orchestration: who does the work
 
-The main session plans and decides; subagents on cheaper models do the
-legwork. Delegate by the table, and review what comes back before building on
-it.
+The main session plans, decides, and does work it can finish in a handful of
+tool calls. Larger separable pieces go to subagents on cheaper models: each one
+starts cold, so the piece has to repay that reading. The table says who takes
+which kind of work. Review what comes back before building on it.
 
 | Work                                                                                         | Who                                                                      |
 | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | Grilling, planning, decisions, reviewing subagent output, a small edit (one file, ~20 lines) | main session                                                             |
 | Carrying out a settled plan                                                                  | `implementer` (Sonnet)                                                   |
-| Reading across more than ~3 files, searches, any read-only git question                      | `scout` (Haiku)                                                          |
+| Wide searches, or reading and git history across many files                                  | `scout` (Haiku)                                                          |
 | Searches through MCP connectors (Slack, Notion…)                                             | `general-purpose` with `model: "sonnet"`, because scout has no MCP tools |
 | Every commit                                                                                 | `committer` (Sonnet)                                                     |
 | PR/MR description only                                                                       | `mr-writer` (Sonnet), with the base branch and the check results         |
@@ -20,6 +21,10 @@ Plugin skills whose work is legwork run in a subagent with `model: "sonnet"`:
 implementation, via `implementer`). Reviews go through the user's
 `review-core` skill, not the built-in `/code-review`. Grilling,
 domain modeling and diagnosing stay in the main session.
+
+When a commit job splits into two or more commits, show the user the grouping
+and wait for a yes before calling `committer`, then pass it the approved
+grouping. A single commit goes straight through.
 
 Give a subagent everything it needs in the prompt: the goal, the settled
 decisions, the files, what is already ruled out. It sees none of this
@@ -40,8 +45,9 @@ The user's worktrunk config already copies `.env*` and runs
 `pnpm install --frozen-lockfile` in the background on create: don't add those
 steps. `-x` runs a program, not a fish function.
 
-`docs/` is gitignored, so a new worktree has none: write the brief
-in this repo's `docs/` and cite it by absolute path in the first prompt. A
+Where `docs/` is gitignored (`git check-ignore -q docs`), a new worktree has
+none: write the brief in the main checkout's `docs/`. Elsewhere, write it under
+`~/.claude/handoffs/<project>/`. Cite it by absolute path in the first prompt. A
 brief's "done" lists: commits via `committer`, the PR/MR description via
 `mr-writer` (its path), and the push command; never the push itself.
 
