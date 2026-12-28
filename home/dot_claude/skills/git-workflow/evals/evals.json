@@ -53,12 +53,12 @@
     {
       "id": 5,
       "prompt": "I have one file with two unrelated fixes — a CSS typo and a JS bug. How should I commit this?",
-      "expected_output": "Recommends git add -p to stage hunks separately, proposes two commit messages",
+      "expected_output": "Stops and asks how to split the file, since hunk staging is unavailable, and proposes two commit messages",
       "expectations": [
-        "Recommends using git add -p (patch mode) for partial file staging",
+        "Says hunk staging is interactive and unavailable, and asks how to split the file",
         "Proposes two separate commit messages with appropriate types (style + fix)",
         "Does not suggest committing the file as a whole in one commit",
-        "Shows the correct git add -p command syntax"
+        "Waits for the answer before staging or committing the file"
       ]
     },
     {
