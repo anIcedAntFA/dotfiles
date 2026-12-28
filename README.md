@@ -253,6 +253,7 @@ Each guide covers **what the tool is, why it's here, and how it's set up**.
 | [waterfox.md](docs/waterfox.md)                   | Install, pinned profile, policies, vertical tabs              |
 | [mise.md](docs/mise.md)                           | Global runtimes vs this repo's pinned tooling                 |
 | [git.md](docs/git.md)                             | Identities, `includeIf`, SSH commit signing                   |
+| ⤷ [worktrunk.md](docs/worktrunk.md)               | One sibling worktree per branch, for parallel sessions        |
 | [docker.md](docs/docker.md)                       | Engine setup, rootless use, daemon config                     |
 | [claude-code.md](docs/claude-code.md)             | Personal + work accounts, rules, subagents, safety baseline   |
 | [work-and-personal.md](docs/work-and-personal.md) | Keeping work and personal apart on one machine                |
