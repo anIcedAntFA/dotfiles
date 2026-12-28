@@ -79,5 +79,6 @@ uv
 wget
 which
 wl-clipboard
+worktrunk
 zellij
 zoxide
