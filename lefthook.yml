@@ -41,6 +41,9 @@ pre-commit:
     # work identity can't leak into this public repo. See docs/git.md.
     git-email:
       run: scripts/check-git-email.sh commit
+    # No company term (chezmoi data privateTerms) in added lines or file names.
+    private-terms:
+      run: scripts/check-private-terms.sh commit
 
 # Enforce gitmoji + Conventional Commits (CLAUDE.md) without Node — no commitlint
 # (node-free toolchain). {1} is the commit-message file; auto-generated
@@ -56,6 +59,9 @@ commit-msg:
         head -1 {1} | grep -qE '^(Merge |Revert |fixup!|squash!)' && exit 0
         head -1 {1} | grep -qP '^[^\x00-\x7F]+ (init|feat|fix|hotfix|docs|style|refactor|perf|test|update-deps|configs|chore|breaking|deploy|build|ci|revert)(\([A-Za-z0-9._/-]+\))?!?: .+' \
           || { echo '✗ commit message must be: <emoji> type(scope): subject  — e.g. ✨ feat(fish): add abbr'; exit 1; }
+    # pre-commit cannot see the message, so the same term check runs on it here.
+    private-terms:
+      run: scripts/check-private-terms.sh message {1}
 
 # Last gate before bytes reach the public remote: full-history secret scan. Catches
 # secrets in earlier commits or a `git commit --no-verify` that skipped pre-commit.
@@ -64,6 +70,11 @@ pre-push:
     # Same allowlist over every commit being pushed (lefthook passes git's stdin).
     git-email:
       run: scripts/check-git-email.sh push
+      use_stdin: true
+    # Diffs, file names, messages and ref names of the push. lefthook hands every
+    # use_stdin command its own full copy of git's stdin.
+    private-terms:
+      run: scripts/check-private-terms.sh push
       use_stdin: true
     secrets:
       run: just secrets
