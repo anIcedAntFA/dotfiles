@@ -68,7 +68,11 @@ The gate is the chezmoi var `machine`.
 | ------------------------------------------------------------------- | ----------------------------------------------------------- |
 | `rules/search.md`, `rules/shell.md`, `rules/orchestration.md`       | `rg`/`fd` rule, trustworthy shell output, who does the work |
 | `agents/committer.md`, `implementer.md`, `scout.md`, `mr-writer.md` | the subagents the orchestration rule delegates to           |
+| `agents/reviewer.md`                                                | reads one change for `review-core` and returns findings     |
 | `skills/git-workflow`, `skills/handoff`                             | commit workflow, session handoff                            |
+| `skills/grill`                                                      | interviews you about a plan and records the decisions       |
+| `skills/wrap`                                                       | review → commit → PR/MR description, ends at push command   |
+| `skills/review-core`                                                | reviews a local change range; only `wrap` calls it          |
 | `hooks/search-guard.sh`, `precompact.sh`, `after-compact.sh`        | search guard, compaction hooks                              |
 | `statusline-command.sh`                                             | statusline with the Account tag                             |
 | `settings.json`                                                     | a safety baseline **merged** into the live file             |
@@ -104,8 +108,18 @@ It asks before `docker`, `podman` and `git push`, turns the sandbox on with
 SSH, and the sandbox hides `~/.ssh`). `git push` still asks first: the `ask` rule
 applies whether or not the sandbox does. Only a plain `git commit …` matches the
 exemption: wrapped in `$(…)` or a pipe it runs sandboxed, cannot read the
-signing key under `~/.ssh`, and fails (write the message to a file and use
-`git commit -F`). Running it twice gives the same file.
+signing key under `~/.ssh`, and fails (commit with a plain `git commit` and one
+`-m` each for subject, body and footer). Running it twice gives the same file.
+
+`env` sets `CLAUDE_CODE_DISABLE_SHIP=1`, which turns Claude Ship off: the cloud
+code review and PR features.
+
+It denies `gh pr merge`, approving with `gh pr review` (`--approve`, `-a`) and the
+`gh api` form of merge. Merging and approving are yours to decide, not the
+agent's. These rules match the command text, so they stop accidents, not an
+attacker. Known gaps: a script that calls `gh`, a GraphQL call, approving through
+`gh api`, a bundled flag such as `gh pr review 12 -ab ok`, the `-R` flag placed
+before the subcommand, and a path hidden in a variable.
 
 The sandbox may write to the Go build and module caches and to `just`'s script
 dir under `/run/user/<uid>`, so `just check` runs inside it. It also blocks
@@ -230,7 +244,8 @@ exported by the wrapper and inherited by the statusline subprocess.
 **Tracked** (public repo, no secrets), all under `home/dot_claude/` and skipped on
 `machine = "work"`:
 
-- `rules/`, `agents/`, `skills/git-workflow`, `skills/handoff`, `hooks/`,
+- `rules/`, `agents/` (including `reviewer.md`), `skills/git-workflow`,
+  `skills/handoff`, `skills/grill`, `skills/wrap`, `skills/review-core`, `hooks/`,
   `statusline-command.sh` — hand-authored, generic, no per-machine value. The
   statusline only reads `$CLAUDE_CONFIG_DIR` and matches a generic `*/.claude.work`;
 - `modify_private_settings.json.tmpl` — the [baseline merge](#safety-baseline-settingsjson);
@@ -247,6 +262,7 @@ company-specific rule or skill. Those belong to the agent kit or to you.
 - [git.md](git.md) — the same personal/work identity split for git (`includeIf`)
 - [ghq.md](ghq.md) — where the company root (`ghqCompanyRoot`) comes from
 - [direnv.md](direnv.md) — path-based env, the editor-proof upgrade
+- [worktrunk.md](worktrunk.md) — one worktree per branch, for parallel sessions
 - [rtk.md](rtk.md) — why the output filter was dropped
 - [work-and-personal.md](work-and-personal.md) — the wider work/personal split
 - [ripgrep.md](ripgrep.md) · [fd.md](fd.md) — the tools the search rule points at

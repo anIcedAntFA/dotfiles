@@ -33,12 +33,15 @@ variables (`{{ .workEmail }}`, `{{ .workGitHost }}`, `{{ .workVpnPortal }}`,
 gitignored. Secrets live in
 the gopass store, not in files here.
 
-Two guards catch a slip:
+Three guards catch a slip:
 
 - **gitleaks** scans staged changes on commit and the full history on push.
 - **The email allowlist** rejects any commit whose author or committer email is not
   the personal address or a GitHub noreply address. It lists no company domain, so
   it works without naming the employer ([git.md](git.md#commit-email-allowlist)).
+- **The company-term check** rejects staged lines, file names, commit messages and
+  pushes that contain a word from a private list kept outside the repo
+  ([git.md](git.md#company-term-check)).
 
 ## Company tooling lives elsewhere
 

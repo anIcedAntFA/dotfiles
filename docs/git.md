@@ -232,11 +232,56 @@ It is an allowlist, so no company domain is written in the repo. If chezmoi is
 missing or returns nothing, the hook fails. It prints the commit and a short reason,
 never the address. See [work-and-personal.md](work-and-personal.md).
 
+## Company-term check
+
+An email is not the only way an employer leaks: a name in a comment, a path or a
+commit message does it too.
+[`scripts/check-private-terms.sh`](../scripts/check-private-terms.sh) refuses
+them. Matching is fixed-string and case-insensitive, so a term also matches inside
+a longer word.
+
+The terms are private data themselves, so they live only in `privateTerms`, a list
+in `~/.config/chezmoi/chezmoi.toml`. `chezmoi init` prompts for it
+(comma-separated). An empty answer gives an empty list, and the check passes. To
+add the key on a machine that already exists, re-run `chezmoi init`, or edit the
+file (an existing value is kept on every re-run):
+
+```toml
+[data]
+privateTerms = ["acme"]
+```
+
+| Hook       | Checks                                                                                  |
+| ---------- | --------------------------------------------------------------------------------------- |
+| pre-commit | added lines and file names of the staged changes                                        |
+| commit-msg | the message being written, comment lines left out                                       |
+| pre-push   | each pushed commit (message, file names, added lines), ref names, annotated tag message |
+
+A hit prints only the place (file and line, commit, message line), never the term
+or the line. A file or branch name that holds a term is withheld too.
+
+It fails closed: without chezmoi, without the key, or with a value that is not a
+list, the hook fails.
+
+To scan every tracked file once, for example after adding a term:
+
+```sh
+scripts/check-private-terms.sh tree
+```
+
+CI does not run this check, because it has no chezmoi data. The local hooks are
+the only gate, so `lefthook install` (done by `just setup`) must have been run in
+the clone.
+
+Known limit: author and committer names are not checked. Their emails are, by the
+allowlist above.
+
 ## Related
 
 - [ssh.md](ssh.md) — the SSH keys these identities authenticate with
 - [ghq.md](ghq.md) — why company repos land under the work `includeIf` path
 - [chezmoi.md](chezmoi.md) — how the templated gitconfig is rendered
+- [worktrunk.md](worktrunk.md) — one worktree per branch
 - [work-and-personal.md](work-and-personal.md) — the whole work/personal split in one place
 
 ## References
