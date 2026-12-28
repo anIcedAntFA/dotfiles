@@ -29,7 +29,10 @@ With only 🟡/💬 Findings, or none, go on once the user says so.
 
 ## 3. Commit
 
-Dispatch the `committer` agent with any grouping the user gave.
+When the changes split into two or more commits and the user has not given the
+grouping, show it (each subject with its files) and wait for a yes. Then
+dispatch the `committer` agent with the approved grouping. A single commit goes
+straight to `committer`.
 
 ## 4. PR/MR description
 
