@@ -124,7 +124,7 @@ Include when the subject alone doesn't explain **why** the change exists.
 
 - `Closes: #123` — GitHub issue (auto-closes on merge)
 - `Fixes: #456` — same behavior as Closes
-- `Refs: ELWB-1234` — external ticket reference (Jira, Linear, etc.)
+- `Refs: ABC-123` — external ticket reference (Jira, Linear, etc.)
 - Multiple issues: one per line
 
 ```
@@ -134,7 +134,7 @@ Include when the subject alone doesn't explain **why** the change exists.
 - Store refresh token in httpOnly cookie
 
 Closes: #891
-Refs: ELWB-1234
+Refs: ABC-123
 ```
 
 **Only include when:**

@@ -49,7 +49,8 @@ when it has one type, one scope, and leaves the repo working on its own.
 |                                          | Deps mixed with code changes        |
 |                                          | Formatting mixed with logic changes |
 
-One file holding two concerns is split by hunk (`git add -p`), not kept whole.
+When one file holds two concerns, stop and ask how to split it: staging by hunk
+(`git add -p`) is interactive and unavailable here.
 
 ### 3. Write each message
 
@@ -126,20 +127,17 @@ where a wrong word is one `--amend`.
 
 Order: deps → refactors → features → fixes → docs. For each commit:
 
-1. Stage by explicit path: `git add path/a path/b`, or `git add -p path` for
-   some hunks. Leave out secrets and env files, anything gitignored, and
-   lockfiles or generated files unless they are what the commit is about.
+1. Stage by explicit path: `git add path/a path/b`. Leave out secrets and env
+   files, anything gitignored, and lockfiles or generated files unless they are
+   what the commit is about.
 2. `git diff --cached --stat` lists exactly this commit's files.
-3. Commit through a heredoc so the body keeps its lines:
+3. Commit with a plain `git commit` run from the repo root, one `-m` each for
+   the subject, the body and the footer. The sandbox lets only that shape reach
+   the signing key, so a heredoc, `cd … &&`, `git -C` or redirect fails:
 
    ```bash
-   git commit -m "$(cat <<'EOF'
-   ✨ feat(scope): subject
-
-   - Bullet one
-   - Bullet two
-   EOF
-   )"
+   git commit -m "✨ feat(scope): subject" -m "- Bullet one
+   - Bullet two"
    ```
 
 4. The commit **landed** when `git log -1 --format=%s` prints the header you

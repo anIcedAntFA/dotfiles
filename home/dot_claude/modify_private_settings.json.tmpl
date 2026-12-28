@@ -30,6 +30,15 @@ baseline=$(
       "Bash(gopass cat*)",
       "Bash(gopass otp*)",
       "Bash(gopass show*)",
+      "Bash(gh pr merge*)",
+      "Bash(gh pr review *--approve*)",
+      "Bash(gh pr review -a*)",
+      "Bash(gh pr review * -a)",
+      "Bash(gh pr review * -a *)",
+      "Bash(gh api */merge)",
+      "Bash(gh api */merge *)",
+      "Bash(gh api */merge'*)",
+      "Bash(gh api */merge\"*)",
       "Edit(~/.claude.json)",
       "Read(~/.claude.json)",
       "Edit(~/.claude/.credentials.json)",
@@ -146,7 +155,8 @@ baseline=$(
   },
   "env": {
     "DISABLE_TELEMETRY": "1",
-    "DISABLE_ERROR_REPORTING": "1"
+    "DISABLE_ERROR_REPORTING": "1",
+    "CLAUDE_CODE_DISABLE_SHIP": "1"
   },
   "hooks": {
     "PreToolUse": [

@@ -52,6 +52,10 @@ mechanics only where they explain a bug. Add nothing after the quick actions.
 
 Save to `docs/mr/<branch with / replaced by ->.md` when the repo has a
 gitignored `docs/` (`git check-ignore -q docs`), else to
-`~/.claude/mr/<repo name>/<same file name>`. Reply with a title line
-(`Title: <type(scope): subject>`), the saved path, and the full body in one
-fenced `markdown` block.
+`~/.claude/mr/<repo name>/<same file name>`. The file's first line is the
+title as an HTML comment, `<!-- Title: <type(scope): subject> -->`, then a
+blank line, then the body: the user copies the title from the file, and a
+whole-file paste still renders only the body.
+
+Reply with a title line (`Title: <type(scope): subject>`), the saved path,
+and the full body in one fenced `markdown` block.

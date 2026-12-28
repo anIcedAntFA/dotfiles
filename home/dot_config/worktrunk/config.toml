@@ -1,0 +1,23 @@
+# User config only. No repo-committed .config/wt.toml, no worktrunk Claude plugin.
+# Worktrees are siblings: ../<repo>.<branch> (worktrunk's default).
+worktree-path = "{{ repo_path }}/../{{ repo }}.{{ branch | sanitize }}"
+
+# Blocking: copy gitignored .env* files (any depth) from the primary worktree.
+# Only .env* paths are listed, node_modules paths are filtered out. A nested
+# worktree (e.g. .claude/worktrees/agent-*) is listed as a bare directory
+# ending in "/": drop those, or cp fails on them.
+[pre-start]
+env = """
+cd '{{ primary_worktree_path }}' && git ls-files -z --others --ignored --exclude-standard -- ':(glob)**/.env*' \
+  | grep -zv -e node_modules/ -e '/$' | xargs -0 -r cp --parents -t '{{ worktree_path }}'
+"""
+
+# Blocking: docs/ is gitignored, so `wt remove` would delete what a worktree
+# session wrote there (MR descriptions, notes). Copy it back to the primary
+# worktree first; never overwrite a file that already exists there.
+[pre-remove]
+docs = "if [ -d docs ]; then cp -r --update=none docs/. '{{ primary_worktree_path }}/docs/'; fi"
+
+# Background: install dependencies only when the repo uses pnpm.
+[post-start]
+install = "if [ -f pnpm-lock.yaml ]; then pnpm install --frozen-lockfile; fi"

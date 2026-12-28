@@ -242,6 +242,7 @@ whois
 wireplumber
 wl-clipboard
 wlsunset
+worktrunk
 wpa_supplicant
 xdg-desktop-portal-gnome
 xdg-desktop-portal-gtk

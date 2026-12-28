@@ -11,12 +11,14 @@ it.
 | Reading across more than ~3 files, searches, any read-only git question                      | `scout` (Haiku)                                                          |
 | Searches through MCP connectors (Slack, Notion…)                                             | `general-purpose` with `model: "sonnet"`, because scout has no MCP tools |
 | Every commit                                                                                 | `committer` (Sonnet)                                                     |
-| PR/MR description                                                                            | `mr-writer` (Sonnet)                                                     |
+| PR/MR description only                                                                       | `mr-writer` (Sonnet), with the base branch and the check results         |
+| Finishing own work                                                                           | review → commit → PR/MR description → `/wrap`                            |
 | Checks in a repo that defines `verifier`                                                     | `verifier`                                                               |
 
 Plugin skills whose work is legwork run in a subagent with `model: "sonnet"`:
-`research` (its reading and writing), `code-review` (its reviewer agents),
-`tdd` and `prototype` (their implementation, via `implementer`). Grilling,
+`research` (its reading and writing), `tdd` and `prototype` (their
+implementation, via `implementer`). Reviews go through the user's
+`review-core` skill, not the built-in `/code-review`. Grilling,
 domain modeling and diagnosing stay in the main session.
 
 Give a subagent everything it needs in the prompt: the goal, the settled
@@ -28,10 +30,15 @@ conversation.
 A session writes only inside its own cwd; the sandbox makes a sibling
 worktree read-only, so work there means unsandboxed retries.
 
-| Work                                              | Worktree                                                                                                                  |
-| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| MR review, even when the user will run it locally | EnterWorktree (`.claude/worktrees/<name>`): fetch the MR head, point the worktree's branch at it, install and check there |
-| A subagent that needs its own copy                | `isolation: "worktree"`                                                                                                   |
+| Work                                              | Worktree                                                                                                                     |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| MR review, even when the user will run it locally | EnterWorktree (`.claude/worktrees/<name>`): fetch the MR head, point the worktree's branch at it, install and check there    |
+| Parallel features                                 | worktrunk sibling, created by the user: give them one line per branch, `wt switch -c <branch> -x claude -- '<first prompt>'` |
+| A subagent that needs its own copy                | `isolation: "worktree"`                                                                                                      |
+
+The user's worktrunk config already copies `.env*` and runs
+`pnpm install --frozen-lockfile` in the background on create: don't add those
+steps. `-x` runs a program, not a fish function.
 
 `docs/` is gitignored, so a new worktree has none: write the brief
 in this repo's `docs/` and cite it by absolute path in the first prompt. A
@@ -45,7 +52,19 @@ A subagent that hits a decision outside its brief returns
 decisions already cover it; otherwise put it to the user. Then resume the same
 agent with SendMessage, so it keeps its context.
 
+## Failed subagent
+
+A hand-back without its report format, an error, or a run stuck too long:
+don't silently retry or carry on. Tell the user the run's Leftovers (files
+changed, worktree, branch, background processes it started) and offer three
+choices: re-run, continue in the main session, or remove the Leftovers.
+
 ## Context
 
 Near 250k tokens, propose a handoff (the `handoff` skill) before starting the
 next chunk of work.
+
+The prompt cache expires after an hour idle, so resuming a long session pays for
+its whole context again. When the user says they are stopping for more than an
+hour (lunch, a meeting, end of day) with work unfinished and the context above
+~100k tokens, propose a handoff and a fresh session on return.

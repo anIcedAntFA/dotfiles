@@ -29,6 +29,21 @@
      the subset (a file name under logos/<subset>/, without .txt). Empty rotates.
      A taste, not a property of the machine profile — see docs/fastfetch.md. */}}
 {{- $fastfetchLogo := promptStringOnce . "fastfetchLogo" "Pin one fastfetch logo (leave empty to rotate)" "" -}}
+{{/* privateTerms: company words that scripts/check-private-terms.sh refuses in a
+     commit to this repo. The words are private data themselves, so they live only
+     here. A list, which promptStringOnce does not recognise, hence hasKey: an
+     existing value is kept on every re-run. */}}
+{{- $privateTerms := list -}}
+{{- if hasKey . "privateTerms" -}}
+{{-   $privateTerms = .privateTerms -}}
+{{- else -}}
+{{-   range splitList "," (promptString "Company terms to keep out of commits, comma-separated (leave empty if none)" "") -}}
+{{-     $term := trim . -}}
+{{-     if $term -}}
+{{-       $privateTerms = append $privateTerms $term -}}
+{{-     end -}}
+{{-   end -}}
+{{- end -}}
 
 [data]
     email = {{ $email | quote }}
@@ -45,3 +60,4 @@
     lng = {{ $lng | quote }}
     hostAlias = {{ $hostAlias | quote }}
     fastfetchLogo = {{ $fastfetchLogo | quote }}
+    privateTerms = {{ $privateTerms | toJson }}
