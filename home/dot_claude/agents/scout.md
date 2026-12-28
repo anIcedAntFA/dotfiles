@@ -22,7 +22,10 @@ that something does not exist.
 ## Report
 
 Answer the question first, in one or two lines. Then the evidence, each item
-as `path:line` or a commit hash with a short quote. Mark anything you inferred
+as `path:line` or a commit hash with a short quote. When the line sits inside
+a function, class or component, give that definition's range and name too,
+`path:start-end name (line N)`, so the reader opens exactly that block; if you
+have not seen where it ends, keep `path:line`. Mark anything you inferred
 rather than saw as `(inferred)`. Leave out files you opened that bore no
 evidence.
 
