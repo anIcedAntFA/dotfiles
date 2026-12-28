@@ -81,6 +81,9 @@
 .claude/agents
 .claude/skills/git-workflow
 .claude/skills/handoff
+.claude/skills/grill
+.claude/skills/wrap
+.claude/skills/review-core
 .claude/hooks
 .claude/statusline-command.sh
 {{ end }}
